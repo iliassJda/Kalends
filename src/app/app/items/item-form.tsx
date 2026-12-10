@@ -259,6 +259,10 @@ export function ItemForm({
         </div>
       )}
 
+      {values.forwardedId && (
+        <input type="hidden" name="forwardedId" value={values.forwardedId} />
+      )}
+
       {values.filePath && (
         <div className="rounded-[3px] border border-(--st-rule) p-4">
           <input type="hidden" name="filePath" value={values.filePath} />

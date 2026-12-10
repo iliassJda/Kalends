@@ -9,6 +9,78 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      calendar_feeds: {
+        Row: {
+          created_at: string;
+          token: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          token: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          token?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      forwarded_emails: {
+        Row: {
+          confident: boolean;
+          fields: Json | null;
+          id: string;
+          provider_id: string;
+          received_at: string;
+          status: Database['public']['Enums']['forwarded_status'];
+          subject: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          confident?: boolean;
+          fields?: Json | null;
+          id?: string;
+          provider_id: string;
+          received_at?: string;
+          status?: Database['public']['Enums']['forwarded_status'];
+          subject?: string;
+          user_id: string;
+        };
+        Update: {
+          confident?: boolean;
+          fields?: Json | null;
+          id?: string;
+          provider_id?: string;
+          received_at?: string;
+          status?: Database['public']['Enums']['forwarded_status'];
+          subject?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      forwarding_addresses: {
+        Row: {
+          created_at: string;
+          token: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          token: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          token?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       items: {
         Row: {
           amount: number | null;
@@ -246,6 +318,7 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
+      forwarded_status: 'reading' | 'read' | 'unreadable' | 'failed';
       item_kind: 'subscription' | 'document' | 'contract';
       notification_channel: 'email' | 'push';
       notification_status: 'pending' | 'sent' | 'failed';
@@ -377,6 +450,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      forwarded_status: ['reading', 'read', 'unreadable', 'failed'],
       item_kind: ['subscription', 'document', 'contract'],
       notification_channel: ['email', 'push'],
       notification_status: ['pending', 'sent', 'failed'],

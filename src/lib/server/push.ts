@@ -18,7 +18,7 @@ export function pushConfigured(): boolean {
   const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   const subject =
-    process.env.VAPID_SUBJECT ?? 'mailto:reminders@mail.iliass.net';
+    process.env.VAPID_SUBJECT ?? 'mailto:reminders@mail.kalends.me';
   configured = Boolean(publicKey && privateKey);
   if (configured) setVapidDetails(subject, publicKey!, privateKey!);
   return configured;

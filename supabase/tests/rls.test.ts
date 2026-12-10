@@ -292,3 +292,137 @@ describe('signed-out visitors', () => {
     }
   });
 });
+
+describe('calendar links stay private', () => {
+  const token = (c: string) => c.repeat(43);
+
+  beforeAll(async () => {
+    const { error } = await alice.client
+      .from('calendar_feeds')
+      .insert({ user_id: alice.id, token: token('a') });
+    if (error) throw error;
+  });
+
+  it('the owner can read their own link', async () => {
+    const { data } = await alice.client.from('calendar_feeds').select('token');
+    expect(data?.map((r) => r.token)).toEqual([token('a')]);
+  });
+
+  it('another account cannot read or remove it', async () => {
+    const { data } = await bob.client.from('calendar_feeds').select('token');
+    expect(data ?? []).toEqual([]);
+    await bob.client.from('calendar_feeds').delete().eq('user_id', alice.id);
+    const { data: still } = await admin
+      .from('calendar_feeds')
+      .select('token')
+      .eq('user_id', alice.id);
+    expect(still).toHaveLength(1);
+  });
+
+  it('no one can set a link in someone else’s name', async () => {
+    const { error } = await bob.client
+      .from('calendar_feeds')
+      .insert({ user_id: alice.id, token: token('b') });
+    expect(error).not.toBeNull();
+  });
+
+  it('a link cannot be changed in place', async () => {
+    await alice.client
+      .from('calendar_feeds')
+      .update({ token: token('c') })
+      .eq('user_id', alice.id);
+    const { data } = await admin
+      .from('calendar_feeds')
+      .select('token')
+      .eq('user_id', alice.id);
+    expect(data?.map((r) => r.token)).toEqual([token('a')]);
+  });
+
+  it('signed-out visitors cannot read any link', async () => {
+    const anon = createClient(URL, PUBLISHABLE, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data } = await anon.from('calendar_feeds').select('token');
+    expect(data ?? []).toEqual([]);
+  });
+});
+
+describe('forwarding stays private', () => {
+  let forwardedId: string;
+
+  beforeAll(async () => {
+    const { error } = await alice.client
+      .from('forwarding_addresses')
+      .insert({ user_id: alice.id, token: 'abcdefghijklmnopqrst' });
+    if (error) throw error;
+    const { data, error: rowError } = await admin
+      .from('forwarded_emails')
+      .insert({
+        user_id: alice.id,
+        provider_id: `rls-${randomUUID()}`,
+        subject: 'Your receipt',
+        status: 'read',
+      })
+      .select('id')
+      .single();
+    if (rowError || !data) throw rowError;
+    forwardedId = data.id;
+  });
+
+  it('another account cannot see someone’s address or forwarded emails', async () => {
+    const { data: addresses } = await bob.client
+      .from('forwarding_addresses')
+      .select('token');
+    expect(addresses ?? []).toEqual([]);
+    const { data: emails } = await bob.client
+      .from('forwarded_emails')
+      .select('id');
+    expect(emails ?? []).toEqual([]);
+  });
+
+  it('another account cannot dismiss someone’s forwarded email', async () => {
+    await bob.client.from('forwarded_emails').delete().eq('id', forwardedId);
+    const { data } = await admin
+      .from('forwarded_emails')
+      .select('id')
+      .eq('id', forwardedId);
+    expect(data).toHaveLength(1);
+  });
+
+  it('no one can claim an address in someone else’s name', async () => {
+    const { error } = await bob.client
+      .from('forwarding_addresses')
+      .insert({ user_id: alice.id, token: 'bcdefghijklmnopqrstu' });
+    expect(error).not.toBeNull();
+  });
+
+  it('people cannot write forwarded emails themselves', async () => {
+    const { error } = await alice.client.from('forwarded_emails').insert({
+      user_id: alice.id,
+      provider_id: `rls-${randomUUID()}`,
+      status: 'read',
+    });
+    expect(error).not.toBeNull();
+    await alice.client
+      .from('forwarded_emails')
+      .update({ subject: 'changed' })
+      .eq('id', forwardedId);
+    const { data } = await admin
+      .from('forwarded_emails')
+      .select('subject')
+      .eq('id', forwardedId)
+      .single();
+    expect(data?.subject).toBe('Your receipt');
+  });
+
+  it('the owner can see and dismiss their own', async () => {
+    const { data } = await alice.client.from('forwarded_emails').select('id');
+    expect(data?.map((r) => r.id)).toEqual([forwardedId]);
+    await alice.client.from('forwarded_emails').delete().eq('id', forwardedId);
+    const { data: gone } = await admin
+      .from('forwarded_emails')
+      .select('id')
+      .eq('id', forwardedId);
+    expect(gone).toEqual([]);
+  });
+});

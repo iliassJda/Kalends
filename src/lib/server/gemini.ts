@@ -1,6 +1,7 @@
 import 'server-only';
 import type { LocalDate } from '@/lib/core/dates';
 import {
+  forwardPrompt,
   parseScanResult,
   SCAN_RESPONSE_SCHEMA,
   scanPrompt,
@@ -49,30 +50,15 @@ async function ask(model: string, key: string, body: string): Promise<Attempt> {
   }
 }
 
-/** Sends one document to Gemini and returns validated form values. */
-export async function readDocument(
-  bytes: ArrayBuffer,
-  mimeType: string,
-  today: LocalDate,
-): Promise<ReadOutcome> {
+type Part =
+  { inline_data: { mime_type: string; data: string } } | { text: string };
+
+async function readParts(parts: Part[]): Promise<ReadOutcome> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return { ok: false, reason: 'failed' };
 
   const body = JSON.stringify({
-    contents: [
-      {
-        role: 'user',
-        parts: [
-          {
-            inline_data: {
-              mime_type: mimeType,
-              data: Buffer.from(bytes).toString('base64'),
-            },
-          },
-          { text: scanPrompt(today) },
-        ],
-      },
-    ],
+    contents: [{ role: 'user', parts }],
     generationConfig: {
       temperature: 0,
       responseMimeType: 'application/json',
@@ -89,4 +75,38 @@ export async function readDocument(
   } catch {
     return { ok: false, reason: 'failed' };
   }
+}
+
+const inline = (bytes: ArrayBuffer, mimeType: string): Part => ({
+  inline_data: {
+    mime_type: mimeType,
+    data: Buffer.from(bytes).toString('base64'),
+  },
+});
+
+/** Sends one document to Gemini and returns validated form values. */
+export function readDocument(
+  bytes: ArrayBuffer,
+  mimeType: string,
+  today: LocalDate,
+): Promise<ReadOutcome> {
+  return readParts([inline(bytes, mimeType), { text: scanPrompt(today) }]);
+}
+
+/** Reads a forwarded email: subject and text, plus any attached files. */
+export function readEmail(
+  email: {
+    subject: string;
+    text: string;
+    files: { bytes: ArrayBuffer; mimeType: string }[];
+  },
+  today: LocalDate,
+): Promise<ReadOutcome> {
+  return readParts([
+    {
+      text: `Forwarded email\nSubject: ${email.subject}\n\n${email.text || '(no text)'}`,
+    },
+    ...email.files.map((f) => inline(f.bytes, f.mimeType)),
+    { text: forwardPrompt(today) },
+  ]);
 }

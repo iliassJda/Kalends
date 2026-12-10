@@ -10,11 +10,23 @@ export const maxDuration = 60;
 export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
   const query = await props.searchParams;
   const preset = findPreset(query.preset);
+  const forwardedId =
+    typeof query.forwarded === 'string' ? query.forwarded : null;
   const { supabase, id } = await requireUser();
-  const { data: defaults } = await supabase
-    .from('reminder_rules')
-    .select('days_before')
-    .is('item_id', null);
+  const [{ data: defaults }, { data: forwarded }] = await Promise.all([
+    supabase.from('reminder_rules').select('days_before').is('item_id', null),
+    forwardedId && /^[0-9a-f-]{36}$/.test(forwardedId)
+      ? supabase
+          .from('forwarded_emails')
+          .select('id, subject, status, fields, confident')
+          .eq('id', forwardedId)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
+  const read =
+    forwarded?.status === 'read'
+      ? (forwarded.fields as Record<string, string> | null)
+      : null;
 
   return (
     <div className="max-w-xl">
@@ -23,7 +35,7 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
       </h1>
 
       <NewItemFlow
-        key={preset?.id ?? 'blank'}
+        key={forwarded?.id ?? preset?.id ?? 'blank'}
         userId={id}
         defaultsLabel={describeReminderDays(
           (defaults ?? []).map((r) => r.days_before),
@@ -33,7 +45,18 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
           name: preset?.name ?? '',
           repeat: preset?.repeat ?? '1-month',
           currency: 'EUR',
+          ...(read ?? {}),
+          ...(forwarded ? { forwardedId: forwarded.id } : {}),
         }}
+        forwarded={
+          forwarded
+            ? {
+                subject: forwarded.subject,
+                read: Boolean(read),
+                confident: forwarded.confident,
+              }
+            : null
+        }
         presets={
           <div>
             <h2 className="st-label mb-3">Or start from a common one</h2>

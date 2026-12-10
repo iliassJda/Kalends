@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { requireUser } from '@/lib/server/auth';
+import { CalendarSection } from './calendar-section';
 import { DeleteAccount } from './delete-account';
+import { ForwardingSection } from './forwarding-section';
 import { PhoneSection } from './phone-section';
 import { SettingsForm } from './settings-form';
 
@@ -8,18 +10,35 @@ export const metadata: Metadata = { title: 'Settings' };
 
 export default async function SettingsPage() {
   const { supabase, id, email } = await requireUser();
-  const [{ data: profile }, { data: rules }, { count: deviceCount }] =
-    await Promise.all([
-      supabase
-        .from('profiles')
-        .select('time_zone, reminder_time, email_reminders')
-        .eq('id', id)
-        .maybeSingle(),
-      supabase.from('reminder_rules').select('days_before').is('item_id', null),
-      supabase
-        .from('push_subscriptions')
-        .select('id', { count: 'exact', head: true }),
-    ]);
+  const [
+    { data: profile },
+    { data: rules },
+    { count: deviceCount },
+    { data: feed },
+    { data: forwarding },
+  ] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('time_zone, reminder_time, email_reminders')
+      .eq('id', id)
+      .maybeSingle(),
+    supabase.from('reminder_rules').select('days_before').is('item_id', null),
+    supabase
+      .from('push_subscriptions')
+      .select('id', { count: 'exact', head: true }),
+    supabase.from('calendar_feeds').select('token').maybeSingle(),
+    supabase.from('forwarding_addresses').select('token').maybeSingle(),
+  ]);
+  const forwardingDomain = process.env.FORWARDING_DOMAIN ?? null;
+  const forwardingAddress =
+    forwarding && forwardingDomain
+      ? `${forwarding.token}@${forwardingDomain}`
+      : null;
+  const appUrl = (process.env.APP_URL ?? 'http://localhost:3000').replace(
+    /\/+$/,
+    '',
+  );
+  const feedUrl = feed ? `${appUrl}/calendar/${feed.token}.ics` : null;
 
   const timeZone = profile?.time_zone ?? 'Europe/Brussels';
   const zones = Intl.supportedValuesOf('timeZone');
@@ -52,6 +71,30 @@ export default async function SettingsPage() {
           On your phone
         </h2>
         <PhoneSection deviceCount={deviceCount ?? 0} />
+      </section>
+
+      <section
+        aria-labelledby="calendar-heading"
+        className="mt-16 border-t border-(--st-rule) pt-8"
+      >
+        <h2 id="calendar-heading" className="st-heading mb-6 text-[30px]">
+          In your calendar
+        </h2>
+        <CalendarSection feedUrl={feedUrl} />
+      </section>
+
+      <section
+        aria-labelledby="forwarding-heading"
+        className="mt-16 border-t border-(--st-rule) pt-8"
+      >
+        <h2 id="forwarding-heading" className="st-heading mb-6 text-[30px]">
+          Forward a receipt
+        </h2>
+        <ForwardingSection
+          address={forwardingAddress}
+          accountEmail={email}
+          available={Boolean(forwardingDomain)}
+        />
       </section>
 
       <section

@@ -24,21 +24,26 @@ One calm place for three things people usually track separately or not at all: s
 
 ## Operating Context
 
-- Users add items by hand: a name, a key date, an optional recurrence (every N days, weeks, months or years), an optional amount and currency, notes, and an optional file.
-- Reminders go out by email, by default 30, 7 and 1 day before each occurrence, at the user's chosen time in their own time zone. Default rules can be overridden per item.
-- Sign-in uses an email magic link or Google.
+- Users add items by hand, from a preset for common ones, or by photographing a document or receipt (the dates and amounts are read for them and confirmed before saving): a name, a key date, an optional recurrence (every N days, weeks, months or years), an optional amount and currency, notes, and an optional file.
+- Reminders go out by email, and also as phone or browser notifications once the user installs the app or turns notifications on. By default they come 30, 7 and 1 day before each occurrence, at the user's chosen time in their own time zone. Default rules can be overridden per item.
+- Sign-in uses email and password (with registration and password reset), or Google.
 - The main app screen is a list of upcoming items, and each item can be added, edited and deleted.
+- A spending page shows monthly and yearly subscription totals, subtotals and the next charges. Subscriptions can be marked as no longer used.
+- Common subscriptions and contracts have a how-to-cancel guide with a link and short steps.
+- Kalends installs as a PWA on phones and desktops.
+- Each person can turn on a private calendar feed (an iCal link with a long random token) to see their items in Google, Apple or Outlook Calendar. The link can be replaced or turned off at any time.
+- Each person can turn on a private forwarding address (`<random token>@` the receiving subdomain, received through Resend). Emails forwarded from their own account address, with SPF or DKIM passing, are read by Gemini in the background. The result waits on the home screen to be checked and added, or dismissed. Only the subject and the extracted fields are stored, never the email body or attachments. There is a limit of 20 forwards a day.
 
 ## Capabilities and Constraints
 
 - Stack: Next.js 16 (App Router), React 19, Tailwind CSS 4, Supabase (Postgres with row-level security, auth, private storage), deployed on Vercel.
 - Item kinds: `subscription`, `document`, `contract`.
-- Notification channel today: email only.
+- Notification channels today: email and web push. Inbound email (forwarded receipts) arrives through a Resend webhook at `/api/inbound`.
 - Defaults: EUR, Europe/Brussels, reminders at 09:00.
 - Launch market: the EU, English UI only. Amounts are in euros by default, but any ISO currency code is stored.
 - Business model: freemium (a free tier with limits plus a paid tier). Price, tier limits and which features are paid are **undecided**.
-- Status: Phase 1 is live at kalends.me with open sign-up (email and password, Google optional). The earlier waitlist form is retired; its entries stay in the `waitlist` table.
-- The roadmap shown publicly is not built yet. "Next": read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications. "Later": receipt forwarding by email, shared households, calendar sync, price-rise alerts, native apps.
+- Status: live at kalends.me with open sign-up (email and password, Google optional). The earlier waitlist form is retired; its entries stay in the `waitlist` table.
+- The public roadmap on the homepage has two stages. "Now" (built): read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications, calendar sync, receipt forwarding by email. "Next" (not built yet): shared households, price-rise alerts, native apps.
 
 ## Brand Commitments
 

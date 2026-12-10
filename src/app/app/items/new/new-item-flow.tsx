@@ -10,11 +10,13 @@ export function NewItemFlow({
   initial,
   defaultsLabel,
   presets,
+  forwarded,
 }: {
   userId: string;
   initial: Record<string, string>;
   defaultsLabel: string;
   presets: ReactNode;
+  forwarded: { subject: string; read: boolean; confident: boolean } | null;
 }) {
   const [scan, setScan] = useState<ScanState | null>(null);
 
@@ -27,7 +29,24 @@ export function NewItemFlow({
 
   return (
     <>
-      <ScanPanel userId={userId} onResult={setScan} />
+      {forwarded ? (
+        <p
+          role="status"
+          className={`rounded-[3px] border px-4 py-3 text-[15px] leading-relaxed ${
+            forwarded.read && forwarded.confident
+              ? 'border-(--st-rule)'
+              : 'border-(--st-amber)'
+          }`}
+        >
+          {forwarded.read && forwarded.confident
+            ? `Filled in from your forwarded email${forwarded.subject ? ` “${forwarded.subject}”` : ''}. Check each field before you save.`
+            : forwarded.read
+              ? 'Filled in from your forwarded email, but some details may be missing or wrong. Check each field closely before you save.'
+              : 'We couldn’t read a name or date in your forwarded email. Fill in the details below.'}
+        </p>
+      ) : (
+        <ScanPanel userId={userId} onResult={setScan} />
+      )}
 
       {scan && (
         <p
@@ -46,7 +65,7 @@ export function NewItemFlow({
         </p>
       )}
 
-      {!scan && <div className="mt-8">{presets}</div>}
+      {!scan && !forwarded && <div className="mt-8">{presets}</div>}
 
       <div className="mt-10">
         <ItemForm

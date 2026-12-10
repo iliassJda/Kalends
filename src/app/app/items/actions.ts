@@ -38,6 +38,7 @@ function fieldsFrom(formData: FormData): Record<string, string> {
     unused: formData.get('unused') === 'on' ? 'on' : '',
     unusedSince: String(formData.get('unusedSince') ?? ''),
     keepFile: formData.get('keepFile') === 'on' ? 'on' : '',
+    forwardedId: String(formData.get('forwardedId') ?? ''),
   };
 }
 
@@ -144,6 +145,13 @@ export async function createItem(
   }
   if (filePath && !keep) {
     await supabase.storage.from('documents').remove([filePath]);
+  }
+  // Added from a forwarded email: it leaves the "Forwarded to you" list.
+  if (values.forwardedId) {
+    await supabase
+      .from('forwarded_emails')
+      .delete()
+      .eq('id', values.forwardedId);
   }
   redirect('/app');
 }

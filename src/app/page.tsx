@@ -24,7 +24,7 @@ const watches = [
 const steps = [
   {
     title: 'Add it once',
-    body: 'A name, a date, an amount if there is one. Common ones — Netflix, your passport, car insurance — are a tap away.',
+    body: 'A name, a date, an amount if there is one. Common ones — Netflix, your passport, car insurance — are a tap away, or snap a photo and the details are read for you.',
   },
   {
     title: 'We keep watch',
@@ -32,7 +32,7 @@ const steps = [
   },
   {
     title: 'You’re told in time',
-    body: 'A calm email 30, 7 and 1 day before anything happens, with a direct link to the item so you can decide.',
+    body: 'A calm email 30, 7 and 1 day before anything happens, and a notification on your phone if you like, with a direct link to the item so you can decide.',
   },
 ];
 
@@ -57,7 +57,7 @@ const privacy = [
 
 const horizon = [
   {
-    stage: 'Next',
+    stage: 'Now',
     items: [
       {
         title: 'Photograph it',
@@ -69,28 +69,28 @@ const horizon = [
       },
       {
         title: 'How to cancel',
-        body: 'Clear links and short steps for the most common subscriptions.',
+        body: 'Clear links and short steps for the most common subscriptions and contracts.',
       },
       {
         title: 'On your phone',
         body: 'Install it on your home screen and get reminders as notifications too.',
       },
+      {
+        title: 'In your calendar',
+        body: 'Renewals and expiry dates alongside everything else, in Google, Apple or Outlook Calendar.',
+      },
+      {
+        title: 'Forward a receipt',
+        body: `Forward a confirmation email to your own ${site.name} address. We read the dates and amounts, and you check them before anything is added.`,
+      },
     ],
   },
   {
-    stage: 'Later',
+    stage: 'Next',
     items: [
-      {
-        title: 'Forward a receipt',
-        body: `Forward a confirmation email to your own ${site.name} address, and we'll add it for you, dates and all.`,
-      },
       {
         title: 'Shared households',
         body: 'Invite a partner or housemate. Shared bills stay shared, private things stay private.',
-      },
-      {
-        title: 'In your calendar',
-        body: 'Renewals and expiry dates alongside everything else, in Google or Apple Calendar.',
       },
       {
         title: 'Price-rise alerts',
@@ -364,14 +364,15 @@ export default function Home() {
                 Where we’re heading.
               </h2>
               <p className="max-w-[40ch] text-[16px] leading-relaxed">
-                None of this exists yet. People using {site.name} now help
-                decide what comes first.
+                The first six are running now. The rest doesn’t exist yet, and
+                people using {site.name} help decide what comes first.
               </p>
             </div>
 
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">
-                Planned features. None of them exist yet.
+                Features available now, followed by planned features that don’t
+                exist yet.
               </caption>
               <thead className="max-md:sr-only">
                 <tr className="st-label border-b border-(--st-ink) text-(--st-ink)!">

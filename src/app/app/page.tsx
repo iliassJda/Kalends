@@ -10,6 +10,7 @@ import {
   type UpcomingGroup,
 } from '@/lib/core/upcoming';
 import { requireUser } from '@/lib/server/auth';
+import { ForwardedList } from './forwarded-list';
 
 const GROUP_ORDER: UpcomingGroup[] = ['past', 'week', 'month', 'later'];
 
@@ -33,10 +34,15 @@ function DayTiles({ days }: { days: number }) {
 
 export default async function AppHome() {
   const { supabase, id } = await requireUser();
-  const [{ data: items }, { data: profile }] = await Promise.all([
-    supabase.from('items').select('*'),
-    supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
-  ]);
+  const [{ data: items }, { data: profile }, { data: forwarded }] =
+    await Promise.all([
+      supabase.from('items').select('*'),
+      supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
+      supabase
+        .from('forwarded_emails')
+        .select('id, subject, status, fields')
+        .order('received_at', { ascending: false }),
+    ]);
 
   const today = todayIn(profile?.time_zone ?? 'Europe/Brussels');
   const groups = buildUpcoming(items ?? [], today);
@@ -58,6 +64,7 @@ export default async function AppHome() {
   if (isEmpty) {
     return (
       <div className="max-w-2xl">
+        <ForwardedList items={forwarded ?? []} />
         <h1 className="st-heading text-[44px] sm:text-[56px]">
           Nothing on your board yet.
         </h1>
@@ -95,6 +102,7 @@ export default async function AppHome() {
 
   return (
     <div>
+      <ForwardedList items={forwarded ?? []} />
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <h1 className="st-heading text-[44px] sm:text-[56px]">Upcoming</h1>
         <p className="text-[15px] text-(--st-dim)">
