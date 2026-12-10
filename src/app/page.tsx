@@ -83,6 +83,10 @@ const horizon = [
         title: 'Forward a receipt',
         body: `Forward a confirmation email to your own ${site.name} address. We read the dates and amounts, and you check them before anything is added.`,
       },
+      {
+        title: 'Price-rise alerts',
+        body: 'See when a subscription quietly starts charging you more, and what it adds up to over a year.',
+      },
     ],
   },
   {
@@ -91,10 +95,6 @@ const horizon = [
       {
         title: 'Shared households',
         body: 'Invite a partner or housemate. Shared bills stay shared, private things stay private.',
-      },
-      {
-        title: 'Price-rise alerts',
-        body: 'Know when a subscription quietly starts charging you more.',
       },
       {
         title: 'iPhone & Android apps',
@@ -364,7 +364,7 @@ export default function Home() {
                 Where we’re heading.
               </h2>
               <p className="max-w-[40ch] text-[16px] leading-relaxed">
-                The first six are running now. The rest doesn’t exist yet, and
+                The first seven are running now. The rest doesn’t exist yet, and
                 people using {site.name} help decide what comes first.
               </p>
             </div>
