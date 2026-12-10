@@ -3,15 +3,50 @@ import { requireUser } from '@/lib/server/auth';
 import { CalendarSection } from './calendar-section';
 import { DeleteAccount } from './delete-account';
 import { formatLocalDate } from '@/lib/core/format';
+import { describePlan, isPaying } from '@/lib/core/plan';
+import {
+  billingAvailable,
+  stripe,
+  syncSubscription,
+} from '@/lib/server/billing';
+import { supabaseAdmin } from '@/lib/server/supabase';
 import { ForwardingSection } from './forwarding-section';
 import { HouseholdSection, type HouseholdView } from './household-section';
 import { PhoneSection } from './phone-section';
+import { PlanSection } from './plan-section';
 import { SettingsForm } from './settings-form';
 
 export const metadata: Metadata = { title: 'Settings' };
 
-export default async function SettingsPage() {
+/**
+ * Straight back from Stripe Checkout, the webhook may not have arrived yet:
+ * fetch the subscription directly so the page shows Plus at once.
+ */
+async function syncAfterCheckout(userId: string) {
+  const s = stripe();
+  const { data: row } = await supabaseAdmin
+    .from('billing')
+    .select('stripe_customer_id, status')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (!s || !row || isPaying(row.status)) return;
+  try {
+    const { data } = await s.subscriptions.list({
+      customer: row.stripe_customer_id,
+      status: 'all',
+      limit: 1,
+    });
+    if (data[0]) await syncSubscription(data[0]);
+  } catch {
+    // The webhook will catch up.
+  }
+}
+
+export default async function SettingsPage(props: PageProps<'/app/settings'>) {
+  const query = await props.searchParams;
+  const welcome = query.plus === 'welcome';
   const { supabase, id, email } = await requireUser();
+  if (welcome) await syncAfterCheckout(id);
   const [
     { data: profile },
     { data: rules },
@@ -20,6 +55,8 @@ export default async function SettingsPage() {
     { data: forwarding },
     { data: members },
     { data: invites },
+    { data: billing },
+    { data: plus },
   ] = await Promise.all([
     supabase
       .from('profiles')
@@ -42,8 +79,20 @@ export default async function SettingsPage() {
       .is('accepted_at', null)
       .gt('expires_at', new Date().toISOString())
       .order('created_at'),
+    supabase
+      .from('billing')
+      .select('status, plan_interval, current_period_end, cancel_at_period_end')
+      .maybeSingle(),
+    supabase.rpc('my_plus'),
   ]);
   const me = (members ?? []).find((m) => m.user_id === id);
+  const hasPlus = plus === true;
+  const plan = describePlan(
+    billing,
+    me
+      ? { name: me.households?.name ?? 'your household', managerPays: hasPlus }
+      : null,
+  );
   const household: HouseholdView | null = me
     ? {
         name: me.households?.name ?? 'Your household',
@@ -80,7 +129,22 @@ export default async function SettingsPage() {
     <div className="max-w-xl">
       <h1 className="st-heading mb-10 text-[44px] sm:text-[56px]">Settings</h1>
 
-      <section aria-labelledby="reminders-heading">
+      <section id="plan" aria-labelledby="plan-heading" className="scroll-mt-6">
+        <h2 id="plan-heading" className="st-heading mb-6 text-[30px]">
+          Your plan
+        </h2>
+        <PlanSection
+          plan={plan}
+          hasBilling={billing !== null}
+          available={billingAvailable()}
+          welcome={welcome}
+        />
+      </section>
+
+      <section
+        aria-labelledby="reminders-heading"
+        className="mt-16 border-t border-(--st-rule) pt-8"
+      >
         <h2 id="reminders-heading" className="st-heading mb-6 text-[30px]">
           Reminders
         </h2>
@@ -126,6 +190,7 @@ export default async function SettingsPage() {
           address={forwardingAddress}
           accountEmail={email}
           available={Boolean(forwardingDomain)}
+          plus={hasPlus}
         />
       </section>
 
@@ -137,7 +202,7 @@ export default async function SettingsPage() {
         <h2 id="household-heading" className="st-heading mb-6 text-[30px]">
           Your household
         </h2>
-        <HouseholdSection household={household} />
+        <HouseholdSection household={household} plus={hasPlus} />
       </section>
 
       <section

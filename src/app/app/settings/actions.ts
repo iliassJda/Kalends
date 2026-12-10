@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { parseSettingsForm, type SettingsErrors } from '@/lib/core/settings';
 import { requireUser } from '@/lib/server/auth';
+import { deleteBillingFor } from '@/lib/server/billing';
 import { supabaseAdmin } from '@/lib/server/supabase';
 
 export type SettingsState = {
@@ -72,7 +73,16 @@ export async function deleteAccount(
     return { message: 'Type your email address exactly to confirm.' };
   }
 
-  // Uploaded documents first: they live outside the database.
+  // Stop any Plus subscription first, so nobody is charged for a deleted
+  // account.
+  if (!(await deleteBillingFor(id))) {
+    return {
+      message:
+        'We couldn’t cancel your Plus subscription. Nothing was removed; please try again.',
+    };
+  }
+
+  // Uploaded documents next: they live outside the database.
   const { data: files } = await supabaseAdmin
     .from('items')
     .select('file_path')

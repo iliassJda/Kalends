@@ -8,6 +8,7 @@ import {
   withdrawInvite,
   type HouseholdState,
 } from './household-actions';
+import { PlusNote } from './plus-note';
 
 export type HouseholdView = {
   name: string;
@@ -92,8 +93,11 @@ function InviteForm() {
 
 export function HouseholdSection({
   household,
+  plus,
 }: {
   household: HouseholdView | null;
+  /** Whether the person has Plus (their own, or the household manager's). */
+  plus: boolean;
 }) {
   const [pending, startTransition] = useTransition();
   const [confirming, setConfirming] = useState<string | null>(null);
@@ -116,7 +120,14 @@ export function HouseholdSection({
           partner or housemates. Everyone in the household gets the reminders
           for shared items. Everything else stays private to you.
         </p>
-        <StartHousehold />
+        {plus ? (
+          <StartHousehold />
+        ) : (
+          <PlusNote>
+            Shared households are part of Plus. One subscription covers everyone
+            in it.
+          </PlusNote>
+        )}
       </div>
     );
   }
@@ -212,7 +223,15 @@ export function HouseholdSection({
         </>
       )}
 
-      {household.isOwner && <InviteForm />}
+      {household.isOwner &&
+        (plus ? (
+          <InviteForm />
+        ) : (
+          <PlusNote>
+            Your Plus has ended. Everything already shared keeps working, but to
+            invite anyone new you need Plus again.
+          </PlusNote>
+        ))}
 
       <div className="mt-6 border-t border-(--st-rule) pt-4">
         {confirming === 'leave' ? (

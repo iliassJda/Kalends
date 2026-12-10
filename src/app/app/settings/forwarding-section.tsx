@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { PlusNote } from './plus-note';
 import {
   createForwardingAddress,
   removeForwardingAddress,
@@ -13,10 +14,12 @@ export function ForwardingSection({
   address,
   accountEmail,
   available,
+  plus,
 }: {
   address: string | null;
   accountEmail: string | null;
   available: boolean;
+  plus: boolean;
 }) {
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState('');
@@ -53,6 +56,8 @@ export function ForwardingSection({
         <p className="mt-4 text-[15px]">
           Forwarding isn’t switched on yet. Check back soon.
         </p>
+      ) : !address && !plus ? (
+        <PlusNote>Forwarding receipts is part of Plus.</PlusNote>
       ) : !address ? (
         <button
           type="button"
@@ -84,6 +89,12 @@ export function ForwardingSection({
               Copy
             </button>
           </div>
+          {!plus && (
+            <PlusNote>
+              Forwarding is paused: emails you forward aren’t read while you’re
+              not on Plus.
+            </PlusNote>
+          )}
           <p className="mt-5 text-[14px] leading-relaxed text-(--st-dim)">
             Forward from{' '}
             <span className="font-semibold text-(--st-white)">

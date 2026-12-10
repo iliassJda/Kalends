@@ -9,6 +9,40 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      billing: {
+        Row: {
+          cancel_at_period_end: boolean;
+          current_period_end: string | null;
+          plan_interval: string | null;
+          status: string | null;
+          stripe_customer_id: string;
+          stripe_subscription_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancel_at_period_end?: boolean;
+          current_period_end?: string | null;
+          plan_interval?: string | null;
+          status?: string | null;
+          stripe_customer_id: string;
+          stripe_subscription_id?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          cancel_at_period_end?: boolean;
+          current_period_end?: string | null;
+          plan_interval?: string | null;
+          status?: string | null;
+          stripe_customer_id?: string;
+          stripe_subscription_id?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       calendar_feeds: {
         Row: {
           created_at: string;
@@ -488,11 +522,13 @@ export type Database = {
     Functions: {
       accept_household_invite: { Args: { token: string }; Returns: string };
       create_household: { Args: { household_name: string }; Returns: string };
+      has_plus: { Args: { uid: string }; Returns: boolean };
       is_household_owner: {
         Args: Record<PropertyKey, never>;
         Returns: boolean;
       };
       my_household_id: { Args: Record<PropertyKey, never>; Returns: string };
+      my_plus: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
       forwarded_status: 'reading' | 'read' | 'unreadable' | 'failed';

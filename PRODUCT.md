@@ -30,6 +30,7 @@ One calm place for three things people usually track separately or not at all: s
 - The main app screen is a list of upcoming items, and each item can be added, edited and deleted.
 - A spending page shows monthly and yearly subscription totals, subtotals and the next charges. Subscriptions can be marked as no longer used.
 - Common subscriptions and contracts have a how-to-cancel guide with a link and short steps.
+- Settings has a "Your plan" section: upgrade to Plus (monthly or yearly), or manage billing in Stripe's portal.
 - Kalends installs as a PWA on phones and desktops.
 - Each person can turn on a private calendar feed (an iCal link with a long random token) to see their items in Google, Apple or Outlook Calendar. The link can be replaced or turned off at any time.
 - Each person can turn on a private forwarding address (`<random token>@` the receiving subdomain, received through Resend). Emails forwarded from their own account address, with SPF or DKIM passing, are read by Gemini in the background. The result waits on the home screen to be checked and added, or dismissed. Only the subject and the extracted fields are stored, never the email body or attachments. There is a limit of 20 forwards a day. A forwarded receipt that matches an item the person already tracks (same kind, same or contained name) updates that item instead of adding a copy, and names any price change.
@@ -43,7 +44,8 @@ One calm place for three things people usually track separately or not at all: s
 - Notification channels today: email and web push. Inbound email (forwarded receipts) arrives through a Resend webhook at `/api/inbound`.
 - Defaults: EUR, Europe/Brussels, reminders at 09:00.
 - Launch market: the EU, English UI only. Amounts are in euros by default, but any ISO currency code is stored.
-- Business model: freemium (a free tier with limits plus a paid tier). Price, tier limits and which features are paid are **undecided**.
+- Business model: freemium, decided 10 Dec 2026. **Free**: everything that watches and warns, with no limit on items (tracking, reminders by email and push, spending totals, price-rise alerts, how-to-cancel guides, calendar sync). **Kalends Plus**, €3 a month or €30 a year including VAT, adds the three features that read things for you or involve other people: scanning a document or receipt, forwarding receipts by email, and shared households. Payments go through Stripe (Checkout and the customer portal; cancelling is self-serve and Plus lasts until the end of the paid period).
+- Plus comes from your own subscription or from your household's manager's: one subscription covers the whole household. Starting a household, inviting and joining need the manager to have Plus. If the manager's Plus ends, the household and everything already shared keep working, but nobody new can be invited or join. Without Plus, forwarded emails are ignored (the address is kept, and works again when Plus returns). The database enforces these rules (`my_plus()`, `has_plus()`), not only the UI. Deleting an account cancels its Stripe subscription first.
 - Status: live at kalends.me with open sign-up (email and password, Google optional). The earlier waitlist form is retired; its entries stay in the `waitlist` table.
 - The public roadmap on the homepage has two stages. "Now" (built): read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications, calendar sync, receipt forwarding by email, price-rise alerts, shared households. "Next" (not built yet): native apps.
 
@@ -56,7 +58,7 @@ One calm place for three things people usually track separately or not at all: s
 ## Evidence on Hand
 
 - Landing-page copy and a sample "upcoming" card in `src/app/page.tsx`. The items and amounts on the card are illustrative, not real user data.
-- There are no customers, testimonials, usage numbers, press or pricing yet. Do not invent any of them.
+- There are no customers, testimonials, usage numbers or press yet. Do not invent any of them. Pricing is on the homepage ("Two fares.").
 
 ## Product Principles
 

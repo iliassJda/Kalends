@@ -20,6 +20,13 @@ export async function readScan(path: string): Promise<ScanResult> {
   if (!isOwnDocumentPath(path, id)) {
     return { status: 'error', message: 'That file can’t be read.' };
   }
+  const { data: plus } = await supabase.rpc('my_plus');
+  if (plus !== true) {
+    return {
+      status: 'error',
+      message: 'Scanning is part of Plus. Fill in the details below instead.',
+    };
+  }
 
   const { data: file, error } = await supabase.storage
     .from('documents')

@@ -3,10 +3,11 @@
 import { useState, type ReactNode } from 'react';
 import { createItem } from '../actions';
 import { ItemForm } from '../item-form';
-import { ScanPanel, type ScanState } from './scan-panel';
+import { ScanPanel, ScanUpsell, type ScanState } from './scan-panel';
 
 export function NewItemFlow({
   userId,
+  plus,
   initial,
   defaultsLabel,
   presets,
@@ -14,6 +15,7 @@ export function NewItemFlow({
   household,
 }: {
   userId: string;
+  plus: boolean;
   initial: Record<string, string>;
   defaultsLabel: string;
   presets: ReactNode;
@@ -46,8 +48,10 @@ export function NewItemFlow({
               ? 'Filled in from your forwarded email, but some details may be missing or wrong. Check each field closely before you save.'
               : 'We couldn’t read a name or date in your forwarded email. Fill in the details below.'}
         </p>
-      ) : (
+      ) : plus ? (
         <ScanPanel userId={userId} onResult={setScan} />
+      ) : (
+        <ScanUpsell />
       )}
 
       {scan && (

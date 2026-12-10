@@ -23,6 +23,8 @@ const JOIN_ERRORS: Record<string, string> = {
   P0002: 'This invite has expired or was already used. Ask for a new one.',
   P0003: 'This invite was sent to another email address.',
   P0004: `This household is full: it already has ${MAX_MEMBERS} members.`,
+  P0005: `Shared households are part of ${site.name} Plus. Upgrade in Settings to start one.`,
+  P0006: `This household’s ${site.name} Plus has ended, so nobody new can join. Ask the person who manages it.`,
 };
 
 export function householdError(code: string | undefined): string {

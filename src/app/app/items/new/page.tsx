@@ -20,6 +20,7 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
     { data: forwarded },
     { data: items },
     { data: membership },
+    { data: plus },
   ] = await Promise.all([
     supabase.from('reminder_rules').select('days_before').is('item_id', null),
     forwardedId && /^[0-9a-f-]{36}$/.test(forwardedId)
@@ -37,6 +38,7 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
       .select('households(name)')
       .eq('user_id', id)
       .maybeSingle(),
+    supabase.rpc('my_plus'),
   ]);
   const read =
     forwarded?.status === 'read'
@@ -59,6 +61,7 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
       <NewItemFlow
         key={forwarded?.id ?? preset?.id ?? 'blank'}
         userId={id}
+        plus={plus === true}
         household={
           membership?.households ? { name: membership.households.name } : null
         }

@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useId, useState } from 'react';
 import { browserSupabase } from '@/lib/browser/supabase';
 import { documentExtension } from '@/lib/core/documents';
+import { PLUS } from '@/lib/core/plan';
 import { scanFileProblem, type ScanFields } from '@/lib/core/scan';
 import { readScan } from '../scan-actions';
 
@@ -126,6 +128,25 @@ export function ScanPanel({
           {error}
         </p>
       )}
+    </section>
+  );
+}
+
+/** In place of the scan panel for people without Plus. */
+export function ScanUpsell() {
+  return (
+    <section className="rounded-[3px] border border-(--st-rule) p-5 sm:p-6">
+      <h2 className="st-heading text-[26px]">Scan a document or receipt</h2>
+      <p className="mt-2 text-[15px] leading-relaxed text-(--st-dim)">
+        With {PLUS.name}, take a photo or pick a PDF and we fill in the name,
+        date and amount for you. Or fill them in yourself below; that’s free.
+      </p>
+      <Link
+        href="/app/settings#plan"
+        className="st-focus mt-4 inline-block text-[15px] font-semibold underline decoration-(--st-yellow) decoration-2 underline-offset-4 hover:text-(--st-yellow)"
+      >
+        Get {PLUS.name} from {PLUS.monthly} a month
+      </Link>
     </section>
   );
 }

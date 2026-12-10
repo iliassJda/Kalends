@@ -1,3 +1,4 @@
+import { PLUS } from '@/lib/core/plan';
 import { site } from '@/lib/core/site';
 import { DepartureBoard, MessageBoard } from './landing/departure-board';
 import { Wordmark } from './wordmark';
@@ -33,6 +34,33 @@ const steps = [
   {
     title: 'You’re told in time',
     body: 'A calm email 30, 7 and 1 day before anything happens, and a notification on your phone if you like, with a direct link to the item so you can decide.',
+  },
+];
+
+const fares = [
+  {
+    name: 'Free',
+    price: '€0',
+    per: 'for as long as you like',
+    lead: 'Everything you need to never be caught out.',
+    items: [
+      'Unlimited subscriptions, documents and contracts',
+      'Reminders by email, on your phone and in your browser',
+      'Spending totals and price-rise alerts',
+      'How-to-cancel guides',
+      'Your dates in Google, Apple or Outlook Calendar',
+    ],
+  },
+  {
+    name: PLUS.name,
+    price: PLUS.monthly,
+    per: `a month, or ${PLUS.yearly} a year`,
+    lead: 'Everything in Free, plus less typing and more people.',
+    items: [
+      'Scan a document or receipt to fill in an item',
+      'Forward receipts by email',
+      'A shared household of up to 6 people, all covered by one subscription',
+    ],
   },
 ];
 
@@ -415,6 +443,71 @@ export default function Home() {
                 </tbody>
               ))}
             </table>
+          </div>
+        </section>
+
+        {/* Fares: two tickets on the concourse */}
+        <section
+          id="pricing"
+          aria-labelledby="pricing-heading"
+          className="mx-auto w-full max-w-[1320px] scroll-mt-4 px-4 py-24 sm:px-8 sm:py-32"
+        >
+          <div className="flex flex-col justify-between gap-6 border-b border-(--st-rule) pb-8 md:flex-row md:items-end">
+            <h2
+              id="pricing-heading"
+              className={`${heading} text-[clamp(2.5rem,5.6vw,5rem)]`}
+            >
+              Two fares.
+            </h2>
+            <p className="max-w-[40ch] text-[16px] leading-relaxed text-(--st-dim)">
+              Keeping track and being reminded is free, with no limit on what
+              you add. Prices include VAT; cancel {PLUS.name} any time.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {fares.map((fare) => {
+              const paid = fare.name === PLUS.name;
+              return (
+                <div
+                  key={fare.name}
+                  className={`rounded-[3px] border p-6 sm:p-8 ${
+                    paid ? 'border-(--st-yellow)' : 'border-(--st-rule)'
+                  }`}
+                >
+                  <h3
+                    className={`st-cond text-[28px] leading-none font-bold ${
+                      paid ? 'text-(--st-yellow)' : ''
+                    }`}
+                  >
+                    {fare.name}
+                  </h3>
+                  <p className="mt-5 flex flex-wrap items-baseline gap-x-3">
+                    <span className="st-cond st-num text-[56px] leading-none font-bold">
+                      {fare.price}
+                    </span>
+                    <span className="text-[15px] text-(--st-dim)">
+                      {fare.per}
+                    </span>
+                  </p>
+                  <p className="mt-5 text-[16px] leading-relaxed">
+                    {fare.lead}
+                  </p>
+                  <ul className="mt-5 grid gap-2.5 border-t border-(--st-rule) pt-5">
+                    {fare.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-3 text-[15px] leading-relaxed text-(--st-dim)"
+                      >
+                        <span aria-hidden="true" className="text-(--st-yellow)">
+                          ■
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </section>
 

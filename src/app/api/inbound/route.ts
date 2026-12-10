@@ -4,6 +4,7 @@ import {
   tokenFromRecipients,
   verifyWebhookSignature,
 } from '@/lib/core/forwarding';
+import { hasPlus } from '@/lib/server/billing';
 import { processForwardedEmail } from '@/lib/server/inbound';
 import { supabaseAdmin as db } from '@/lib/server/supabase';
 
@@ -73,6 +74,8 @@ export async function POST(request: NextRequest) {
   const { data: account } = await db.auth.admin.getUserById(address.user_id);
   const accountEmail = account.user?.email;
   if (!accountEmail || !isFromAccount(data.from, accountEmail)) return done();
+  // Reading forwarded emails is part of Plus; without it they're ignored.
+  if (!(await hasPlus(address.user_id))) return done();
 
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count } = await db

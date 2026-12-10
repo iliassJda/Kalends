@@ -34,7 +34,7 @@ type Person = {
 
 const people: Person[] = [];
 
-async function person(label: string): Promise<Person> {
+async function person(label: string, plus = true): Promise<Person> {
   const email = `hh-${label}-${randomUUID().slice(0, 8)}@kalends.test`;
   const password = randomUUID();
   const { data, error } = await admin.auth.admin.createUser({
@@ -51,6 +51,8 @@ async function person(label: string): Promise<Person> {
     password,
   });
   if (signInError) throw signInError;
+  // Households need Plus (see the plus migration).
+  if (plus) await setPlan(data.user.id, 'active');
   const { data: item, error: itemError } = await client
     .from('items')
     .insert({
@@ -64,6 +66,16 @@ async function person(label: string): Promise<Person> {
   const p = { id: data.user.id, email, client, privateItem: item.id };
   people.push(p);
   return p;
+}
+
+/** Gives someone a Stripe subscription status, as the webhook would. */
+async function setPlan(userId: string, status: string) {
+  const { error } = await admin.from('billing').upsert({
+    user_id: userId,
+    stripe_customer_id: `cus_test_${userId}`,
+    status,
+  });
+  if (error) throw error;
 }
 
 async function addItem(p: Person, name: string, amount = 10) {
@@ -528,5 +540,65 @@ describe('size', () => {
       token,
     });
     expect(error?.message).toMatch(/full/i);
+  });
+});
+
+describe('Plus', () => {
+  it('starting a household needs Plus', async () => {
+    const free = await person('free', false);
+    const { error } = await free.client.rpc('create_household', {
+      household_name: 'No plan',
+    });
+    expect(error?.code).toBe('P0005');
+  });
+
+  it('members get Plus from the manager, and lose it when that ends', async () => {
+    const manager = await person('manager');
+    const member = await person('member', false);
+    const { data: id } = await manager.client.rpc('create_household', {
+      household_name: 'Covered',
+    });
+    const token = await invite(manager, id as string, member.email);
+    expect(
+      (await member.client.rpc('accept_household_invite', { token })).error,
+    ).toBeNull();
+    expect((await member.client.rpc('my_plus')).data).toBe(true);
+
+    await setPlan(manager.id, 'canceled');
+    expect((await member.client.rpc('my_plus')).data).toBe(false);
+    expect((await manager.client.rpc('my_plus')).data).toBe(false);
+
+    // What's shared keeps working, but nobody new can be invited or join.
+    const shared = await addItem(manager, 'Internet');
+    await manager.client
+      .from('items')
+      .update({ household_id: id as string })
+      .eq('id', shared);
+    const { data: seen } = await member.client
+      .from('items')
+      .select('id')
+      .eq('id', shared);
+    expect(seen).toHaveLength(1);
+
+    const late = await person('late', false);
+    const { error: inviteError } = await manager.client
+      .from('household_invites')
+      .insert({
+        household_id: id as string,
+        email: late.email,
+        token_hash: createHash('sha256').update('x').digest('hex'),
+        invited_by: manager.id,
+      });
+    expect(inviteError).not.toBeNull();
+
+    // An invite sent while Plus was on stops working once it ends.
+    await setPlan(manager.id, 'active');
+    const lateToken = await invite(manager, id as string, late.email);
+    await setPlan(manager.id, 'canceled');
+    const { error: joinError } = await late.client.rpc(
+      'accept_household_invite',
+      { token: lateToken },
+    );
+    expect(joinError?.code).toBe('P0006');
   });
 });

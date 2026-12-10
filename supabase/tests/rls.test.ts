@@ -351,6 +351,13 @@ describe('forwarding stays private', () => {
   let forwardedId: string;
 
   beforeAll(async () => {
+    // A forwarding address needs Plus.
+    const { error: billingError } = await admin.from('billing').insert({
+      user_id: alice.id,
+      stripe_customer_id: `cus_test_${randomUUID()}`,
+      status: 'active',
+    });
+    if (billingError) throw billingError;
     const { error } = await alice.client
       .from('forwarding_addresses')
       .insert({ user_id: alice.id, token: 'abcdefghijklmnopqrst' });
@@ -474,5 +481,63 @@ describe('price history', () => {
       .eq('item_id', alice.itemId);
     const { data } = await history();
     expect(data).toEqual([]);
+  });
+});
+
+describe('Plus', () => {
+  it('without Plus, there is no forwarding address', async () => {
+    const { error } = await bob.client
+      .from('forwarding_addresses')
+      .insert({ user_id: bob.id, token: 'bcdefghijklmnopqrstu' });
+    expect(error).not.toBeNull();
+    const { data } = await bob.client.rpc('my_plus');
+    expect(data).toBe(false);
+  });
+
+  it('billing is readable only by its owner and never writable by them', async () => {
+    const { data: own } = await alice.client.from('billing').select('status');
+    expect(own).toEqual([{ status: 'active' }]);
+    const { data: others } = await bob.client.from('billing').select('status');
+    expect(others ?? []).toEqual([]);
+
+    const { error: insertError } = await bob.client.from('billing').insert({
+      user_id: bob.id,
+      stripe_customer_id: 'cus_fake',
+      status: 'active',
+    });
+    expect(insertError).not.toBeNull();
+    await alice.client
+      .from('billing')
+      .update({ status: 'canceled' })
+      .eq('user_id', alice.id);
+    const { data: still } = await admin
+      .from('billing')
+      .select('status')
+      .eq('user_id', alice.id)
+      .single();
+    expect(still?.status).toBe('active');
+  });
+
+  it('my_plus follows the subscription status', async () => {
+    expect((await alice.client.rpc('my_plus')).data).toBe(true);
+    await admin
+      .from('billing')
+      .update({ status: 'past_due' })
+      .eq('user_id', alice.id);
+    expect((await alice.client.rpc('my_plus')).data).toBe(true);
+    await admin
+      .from('billing')
+      .update({ status: 'canceled' })
+      .eq('user_id', alice.id);
+    expect((await alice.client.rpc('my_plus')).data).toBe(false);
+    await admin
+      .from('billing')
+      .update({ status: 'active' })
+      .eq('user_id', alice.id);
+  });
+
+  it('people can’t ask about someone else’s plan', async () => {
+    const { error } = await bob.client.rpc('has_plus', { uid: alice.id });
+    expect(error).not.toBeNull();
   });
 });
