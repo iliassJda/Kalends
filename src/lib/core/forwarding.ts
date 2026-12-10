@@ -169,21 +169,39 @@ export function buildForwardedEmail(input: {
   subject: string;
   fields: ScanFields | null;
   appUrl: string;
+  /** An item the person already tracks that this receipt belongs to. */
+  match?: { name: string; keyDate: string; price: string | null } | null;
 }): { subject: string; text: string; html: string } {
   const base = input.appUrl.replace(/\/+$/, '');
+  // The page sends a matched receipt on to that item's update form.
   const url = `${base}/app/items/new?forwarded=${input.forwardedId}`;
   const fields = input.fields;
+  const match = fields?.name ? input.match : null;
   const forwarded = input.subject ? `“${input.subject}”` : 'your email';
 
-  const subject = fields?.name
-    ? `Check and add ${fields.name}`
-    : 'We couldn’t read your forwarded email';
-  const detail = fields?.name
-    ? fields.keyDate
-      ? `We read ${forwarded}: ${fields.name}, next date ${formatLocalDate(fields.keyDate)}. Check the details and add it.`
-      : `We read ${forwarded}: ${fields.name}, but found no date. Add the date and save it.`
-    : `We couldn’t find a name or date in ${forwarded}. You can add it yourself.`;
-  const button = fields?.name ? 'Check and add' : 'Add it yourself';
+  const subject = match
+    ? `Update ${match.name}`
+    : fields?.name
+      ? `Check and add ${fields.name}`
+      : 'We couldn’t read your forwarded email';
+  const detail = match
+    ? [
+        `${forwarded} looks like your ${match.name}, next date ${formatLocalDate(match.keyDate)}.`,
+        match.price ? `The price went ${match.price}.` : '',
+        'Check the details and update it.',
+      ]
+        .filter(Boolean)
+        .join(' ')
+    : fields?.name
+      ? fields.keyDate
+        ? `We read ${forwarded}: ${fields.name}, next date ${formatLocalDate(fields.keyDate)}. Check the details and add it.`
+        : `We read ${forwarded}: ${fields.name}, but found no date. Add the date and save it.`
+      : `We couldn’t find a name or date in ${forwarded}. You can add it yourself.`;
+  const button = match
+    ? 'Check and update'
+    : fields?.name
+      ? 'Check and add'
+      : 'Add it yourself';
 
   const text = [
     detail,

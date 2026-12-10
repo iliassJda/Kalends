@@ -64,7 +64,7 @@ export default async function AppHome() {
   if (isEmpty) {
     return (
       <div className="max-w-2xl">
-        <ForwardedList items={forwarded ?? []} />
+        <ForwardedList items={forwarded ?? []} tracked={items ?? []} />
         <h1 className="st-heading text-[44px] sm:text-[56px]">
           Nothing on your board yet.
         </h1>
@@ -102,7 +102,7 @@ export default async function AppHome() {
 
   return (
     <div>
-      <ForwardedList items={forwarded ?? []} />
+      <ForwardedList items={forwarded ?? []} tracked={items ?? []} />
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <h1 className="st-heading text-[44px] sm:text-[56px]">Upcoming</h1>
         <p className="text-[15px] text-(--st-dim)">

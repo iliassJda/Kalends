@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { findMatchingItem } from '@/lib/core/matching';
 import { findPreset, PRESETS } from '@/lib/core/presets';
 import { describeReminderDays } from '@/lib/core/settings';
 import { requireUser } from '@/lib/server/auth';
@@ -13,20 +15,31 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
   const forwardedId =
     typeof query.forwarded === 'string' ? query.forwarded : null;
   const { supabase, id } = await requireUser();
-  const [{ data: defaults }, { data: forwarded }] = await Promise.all([
-    supabase.from('reminder_rules').select('days_before').is('item_id', null),
-    forwardedId && /^[0-9a-f-]{36}$/.test(forwardedId)
-      ? supabase
-          .from('forwarded_emails')
-          .select('id, subject, status, fields, confident')
-          .eq('id', forwardedId)
-          .maybeSingle()
-      : Promise.resolve({ data: null }),
-  ]);
+  const [{ data: defaults }, { data: forwarded }, { data: items }] =
+    await Promise.all([
+      supabase.from('reminder_rules').select('days_before').is('item_id', null),
+      forwardedId && /^[0-9a-f-]{36}$/.test(forwardedId)
+        ? supabase
+            .from('forwarded_emails')
+            .select('id, subject, status, fields, confident')
+            .eq('id', forwardedId)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+      forwardedId
+        ? supabase.from('items').select('id, kind, name')
+        : Promise.resolve({ data: null }),
+    ]);
   const read =
     forwarded?.status === 'read'
       ? (forwarded.fields as Record<string, string> | null)
       : null;
+  // A receipt for something already tracked updates that item instead,
+  // unless the person chose to add it as a new one.
+  const match =
+    read && query.new !== '1' ? findMatchingItem(items ?? [], read) : null;
+  if (forwarded && match) {
+    redirect(`/app/items/${match.id}?forwarded=${forwarded.id}`);
+  }
 
   return (
     <div className="max-w-xl">

@@ -114,6 +114,12 @@ function toRow(value: ItemInput) {
   };
 }
 
+// Saved from a forwarded email: it leaves the "Forwarded to you" list.
+async function clearForwarded(supabase: UserClient, forwardedId: string) {
+  if (!forwardedId) return;
+  await supabase.from('forwarded_emails').delete().eq('id', forwardedId);
+}
+
 const SAVE_FAILED = 'We couldn’t save this. Please try again.';
 
 export async function createItem(
@@ -146,13 +152,7 @@ export async function createItem(
   if (filePath && !keep) {
     await supabase.storage.from('documents').remove([filePath]);
   }
-  // Added from a forwarded email: it leaves the "Forwarded to you" list.
-  if (values.forwardedId) {
-    await supabase
-      .from('forwarded_emails')
-      .delete()
-      .eq('id', values.forwardedId);
-  }
+  await clearForwarded(supabase, values.forwardedId);
   redirect('/app');
 }
 
@@ -180,6 +180,7 @@ export async function updateItem(
   if (!(await saveReminders(supabase, userId, id, parsed.reminders))) {
     return { errors: {}, message: SAVE_FAILED, values };
   }
+  await clearForwarded(supabase, values.forwardedId);
   redirect('/app');
 }
 

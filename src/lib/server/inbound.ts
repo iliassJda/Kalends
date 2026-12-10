@@ -11,6 +11,7 @@ import {
   SCAN_MIME_TYPES,
   type ScanFields,
 } from '@/lib/core/scan';
+import { describePriceChange, matchForwarded } from '@/lib/core/matching';
 import { sendEmail } from './email';
 import { readEmail } from './gemini';
 import { sendPushToUser } from './push';
@@ -78,13 +79,27 @@ async function tellPerson(
   subject: string,
   fields: ScanFields | null,
 ) {
-  const { data } = await db.auth.admin.getUserById(userId);
+  const [{ data }, { data: items }] = await Promise.all([
+    db.auth.admin.getUserById(userId),
+    fields
+      ? db
+          .from('items')
+          .select('id, kind, name, key_date, amount, currency')
+          .eq('user_id', userId)
+      : Promise.resolve({ data: null }),
+  ]);
   const to = data.user?.email;
+  const found = matchForwarded(items ?? [], fields);
   const content = buildForwardedEmail({
     forwardedId,
     subject,
     fields,
     appUrl: process.env.APP_URL ?? 'http://localhost:3000',
+    match: found && {
+      name: found.item.name,
+      keyDate: found.update.keyDate,
+      price: found.update.price && describePriceChange(found.update.price),
+    },
   });
   await Promise.allSettled([
     to ? sendEmail({ ...content, to }) : Promise.resolve(),

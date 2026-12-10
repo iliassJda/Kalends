@@ -193,3 +193,48 @@ describe('buildForwardedEmail', () => {
     expect(email.html).toContain('&lt;b&gt;Hi&lt;/b&gt;');
   });
 });
+
+describe('buildForwardedEmail for something already tracked', () => {
+  const fields = {
+    kind: 'subscription',
+    name: 'Claude Pro',
+    keyDate: '2027-01-17',
+    repeat: '1-month',
+    amount: '21.78',
+    currency: 'EUR',
+  };
+
+  it('asks to update the item and names the price rise', () => {
+    const email = buildForwardedEmail({
+      forwardedId: 'f1',
+      subject: 'Your receipt',
+      fields,
+      appUrl: 'https://kalends.me/',
+      match: {
+        name: 'Claude Pro',
+        keyDate: '2027-01-17',
+        price: 'up from €18.15 to €21.78',
+      },
+    });
+    expect(email.subject).toBe('Update Claude Pro');
+    expect(email.text).toContain(
+      'looks like your Claude Pro, next date 17 Jan 2027',
+    );
+    expect(email.text).toContain('The price went up from €18.15 to €21.78.');
+    expect(email.text).toContain(
+      'Check and update: https://kalends.me/app/items/new?forwarded=f1',
+    );
+  });
+
+  it('leaves out the price when it did not change', () => {
+    const email = buildForwardedEmail({
+      forwardedId: 'f1',
+      subject: '',
+      fields,
+      appUrl: 'https://kalends.me',
+      match: { name: 'Claude Pro', keyDate: '2027-01-17', price: null },
+    });
+    expect(email.text).not.toContain('price');
+    expect(email.html).toContain('Check and update');
+  });
+});
