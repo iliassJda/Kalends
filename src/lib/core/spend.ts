@@ -10,6 +10,8 @@ export type SpendItem = {
   recurrence_unit: RecurrenceUnit | null;
   recurrence_interval: number | null;
   unused_since: string | null;
+  /** Set when the item is shared with the household. */
+  household_id?: string | null;
 };
 
 const PER_YEAR: Record<RecurrenceUnit, number> = {

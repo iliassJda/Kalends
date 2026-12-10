@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { isOwnDocumentPath } from '@/lib/core/documents';
 import {
@@ -39,6 +40,7 @@ function fieldsFrom(formData: FormData): Record<string, string> {
     unusedSince: String(formData.get('unusedSince') ?? ''),
     keepFile: formData.get('keepFile') === 'on' ? 'on' : '',
     forwardedId: String(formData.get('forwardedId') ?? ''),
+    shared: formData.get('shared') === 'on' ? 'on' : '',
   };
 }
 
@@ -58,10 +60,19 @@ function parseReminders(
 
 type UserClient = Awaited<ReturnType<typeof requireUser>>['supabase'];
 
+/** The household to share into when "Share" is ticked, if the person has one. */
+async function householdFor(supabase: UserClient, shared: string) {
+  if (shared !== 'on') return null;
+  const { data } = await supabase.rpc('my_household_id');
+  return (data as string | null) ?? null;
+}
+
 // An item's own rules replace the defaults; no own rules means defaults apply.
+// They belong to the item, stored under the person who added it, so they
+// apply to everyone it's shared with.
 async function saveReminders(
   supabase: UserClient,
-  userId: string,
+  ownerId: string,
   itemId: string,
   reminders: Reminders,
 ): Promise<boolean> {
@@ -73,7 +84,7 @@ async function saveReminders(
   if (!reminders.custom) return true;
   const { error } = await supabase.from('reminder_rules').insert(
     reminders.days.map((d) => ({
-      user_id: userId,
+      user_id: ownerId,
       item_id: itemId,
       days_before: d,
     })),
@@ -142,6 +153,7 @@ export async function createItem(
       ...toRow(parsed.value),
       unused_since: unusedSince(parsed.value, values),
       file_path: keep ? filePath : null,
+      household_id: await householdFor(supabase, values.shared),
     })
     .select('id')
     .single();
@@ -166,18 +178,30 @@ export async function updateItem(
   if (!parsed.ok) return { errors: parsed.errors, values };
 
   const { supabase, id: userId } = await requireUser();
+  const { data: current } = await supabase
+    .from('items')
+    .select('user_id')
+    .eq('id', id)
+    .maybeSingle();
+  if (!current) return { errors: {}, message: SAVE_FAILED, values };
+  // Only the person who added it decides whether it's shared.
+  const sharing =
+    current.user_id === userId
+      ? { household_id: await householdFor(supabase, values.shared) }
+      : {};
   const { data, error } = await supabase
     .from('items')
     .update({
       ...toRow(parsed.value),
       unused_since: unusedSince(parsed.value, values),
+      ...sharing,
     })
     .eq('id', id)
     .select('id');
   if (error || data.length === 0) {
     return { errors: {}, message: SAVE_FAILED, values };
   }
-  if (!(await saveReminders(supabase, userId, id, parsed.reminders))) {
+  if (!(await saveReminders(supabase, current.user_id, id, parsed.reminders))) {
     return { errors: {}, message: SAVE_FAILED, values };
   }
   await clearForwarded(supabase, values.forwardedId);
@@ -215,4 +239,26 @@ export async function removeDocument(id: string) {
     }
   }
   redirect(`/app/items/${id}`);
+}
+
+/** Turns reminders for a shared item off or on again, for this person only. */
+export async function setMuted(
+  itemId: string,
+  muted: boolean,
+): Promise<{ ok: boolean }> {
+  const { supabase, id: userId } = await requireUser();
+  const { error } = muted
+    ? await supabase
+        .from('item_mutes')
+        .upsert(
+          { user_id: userId, item_id: itemId },
+          { ignoreDuplicates: true },
+        )
+    : await supabase
+        .from('item_mutes')
+        .delete()
+        .eq('user_id', userId)
+        .eq('item_id', itemId);
+  revalidatePath(`/app/items/${itemId}`);
+  return { ok: !error };
 }

@@ -1,5 +1,6 @@
 import 'server-only';
 import { todayIn } from '@/lib/core/dates';
+import { remindersFor } from '@/lib/core/household';
 import { dueReminders, type DueReminder } from '@/lib/core/reminders';
 import { sendReminder, type Channel, type ReminderTarget } from './notify';
 import { pushConfigured } from './push';
@@ -43,8 +44,10 @@ async function claim(
   channel: Channel,
   now: Date,
 ): Promise<string | null> {
+  // Per person: each household member gets their own reminder.
   const key = {
     item_id: due.itemId,
+    user_id: userId,
     occurrence_date: due.occurrenceDate,
     days_before: due.daysBefore,
     channel,
@@ -55,13 +58,12 @@ async function claim(
     .upsert(
       {
         ...key,
-        user_id: userId,
         status: 'pending',
         attempts: 1,
         last_attempt_at: now.toISOString(),
       },
       {
-        onConflict: 'item_id,occurrence_date,days_before,channel',
+        onConflict: 'item_id,user_id,occurrence_date,days_before,channel',
         ignoreDuplicates: true,
       },
     )
@@ -128,33 +130,101 @@ export async function runReminders(now = new Date()): Promise<RunSummary> {
   if (reachable.length === 0) return summary;
   const userIds = reachable.map((p) => p.id);
 
-  const [items, rules] = await Promise.all([
+  const [memberships, mutes] = await Promise.all([
     fetchAll((from, to) =>
       db
-        .from('items')
-        .select(
-          'id, user_id, kind, name, key_date, recurrence_unit, recurrence_interval, amount, currency, unused_since',
-        )
+        .from('household_members')
+        .select('user_id, household_id')
         .in('user_id', userIds)
-        .order('id')
+        .order('user_id')
         .range(from, to),
     ),
     fetchAll((from, to) =>
       db
-        .from('reminder_rules')
-        .select('user_id, item_id, days_before')
+        .from('item_mutes')
+        .select('user_id, item_id')
         .in('user_id', userIds)
-        .order('id')
+        .order('item_id')
         .range(from, to),
     ),
   ]);
+  const householdOf = new Map(
+    memberships.map((m) => [m.user_id, m.household_id]),
+  );
+  const householdIds = [...new Set(householdOf.values())];
+
+  const ITEM_FIELDS =
+    'id, user_id, household_id, kind, name, key_date, recurrence_unit, recurrence_interval, amount, currency, unused_since';
+  const [ownItems, sharedItems] = await Promise.all([
+    fetchAll((from, to) =>
+      db
+        .from('items')
+        .select(ITEM_FIELDS)
+        .in('user_id', userIds)
+        .order('id')
+        .range(from, to),
+    ),
+    // Shared items can belong to someone who has reminders turned off.
+    householdIds.length > 0
+      ? fetchAll((from, to) =>
+          db
+            .from('items')
+            .select(ITEM_FIELDS)
+            .in('household_id', householdIds)
+            .order('id')
+            .range(from, to),
+        )
+      : Promise.resolve([]),
+  ]);
+  const items = [
+    ...new Map([...ownItems, ...sharedItems].map((i) => [i.id, i])).values(),
+  ];
+
+  const sharedIds = [...new Set(sharedItems.map((i) => i.id))];
+  const [defaultRules, sharedRules] = await Promise.all([
+    fetchAll((from, to) =>
+      db
+        .from('reminder_rules')
+        .select('id, user_id, item_id, days_before')
+        .in('user_id', userIds)
+        .order('id')
+        .range(from, to),
+    ),
+    // An item's own days are stored under whoever added it.
+    sharedIds.length > 0
+      ? fetchAll((from, to) =>
+          db
+            .from('reminder_rules')
+            .select('id, user_id, item_id, days_before')
+            .in('item_id', sharedIds)
+            .order('id')
+            .range(from, to),
+        )
+      : Promise.resolve([]),
+  ]);
+  const rules = [
+    ...new Map(
+      [...defaultRules, ...sharedRules].map((r) => [r.id, r]),
+    ).values(),
+  ];
 
   for (const profile of reachable) {
-    const own = items.filter((i) => i.user_id === profile.id);
+    const mine = remindersFor(
+      {
+        id: profile.id,
+        householdId: householdOf.get(profile.id) ?? null,
+        muted: new Set(
+          mutes.filter((m) => m.user_id === profile.id).map((m) => m.item_id),
+        ),
+      },
+      items,
+      rules,
+    );
+    const own = mine.items;
     if (own.length === 0) continue;
     const due = dueReminders(
       own,
-      rules.filter((r) => r.user_id === profile.id),
+      mine.rules,
       {
         timeZone: profile.time_zone,
         reminderTime: profile.reminder_time,

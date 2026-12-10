@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { requireUser } from '@/lib/server/auth';
 import { CalendarSection } from './calendar-section';
 import { DeleteAccount } from './delete-account';
+import { formatLocalDate } from '@/lib/core/format';
 import { ForwardingSection } from './forwarding-section';
+import { HouseholdSection, type HouseholdView } from './household-section';
 import { PhoneSection } from './phone-section';
 import { SettingsForm } from './settings-form';
 
@@ -16,6 +18,8 @@ export default async function SettingsPage() {
     { count: deviceCount },
     { data: feed },
     { data: forwarding },
+    { data: members },
+    { data: invites },
   ] = await Promise.all([
     supabase
       .from('profiles')
@@ -28,7 +32,35 @@ export default async function SettingsPage() {
       .select('id', { count: 'exact', head: true }),
     supabase.from('calendar_feeds').select('token').maybeSingle(),
     supabase.from('forwarding_addresses').select('token').maybeSingle(),
+    supabase
+      .from('household_members')
+      .select('user_id, email, role, households(name)')
+      .order('joined_at'),
+    supabase
+      .from('household_invites')
+      .select('id, email, expires_at')
+      .is('accepted_at', null)
+      .gt('expires_at', new Date().toISOString())
+      .order('created_at'),
   ]);
+  const me = (members ?? []).find((m) => m.user_id === id);
+  const household: HouseholdView | null = me
+    ? {
+        name: me.households?.name ?? 'Your household',
+        isOwner: me.role === 'owner',
+        myId: id,
+        members: (members ?? []).map((m) => ({
+          userId: m.user_id,
+          email: m.email,
+          role: m.role,
+        })),
+        invites: (invites ?? []).map((i) => ({
+          id: i.id,
+          email: i.email,
+          expiresOn: formatLocalDate(i.expires_at.slice(0, 10)),
+        })),
+      }
+    : null;
   const forwardingDomain = process.env.FORWARDING_DOMAIN ?? null;
   const forwardingAddress =
     forwarding && forwardingDomain
@@ -95,6 +127,17 @@ export default async function SettingsPage() {
           accountEmail={email}
           available={Boolean(forwardingDomain)}
         />
+      </section>
+
+      <section
+        id="household"
+        aria-labelledby="household-heading"
+        className="mt-16 border-t border-(--st-rule) pt-8"
+      >
+        <h2 id="household-heading" className="st-heading mb-6 text-[30px]">
+          Your household
+        </h2>
+        <HouseholdSection household={household} />
       </section>
 
       <section

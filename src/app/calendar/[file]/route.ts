@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { buildCalendar, isFeedToken, type FeedItem } from '@/lib/core/calendar';
 import { todayIn } from '@/lib/core/dates';
+import { visibleItemsFilter } from '@/lib/server/household';
 import { supabaseAdmin } from '@/lib/server/supabase';
 
 const notFound = () =>
@@ -28,6 +29,7 @@ export async function GET(
     .eq('token', token)
     .maybeSingle();
   if (!feed) return notFound();
+  const visible = await visibleItemsFilter(feed.user_id);
 
   const [{ data: profile }, { data: items, error }] = await Promise.all([
     supabaseAdmin
@@ -40,7 +42,7 @@ export async function GET(
       .select(
         'id, kind, name, key_date, recurrence_unit, recurrence_interval, amount, currency, unused_since',
       )
-      .eq('user_id', feed.user_id)
+      .or(visible)
       .order('key_date'),
   ]);
   if (error) {

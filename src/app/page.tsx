@@ -87,15 +87,15 @@ const horizon = [
         title: 'Price-rise alerts',
         body: 'See when a subscription quietly starts charging you more, and what it adds up to over a year.',
       },
+      {
+        title: 'Shared households',
+        body: 'Invite a partner or housemate and share the bills you share. Everyone gets the reminders; private things stay private.',
+      },
     ],
   },
   {
     stage: 'Next',
     items: [
-      {
-        title: 'Shared households',
-        body: 'Invite a partner or housemate. Shared bills stay shared, private things stay private.',
-      },
       {
         title: 'iPhone & Android apps',
         body: 'Native apps with reminders you can rely on, wherever you are.',
@@ -364,7 +364,7 @@ export default function Home() {
                 Where we’re heading.
               </h2>
               <p className="max-w-[40ch] text-[16px] leading-relaxed">
-                The first seven are running now. The rest doesn’t exist yet, and
+                The first eight are running now. The rest doesn’t exist yet, and
                 people using {site.name} help decide what comes first.
               </p>
             </div>

@@ -81,12 +81,134 @@ export type Database = {
         };
         Relationships: [];
       };
+      household_invites: {
+        Row: {
+          accepted_at: string | null;
+          created_at: string;
+          email: string;
+          expires_at: string;
+          household_id: string;
+          id: string;
+          invited_by: string | null;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          created_at?: string;
+          email: string;
+          expires_at?: string;
+          household_id: string;
+          id?: string;
+          invited_by?: string | null;
+          token_hash: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          created_at?: string;
+          email?: string;
+          expires_at?: string;
+          household_id?: string;
+          id?: string;
+          invited_by?: string | null;
+          token_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'household_invites_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      household_members: {
+        Row: {
+          email: string;
+          household_id: string;
+          joined_at: string;
+          role: Database['public']['Enums']['household_role'];
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          email: string;
+          household_id: string;
+          joined_at?: string;
+          role?: Database['public']['Enums']['household_role'];
+          user_id: string;
+        };
+        Update: {
+          email?: string;
+          household_id?: string;
+          joined_at?: string;
+          role?: Database['public']['Enums']['household_role'];
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'household_members_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      households: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      item_mutes: {
+        Row: {
+          created_at: string;
+          item_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          item_id: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          item_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'item_mutes_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       items: {
         Row: {
           amount: number | null;
           created_at: string;
           currency: string;
           file_path: string | null;
+          household_id: string | null;
           id: string;
           key_date: string;
           kind: Database['public']['Enums']['item_kind'];
@@ -105,6 +227,7 @@ export type Database = {
           created_at?: string;
           currency?: string;
           file_path?: string | null;
+          household_id?: string | null;
           id?: string;
           key_date: string;
           kind: Database['public']['Enums']['item_kind'];
@@ -122,6 +245,7 @@ export type Database = {
           created_at?: string;
           currency?: string;
           file_path?: string | null;
+          household_id?: string | null;
           id?: string;
           key_date?: string;
           kind?: Database['public']['Enums']['item_kind'];
@@ -134,7 +258,15 @@ export type Database = {
           updated_at?: string;
           user_id?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'items_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       notifications_sent: {
         Row: {
@@ -183,10 +315,10 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: 'notifications_item_fk';
-            columns: ['item_id', 'user_id'];
+            columns: ['item_id'];
             isOneToOne: false;
             referencedRelation: 'items';
-            referencedColumns: ['id', 'user_id'];
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -354,10 +486,17 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      accept_household_invite: { Args: { token: string }; Returns: string };
+      create_household: { Args: { household_name: string }; Returns: string };
+      is_household_owner: {
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
+      my_household_id: { Args: Record<PropertyKey, never>; Returns: string };
     };
     Enums: {
       forwarded_status: 'reading' | 'read' | 'unreadable' | 'failed';
+      household_role: 'owner' | 'member';
       item_kind: 'subscription' | 'document' | 'contract';
       notification_channel: 'email' | 'push';
       notification_status: 'pending' | 'sent' | 'failed';
@@ -490,6 +629,7 @@ export const Constants = {
   public: {
     Enums: {
       forwarded_status: ['reading', 'read', 'unreadable', 'failed'],
+      household_role: ['owner', 'member'],
       item_kind: ['subscription', 'document', 'contract'],
       notification_channel: ['email', 'push'],
       notification_status: ['pending', 'sent', 'failed'],

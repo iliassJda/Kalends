@@ -15,20 +15,29 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
   const forwardedId =
     typeof query.forwarded === 'string' ? query.forwarded : null;
   const { supabase, id } = await requireUser();
-  const [{ data: defaults }, { data: forwarded }, { data: items }] =
-    await Promise.all([
-      supabase.from('reminder_rules').select('days_before').is('item_id', null),
-      forwardedId && /^[0-9a-f-]{36}$/.test(forwardedId)
-        ? supabase
-            .from('forwarded_emails')
-            .select('id, subject, status, fields, confident')
-            .eq('id', forwardedId)
-            .maybeSingle()
-        : Promise.resolve({ data: null }),
-      forwardedId
-        ? supabase.from('items').select('id, kind, name')
-        : Promise.resolve({ data: null }),
-    ]);
+  const [
+    { data: defaults },
+    { data: forwarded },
+    { data: items },
+    { data: membership },
+  ] = await Promise.all([
+    supabase.from('reminder_rules').select('days_before').is('item_id', null),
+    forwardedId && /^[0-9a-f-]{36}$/.test(forwardedId)
+      ? supabase
+          .from('forwarded_emails')
+          .select('id, subject, status, fields, confident')
+          .eq('id', forwardedId)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+    forwardedId
+      ? supabase.from('items').select('id, kind, name')
+      : Promise.resolve({ data: null }),
+    supabase
+      .from('household_members')
+      .select('households(name)')
+      .eq('user_id', id)
+      .maybeSingle(),
+  ]);
   const read =
     forwarded?.status === 'read'
       ? (forwarded.fields as Record<string, string> | null)
@@ -50,6 +59,9 @@ export default async function NewItemPage(props: PageProps<'/app/items/new'>) {
       <NewItemFlow
         key={forwarded?.id ?? preset?.id ?? 'blank'}
         userId={id}
+        household={
+          membership?.households ? { name: membership.households.name } : null
+        }
         defaultsLabel={describeReminderDays(
           (defaults ?? []).map((r) => r.days_before),
         )}

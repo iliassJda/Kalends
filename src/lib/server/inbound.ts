@@ -15,6 +15,7 @@ import { describePriceChange, matchForwarded } from '@/lib/core/matching';
 import { sendEmail } from './email';
 import { readEmail } from './gemini';
 import { sendPushToUser } from './push';
+import { visibleItemsFilter } from './household';
 import { supabaseAdmin as db } from './supabase';
 
 /** At most this many attached files are read per email. */
@@ -85,7 +86,7 @@ async function tellPerson(
       ? db
           .from('items')
           .select('id, kind, name, key_date, amount, currency')
-          .eq('user_id', userId)
+          .or(await visibleItemsFilter(userId))
       : Promise.resolve({ data: null }),
   ]);
   const to = data.user?.email;

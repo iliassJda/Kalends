@@ -11,6 +11,7 @@ import { deleteItem, removeDocument, updateItem } from '../actions';
 import { DeleteButton } from '../delete-button';
 import { CancelGuideSection } from './cancel-guide';
 import { ItemForm } from '../item-form';
+import { MuteToggle } from './mute-toggle';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -25,12 +26,14 @@ export default async function EditItemPage(
       ? query.forwarded
       : null;
 
-  const { supabase } = await requireUser();
+  const { supabase, id: me } = await requireUser();
   const [
     { data: item },
     { data: rules },
     { data: forwarded },
     { data: history },
+    { data: members },
+    { data: mute },
   ] = await Promise.all([
     supabase.from('items').select('*').eq('id', id).maybeSingle(),
     supabase
@@ -51,8 +54,20 @@ export default async function EditItemPage(
       .eq('item_id', id)
       .order('changed_at', { ascending: false })
       .limit(24),
+    supabase
+      .from('household_members')
+      .select('user_id, email, households(name)'),
+    supabase
+      .from('item_mutes')
+      .select('item_id')
+      .eq('item_id', id)
+      .eq('user_id', me)
+      .maybeSingle(),
   ]);
   if (!item) notFound();
+  const mine = item.user_id === me;
+  const household = (members ?? []).find((m) => m.user_id === me)?.households;
+  const addedBy = (members ?? []).find((m) => m.user_id === item.user_id);
   const yearAgo = daysAgo(365);
   const [rise] = priceRises(history ?? [], [item], yearAgo);
 
@@ -77,6 +92,16 @@ export default async function EditItemPage(
       <h1 className="st-heading mb-10 text-[44px] sm:text-[56px]">
         {item.name}
       </h1>
+      {item.household_id && household && (
+        <p className="-mt-6 mb-10 text-[15px] leading-relaxed text-(--st-dim)">
+          Shared with {household.name}
+          {mine
+            ? ''
+            : ` · added by ${addedBy?.email ?? 'someone who left'}`}.{' '}
+          <MuteToggle itemId={item.id} muted={Boolean(mute)} />
+          {mute && ' You won’t get reminders for it; the others still do.'}
+        </p>
+      )}
       {forwarded && update && (
         <div
           role="status"
@@ -110,6 +135,7 @@ export default async function EditItemPage(
         action={updateItem.bind(null, item.id)}
         submitLabel={forwarded ? 'Update item' : 'Save changes'}
         defaultsLabel={describeReminderDays(defaults.map((r) => r.days_before))}
+        household={mine && household ? { name: household.name } : null}
         initial={{
           kind: item.kind,
           name: item.name,
@@ -126,6 +152,7 @@ export default async function EditItemPage(
           reminderMode: own.length > 0 ? 'custom' : 'default',
           reminderDays: own.map((r) => r.days_before).join(','),
           ...(forwarded ? { forwardedId: forwarded.id } : {}),
+          shared: item.household_id ? 'on' : '',
         }}
       />
       {history && history.length > 0 && (
@@ -187,14 +214,16 @@ export default async function EditItemPage(
             >
               Open the document
             </a>
-            <form action={removeDocument.bind(null, item.id)}>
-              <button
-                type="submit"
-                className="st-focus text-[15px] font-semibold text-(--st-dim) underline-offset-4 hover:text-(--st-white) hover:underline"
-              >
-                Delete the file, keep the item
-              </button>
-            </form>
+            {mine && (
+              <form action={removeDocument.bind(null, item.id)}>
+                <button
+                  type="submit"
+                  className="st-focus text-[15px] font-semibold text-(--st-dim) underline-offset-4 hover:text-(--st-white) hover:underline"
+                >
+                  Delete the file, keep the item
+                </button>
+              </form>
+            )}
           </div>
         </section>
       )}

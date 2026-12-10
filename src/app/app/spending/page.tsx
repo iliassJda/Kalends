@@ -148,6 +148,11 @@ function Statement({ group, rows }: { group: CurrencySpend; rows: Row[] }) {
                     >
                       {r.item.name}
                     </Link>
+                    {r.item.household_id && (
+                      <span className="ml-2 text-[13px] text-(--st-dim)">
+                        Shared
+                      </span>
+                    )}
                     {r.unused && (
                       <span className="ml-2 text-[13px] text-(--st-dim)">
                         (no longer used)
@@ -290,7 +295,7 @@ export default async function SpendingPage() {
       supabase
         .from('items')
         .select(
-          'id, name, kind, amount, currency, key_date, recurrence_unit, recurrence_interval, unused_since',
+          'id, name, kind, amount, currency, key_date, recurrence_unit, recurrence_interval, unused_since, household_id',
         ),
       supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
       supabase

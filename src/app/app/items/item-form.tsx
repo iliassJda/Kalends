@@ -21,6 +21,8 @@ type Props = {
   submitLabel: string;
   /** The user's default reminder days, described in words. */
   defaultsLabel: string;
+  /** The person's household, when they're in one and may share this item. */
+  household?: { name: string } | null;
 };
 
 const inputClass = 'st-input';
@@ -30,6 +32,7 @@ export function ItemForm({
   initial,
   submitLabel,
   defaultsLabel,
+  household,
 }: Props) {
   const [state, formAction, pending] = useActionState(action, {
     errors: {},
@@ -259,6 +262,28 @@ export function ItemForm({
         </div>
       )}
 
+      {household && (
+        <div className="rounded-[3px] border border-(--st-rule) p-4">
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              name="shared"
+              defaultChecked={values.shared === 'on'}
+              className="mt-1 size-4 accent-(--st-yellow)"
+            />
+            <span>
+              <span className="block text-[15px] font-semibold">
+                Share with {household.name}
+              </span>
+              <span className="mt-1 block text-[14px] leading-relaxed text-(--st-dim)">
+                Everyone in the household can see and change it, and gets its
+                reminders. Leave this unticked to keep it private.
+              </span>
+            </span>
+          </label>
+        </div>
+      )}
+
       {values.forwardedId && (
         <input type="hidden" name="forwardedId" value={values.forwardedId} />
       )}
@@ -278,8 +303,9 @@ export function ItemForm({
                 Keep a copy of the document with this item
               </span>
               <span className="mt-1 block text-[14px] leading-relaxed text-(--st-dim)">
-                Stored privately; only you can open it. Leave this unticked and
-                the file is deleted as soon as you save.
+                Stored privately; only you can open it
+                {household ? ', and your household if you share the item' : ''}.
+                Leave this unticked and the file is deleted as soon as you save.
               </span>
             </span>
           </label>

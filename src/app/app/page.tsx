@@ -175,6 +175,12 @@ export default async function AppHome() {
                           {' · '}
                           {KIND_LABELS[item.kind]}
                         </span>
+                        {item.household_id && (
+                          <span className="text-(--st-dim)">
+                            {' · '}
+                            {item.user_id === id ? 'Shared' : 'Shared with you'}
+                          </span>
+                        )}
                         {risen.has(item.id) && (
                           <span className="font-semibold text-(--st-amber)">
                             {' · '}Price up

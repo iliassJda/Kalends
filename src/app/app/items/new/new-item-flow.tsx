@@ -11,12 +11,14 @@ export function NewItemFlow({
   defaultsLabel,
   presets,
   forwarded,
+  household,
 }: {
   userId: string;
   initial: Record<string, string>;
   defaultsLabel: string;
   presets: ReactNode;
   forwarded: { subject: string; read: boolean; confident: boolean } | null;
+  household: { name: string } | null;
 }) {
   const [scan, setScan] = useState<ScanState | null>(null);
 
@@ -73,6 +75,7 @@ export function NewItemFlow({
           action={createItem}
           submitLabel="Add item"
           defaultsLabel={defaultsLabel}
+          household={household}
           initial={values}
         />
       </div>

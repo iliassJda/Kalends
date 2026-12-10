@@ -34,6 +34,7 @@ One calm place for three things people usually track separately or not at all: s
 - Each person can turn on a private calendar feed (an iCal link with a long random token) to see their items in Google, Apple or Outlook Calendar. The link can be replaced or turned off at any time.
 - Each person can turn on a private forwarding address (`<random token>@` the receiving subdomain, received through Resend). Emails forwarded from their own account address, with SPF or DKIM passing, are read by Gemini in the background. The result waits on the home screen to be checked and added, or dismissed. Only the subject and the extracted fields are stored, never the email body or attachments. There is a limit of 20 forwards a day. A forwarded receipt that matches an item the person already tracks (same kind, same or contained name) updates that item instead of adding a copy, and names any price change.
 - Every change to an item's amount is kept as price history, written by a database trigger so it can't be made up. Rises show as "Price up" on the upcoming list (last 90 days), as a price history on the item, and on the spending page with what they add per year (last 12 months).
+- People can start a household (one each, up to 6 members) and invite others by an emailed link that works for 7 days and only for the invited address. The person who started it manages it: invites, withdraws invites and removes members; anyone can leave, and the earliest-joined member takes over if the manager leaves. Items are private by default; the person who added an item can share it with the household. Any member can see, edit or delete a shared item and open its document (only the person who added it can remove the document), and everyone gets its reminders unless they mute it for themselves. Shared items appear in each member's list, calendar feed and spending totals, labelled "Shared", and forwarded receipts can update them. When someone leaves, the items they shared become private to them again.
 
 ## Capabilities and Constraints
 
@@ -44,7 +45,7 @@ One calm place for three things people usually track separately or not at all: s
 - Launch market: the EU, English UI only. Amounts are in euros by default, but any ISO currency code is stored.
 - Business model: freemium (a free tier with limits plus a paid tier). Price, tier limits and which features are paid are **undecided**.
 - Status: live at kalends.me with open sign-up (email and password, Google optional). The earlier waitlist form is retired; its entries stay in the `waitlist` table.
-- The public roadmap on the homepage has two stages. "Now" (built): read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications, calendar sync, receipt forwarding by email, price-rise alerts. "Next" (not built yet): shared households, native apps.
+- The public roadmap on the homepage has two stages. "Now" (built): read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications, calendar sync, receipt forwarding by email, price-rise alerts, shared households. "Next" (not built yet): native apps.
 
 ## Brand Commitments
 
