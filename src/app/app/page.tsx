@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { todayIn } from '@/lib/core/dates';
 import { formatAmount, formatLocalDate } from '@/lib/core/format';
 import { KIND_LABELS } from '@/lib/core/items';
+import { daysAgo, priceRises } from '@/lib/core/prices';
 import { PRESETS } from '@/lib/core/presets';
 import {
   buildUpcoming,
@@ -34,15 +35,27 @@ function DayTiles({ days }: { days: number }) {
 
 export default async function AppHome() {
   const { supabase, id } = await requireUser();
-  const [{ data: items }, { data: profile }, { data: forwarded }] =
-    await Promise.all([
-      supabase.from('items').select('*'),
-      supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
-      supabase
-        .from('forwarded_emails')
-        .select('id, subject, status, fields')
-        .order('received_at', { ascending: false }),
-    ]);
+  const recent = daysAgo(90);
+  const [
+    { data: items },
+    { data: profile },
+    { data: forwarded },
+    { data: changes },
+  ] = await Promise.all([
+    supabase.from('items').select('*'),
+    supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
+    supabase
+      .from('forwarded_emails')
+      .select('id, subject, status, fields')
+      .order('received_at', { ascending: false }),
+    supabase
+      .from('price_changes')
+      .select('item_id, old_amount, new_amount, currency, changed_at')
+      .gte('changed_at', recent.toISOString()),
+  ]);
+  const risen = new Set(
+    priceRises(changes ?? [], items ?? [], recent).map((r) => r.itemId),
+  );
 
   const today = todayIn(profile?.time_zone ?? 'Europe/Brussels');
   const groups = buildUpcoming(items ?? [], today);
@@ -162,6 +175,11 @@ export default async function AppHome() {
                           {' · '}
                           {KIND_LABELS[item.kind]}
                         </span>
+                        {risen.has(item.id) && (
+                          <span className="font-semibold text-(--st-amber)">
+                            {' · '}Price up
+                          </span>
+                        )}
                         {item.unused_since && (
                           <span className="font-semibold text-(--st-amber)">
                             {' · '}Cancel?

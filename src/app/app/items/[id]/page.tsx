@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { formatLocalDate } from '@/lib/core/format';
+import { formatAmount, formatLocalDate } from '@/lib/core/format';
 import { describePriceChange, receiptUpdate } from '@/lib/core/matching';
+import { describeRise, daysAgo, priceRises } from '@/lib/core/prices';
 import { findCancelGuide } from '@/lib/core/cancel-guides';
 import { repeatValue } from '@/lib/core/items';
 import { describeReminderDays } from '@/lib/core/settings';
@@ -25,23 +26,35 @@ export default async function EditItemPage(
       : null;
 
   const { supabase } = await requireUser();
-  const [{ data: item }, { data: rules }, { data: forwarded }] =
-    await Promise.all([
-      supabase.from('items').select('*').eq('id', id).maybeSingle(),
-      supabase
-        .from('reminder_rules')
-        .select('item_id, days_before')
-        .or(`item_id.is.null,item_id.eq.${id}`),
-      forwardedId
-        ? supabase
-            .from('forwarded_emails')
-            .select('id, subject, status, fields')
-            .eq('id', forwardedId)
-            .eq('status', 'read')
-            .maybeSingle()
-        : Promise.resolve({ data: null }),
-    ]);
+  const [
+    { data: item },
+    { data: rules },
+    { data: forwarded },
+    { data: history },
+  ] = await Promise.all([
+    supabase.from('items').select('*').eq('id', id).maybeSingle(),
+    supabase
+      .from('reminder_rules')
+      .select('item_id, days_before')
+      .or(`item_id.is.null,item_id.eq.${id}`),
+    forwardedId
+      ? supabase
+          .from('forwarded_emails')
+          .select('id, subject, status, fields')
+          .eq('id', forwardedId)
+          .eq('status', 'read')
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+    supabase
+      .from('price_changes')
+      .select('item_id, old_amount, new_amount, currency, changed_at')
+      .eq('item_id', id)
+      .order('changed_at', { ascending: false })
+      .limit(24),
+  ]);
   if (!item) notFound();
+  const yearAgo = daysAgo(365);
+  const [rise] = priceRises(history ?? [], [item], yearAgo);
 
   // Opened from a forwarded receipt: its date and price fill the form.
   const update = forwarded
@@ -115,6 +128,38 @@ export default async function EditItemPage(
           ...(forwarded ? { forwardedId: forwarded.id } : {}),
         }}
       />
+      {history && history.length > 0 && (
+        <section
+          aria-labelledby="prices-heading"
+          className="mt-14 border-t border-(--st-rule) pt-6"
+        >
+          <h2 id="prices-heading" className="st-heading text-[26px]">
+            Price history
+          </h2>
+          {rise && (
+            <p className="mt-2 text-[15px] font-semibold text-(--st-amber)">
+              {describeRise(rise, item)} over the last 12 months.
+            </p>
+          )}
+          <ul className="mt-4 text-[15px]">
+            {history.map((h) => (
+              <li
+                key={h.changed_at}
+                className="st-num flex justify-between gap-6 border-b border-(--st-rule) py-2 last:border-b-0"
+              >
+                <span className="text-(--st-dim)">
+                  {formatLocalDate(h.changed_at.slice(0, 10))}
+                </span>
+                <span>
+                  {formatAmount(h.old_amount, h.currency)} →{' '}
+                  {formatAmount(h.new_amount, h.currency)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {item.kind !== 'document' && cancelGuide && (
         <CancelGuideSection
           guide={cancelGuide}

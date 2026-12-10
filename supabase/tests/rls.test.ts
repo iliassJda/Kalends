@@ -426,3 +426,53 @@ describe('forwarding stays private', () => {
     expect(gone).toEqual([]);
   });
 });
+
+describe('price history', () => {
+  const history = () =>
+    admin
+      .from('price_changes')
+      .select('old_amount, new_amount, currency')
+      .eq('item_id', alice.itemId)
+      .order('changed_at');
+
+  it('records a change between two amounts, and nothing else', async () => {
+    const set = (values: { amount?: number | null; currency?: string }) =>
+      alice.client.from('items').update(values).eq('id', alice.itemId);
+    await set({ amount: 10, currency: 'EUR' }); // first amount: not a change
+    await set({ amount: 12.5 }); // a rise
+    await set({ currency: 'USD' }); // another currency: not a change
+    await set({ amount: 12.5 }); // same amount: not a change
+    const { data } = await history();
+    expect(data).toEqual([
+      { old_amount: 10, new_amount: 12.5, currency: 'EUR' },
+    ]);
+  });
+
+  it('another account cannot see or clear someone’s price history', async () => {
+    const { data: seen } = await bob.client.from('price_changes').select('id');
+    expect(seen ?? []).toEqual([]);
+    await bob.client.from('price_changes').delete().eq('item_id', alice.itemId);
+    const { data } = await history();
+    expect(data).toHaveLength(1);
+  });
+
+  it('people cannot write price history themselves', async () => {
+    const { error } = await alice.client.from('price_changes').insert({
+      user_id: alice.id,
+      item_id: alice.itemId,
+      old_amount: 1,
+      new_amount: 100,
+      currency: 'EUR',
+    });
+    expect(error).not.toBeNull();
+  });
+
+  it('people can clear their own price history', async () => {
+    await alice.client
+      .from('price_changes')
+      .delete()
+      .eq('item_id', alice.itemId);
+    const { data } = await history();
+    expect(data).toEqual([]);
+  });
+});

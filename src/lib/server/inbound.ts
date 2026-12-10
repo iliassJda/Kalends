@@ -105,7 +105,9 @@ async function tellPerson(
     to ? sendEmail({ ...content, to }) : Promise.resolve(),
     sendPushToUser(userId, {
       title: content.subject,
-      body: subject || 'Your forwarded email',
+      body: found?.update.price
+        ? `Price ${describePriceChange(found.update.price)}`
+        : subject || 'Your forwarded email',
       url: `/app/items/new?forwarded=${forwardedId}`,
       tag: `forwarded-${forwardedId}`,
     }),

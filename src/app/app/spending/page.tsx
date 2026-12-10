@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { todayIn, type LocalDate } from '@/lib/core/dates';
 import { formatAmount, formatLocalDate } from '@/lib/core/format';
+import { describeRise, daysAgo, priceRises } from '@/lib/core/prices';
 import { nextOccurrence } from '@/lib/core/recurrence';
 import {
   describeRepeat,
@@ -283,14 +284,20 @@ function MobileStatement({
 
 export default async function SpendingPage() {
   const { supabase, id } = await requireUser();
-  const [{ data: items }, { data: profile }] = await Promise.all([
-    supabase
-      .from('items')
-      .select(
-        'id, name, kind, amount, currency, key_date, recurrence_unit, recurrence_interval, unused_since',
-      ),
-    supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
-  ]);
+  const yearAgo = daysAgo(365);
+  const [{ data: items }, { data: profile }, { data: changes }] =
+    await Promise.all([
+      supabase
+        .from('items')
+        .select(
+          'id, name, kind, amount, currency, key_date, recurrence_unit, recurrence_interval, unused_since',
+        ),
+      supabase.from('profiles').select('time_zone').eq('id', id).maybeSingle(),
+      supabase
+        .from('price_changes')
+        .select('item_id, old_amount, new_amount, currency, changed_at')
+        .gte('changed_at', yearAgo.toISOString()),
+    ]);
   const today = todayIn(profile?.time_zone ?? 'Europe/Brussels');
   const groups = summarizeSpend(items ?? []);
   const keyDates = new Map((items ?? []).map((i) => [i.id, i.key_date]));
@@ -314,6 +321,16 @@ export default async function SpendingPage() {
 
   const [main, ...others] = groups;
   const unusedRows = main.rows.filter((r) => r.unused);
+  const byId = new Map((items ?? []).map((i) => [i.id, i]));
+  const rises = priceRises(changes ?? [], items ?? [], yearAgo);
+  const risesByCurrency = new Map<string, number>();
+  for (const r of rises) {
+    if (r.extraYearly === null) continue;
+    risesByCurrency.set(
+      r.currency,
+      (risesByCurrency.get(r.currency) ?? 0) + r.extraYearly,
+    );
+  }
 
   return (
     <div>
@@ -352,6 +369,52 @@ export default async function SpendingPage() {
               </span>
             ))}
           </p>
+        </section>
+      )}
+
+      {rises.length > 0 && (
+        <section
+          aria-labelledby="rises-heading"
+          className="mt-6 rounded-[3px] border border-(--st-amber) px-5 py-4"
+        >
+          <h2
+            id="rises-heading"
+            className="flex flex-col gap-1 text-[15px] sm:flex-row sm:items-baseline sm:justify-between"
+          >
+            <span className="font-semibold">
+              Price rises in the last 12 months
+            </span>
+            {risesByCurrency.size > 0 && (
+              <span className="st-num font-semibold text-(--st-amber)">
+                {[...risesByCurrency]
+                  .map(([currency, n]) => formatAmount(n, currency))
+                  .join(' + ')}{' '}
+                more a year
+              </span>
+            )}
+          </h2>
+          <ul className="mt-2">
+            {rises.map((r) => {
+              const item = byId.get(r.itemId)!;
+              return (
+                <li
+                  key={r.itemId}
+                  className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-(--st-rule) py-2 text-[14px] first:border-t-0"
+                >
+                  <Link
+                    href={`/app/items/${r.itemId}`}
+                    className="font-semibold underline-offset-4 hover:underline"
+                  >
+                    {item.name}
+                  </Link>
+                  <span className="st-num text-(--st-dim)">
+                    {formatAmount(r.from, r.currency)} →{' '}
+                    {formatAmount(r.to, r.currency)} · {describeRise(r, item)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 

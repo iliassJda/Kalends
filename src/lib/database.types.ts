@@ -190,6 +190,45 @@ export type Database = {
           },
         ];
       };
+      price_changes: {
+        Row: {
+          changed_at: string;
+          currency: string;
+          id: string;
+          item_id: string;
+          new_amount: number;
+          old_amount: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          changed_at?: string;
+          currency: string;
+          id?: string;
+          item_id: string;
+          new_amount: number;
+          old_amount: number;
+          user_id: string;
+        };
+        Update: {
+          changed_at?: string;
+          currency?: string;
+          id?: string;
+          item_id?: string;
+          new_amount?: number;
+          old_amount?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'price_changes_item_id_user_id_fkey';
+            columns: ['item_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'items';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
