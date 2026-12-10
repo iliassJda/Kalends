@@ -32,6 +32,17 @@ export default async function RegisterPage(props: PageProps<'/register'>) {
     >
       <RegisterForm next={next} />
       <GoogleSignIn next={next} />
+      <p className="mt-6 text-[13px] leading-relaxed text-(--st-dim)">
+        By creating an account you agree to the{' '}
+        <Link href="/legal#terms" className="st-link">
+          terms
+        </Link>
+        . The{' '}
+        <Link href="/legal#privacy" className="st-link">
+          privacy notice
+        </Link>{' '}
+        explains how your data is handled.
+      </p>
     </AuthCard>
   );
 }

@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
+import { WITHDRAWAL_WAIVER } from '@/lib/core/legal';
 import { paidSummary, PLUS, type PlanView } from '@/lib/core/plan';
 import {
   openBillingPortal,
@@ -57,6 +59,24 @@ function Upgrade({ available }: { available: boolean }) {
   }
   return (
     <form action={action} className="mt-5">
+      <label className="mb-4 flex cursor-pointer items-start gap-3">
+        <input
+          type="checkbox"
+          name="startNow"
+          required
+          className="mt-1 size-4 flex-none accent-(--st-yellow)"
+        />
+        <span className="text-[14px] leading-relaxed">
+          {WITHDRAWAL_WAIVER} I agree to the{' '}
+          <Link
+            href="/legal#terms"
+            className="st-focus font-semibold underline decoration-(--st-yellow) underline-offset-4"
+          >
+            terms
+          </Link>
+          .
+        </span>
+      </label>
       <div className="flex flex-wrap gap-2">
         <button
           type="submit"
@@ -78,8 +98,9 @@ function Upgrade({ available }: { available: boolean }) {
         </button>
       </div>
       <p className="mt-3 text-[14px] leading-relaxed text-(--st-dim)">
-        Yearly is two months free. Prices include VAT. Cancel any time; Plus
-        stays until the end of the period you paid for.
+        Yearly is two months free. No VAT is charged (small-business VAT
+        exemption scheme). Cancel any time; Plus stays until the end of the
+        period you paid for.
       </p>
       <p
         aria-live="polite"

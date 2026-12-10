@@ -461,7 +461,8 @@ export default function Home() {
             </h2>
             <p className="max-w-[40ch] text-[16px] leading-relaxed text-(--st-dim)">
               Keeping track and being reminded is free, with no limit on what
-              you add. Prices include VAT; cancel {PLUS.name} any time.
+              you add. No VAT is charged (small-business VAT exemption scheme);
+              cancel {PLUS.name} any time.
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -534,7 +535,18 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-3 px-4 py-8 text-[14px] text-(--st-dim) sm:flex-row sm:items-center sm:px-8">
           <Wordmark className="text-[22px] text-(--st-white)" />
           <p>{site.tagline}</p>
-          <p className="st-num">© {new Date().getFullYear()}</p>
+          <p className="flex flex-wrap gap-x-5">
+            <Link href="/legal#notice" className="hover:text-(--st-white)">
+              Legal notice
+            </Link>
+            <Link href="/legal#terms" className="hover:text-(--st-white)">
+              Terms
+            </Link>
+            <Link href="/legal#privacy" className="hover:text-(--st-white)">
+              Privacy
+            </Link>
+            <span className="st-num">© {new Date().getFullYear()}</span>
+          </p>
         </div>
       </footer>
     </div>

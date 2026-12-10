@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { invoiceFooter, WITHDRAWAL_WAIVER } from '@/lib/core/legal';
 import { isPaying, parseInterval } from '@/lib/core/plan';
 import { requireUser } from '@/lib/server/auth';
 import { priceFor, stripe } from '@/lib/server/billing';
@@ -15,6 +16,13 @@ const unavailable: PlanState = {
   message: 'Upgrading isn’t switched on yet. Please check back soon.',
 };
 
+/**
+ * Printed on every invoice: the seller's details, why no VAT is charged and
+ * the waived withdrawal right. Invoices are emailed, so this is also the
+ * confirmation on a durable medium that consumer law asks for.
+ */
+const invoiceSettings = () => ({ footer: invoiceFooter() });
+
 /** The person's Stripe customer, created the first time they upgrade. */
 async function customerFor(
   s: NonNullable<ReturnType<typeof stripe>>,
@@ -28,11 +36,18 @@ async function customerFor(
       .eq('user_id', userId)
       .maybeSingle();
   const { data: row } = await read();
-  if (row) return { id: row.stripe_customer_id, status: row.status };
+  if (row) {
+    // Keep the invoice text current for customers created earlier.
+    await s.customers.update(row.stripe_customer_id, {
+      invoice_settings: invoiceSettings(),
+    });
+    return { id: row.stripe_customer_id, status: row.status };
+  }
 
   const customer = await s.customers.create({
     email: email ?? undefined,
     metadata: { user_id: userId },
+    invoice_settings: invoiceSettings(),
   });
   const { error } = await db
     .from('billing')
@@ -57,6 +72,15 @@ export async function startCheckout(
   const s = stripe();
   const price = interval && priceFor(interval);
   if (!s || !price) return unavailable;
+  // EU consumers have 14 days to withdraw from a contract, unless they ask
+  // for the service to start straight away and accept losing that right.
+  if (formData.get('startNow') !== 'on') {
+    return {
+      message:
+        'Tick the box to start Plus straight away. Without it we can’t start it.',
+    };
+  }
+  const waivedAt = new Date().toISOString();
 
   const { id, email } = await requireUser();
   let url: string | null;
@@ -71,18 +95,23 @@ export async function startCheckout(
       });
       url = portal.url;
     } else {
-      const automaticTax = process.env.STRIPE_AUTOMATIC_TAX === 'true';
+      // No automatic tax: the small-business VAT exemption means no VAT.
       const session = await s.checkout.sessions.create({
         mode: 'subscription',
         customer: customer.id,
         client_reference_id: id,
         line_items: [{ price, quantity: 1 }],
         allow_promotion_codes: true,
-        automatic_tax: { enabled: automaticTax },
-        ...(automaticTax
-          ? { customer_update: { address: 'auto', name: 'auto' } }
-          : {}),
-        subscription_data: { metadata: { user_id: id } },
+        custom_text: {
+          submit: {
+            message: `No VAT is charged (small-business VAT exemption scheme). ${WITHDRAWAL_WAIVER}`,
+          },
+        },
+        // Proof of the request to start straight away, kept with the subscription.
+        subscription_data: {
+          metadata: { user_id: id, withdrawal_waived_at: waivedAt },
+        },
+        metadata: { withdrawal_waived_at: waivedAt },
         success_url: `${appUrl()}/app/settings?plus=welcome#plan`,
         cancel_url: `${appUrl()}/app/settings#plan`,
       });

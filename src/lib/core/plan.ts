@@ -1,6 +1,6 @@
 import { formatLocalDate } from './format';
 
-/** Kalends Plus: the paid tier. Prices include VAT. */
+/** Kalends Plus: the paid tier. No VAT: the small-business exemption applies. */
 export const PLUS = {
   name: 'Plus',
   monthly: '€3',
