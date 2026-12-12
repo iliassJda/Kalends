@@ -59,19 +59,25 @@ function Summary({ group }: { group: CurrencySpend }) {
           key={c.label}
           className={`flex items-baseline justify-between gap-4 px-5 py-4 sm:block sm:py-5 ${
             i > 0 ? 'border-t border-(--st-rule) sm:border-t-0 sm:border-l' : ''
-          } ${c.total ? 'bg-(--st-housing)' : ''}`}
+          } ${c.total ? 'bg-(--st-yellow) text-(--st-ink)' : ''}`}
         >
-          <dt className="text-[14px] font-semibold text-(--st-dim)">
+          <dt
+            className={`text-[14px] font-semibold ${c.total ? '' : 'text-(--st-dim)'}`}
+          >
             {c.label}
           </dt>
           <dd className="text-right sm:mt-2 sm:text-left">
             <span className="st-num block text-[22px] font-semibold sm:text-[28px]">
               {money(c.monthly)}
-              <span className="ml-1.5 text-[13px] font-normal text-(--st-dim)">
+              <span
+                className={`ml-1.5 text-[13px] font-normal ${c.total ? 'text-(--st-ink-soft)' : 'text-(--st-dim)'}`}
+              >
                 / month
               </span>
             </span>
-            <span className="st-num mt-0.5 block text-[14px] text-(--st-dim)">
+            <span
+              className={`st-num mt-0.5 block text-[14px] ${c.total ? 'text-(--st-ink-soft)' : 'text-(--st-dim)'}`}
+            >
               {money(c.yearly)} / year
             </span>
           </dd>

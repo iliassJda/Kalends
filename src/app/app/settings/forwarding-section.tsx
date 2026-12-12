@@ -45,15 +45,9 @@ export function ForwardingSection({
   }
 
   return (
-    <div className="rounded-[3px] border border-(--st-rule) p-5">
-      <p className="text-[15px] leading-relaxed text-(--st-dim)">
-        Forward an order confirmation, receipt or renewal notice to your own
-        Kalends address. We read the dates and amounts, and you check them
-        before anything is added.
-      </p>
-
+    <div>
       {!available ? (
-        <p className="mt-4 text-[15px]">
+        <p className="text-[15px]">
           Forwarding isn’t switched on yet. Check back soon.
         </p>
       ) : !address && !plus ? (
@@ -61,7 +55,7 @@ export function ForwardingSection({
       ) : !address ? (
         <button
           type="button"
-          className="st-btn mt-4"
+          className="st-btn"
           disabled={pending}
           onClick={() =>
             run(createForwardingAddress, 'Your forwarding address is ready.')
@@ -73,7 +67,7 @@ export function ForwardingSection({
         <>
           <label
             htmlFor="forwarding-address"
-            className="mt-5 block text-[14px] font-semibold"
+            className="block text-[14px] font-semibold"
           >
             Your forwarding address
           </label>

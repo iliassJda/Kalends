@@ -32,17 +32,11 @@ export function CalendarSection({ feedUrl }: { feedUrl: string | null }) {
   const outlookUrl = `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(feedUrl ?? '')}&name=Kalends`;
 
   return (
-    <div className="rounded-[3px] border border-(--st-rule) p-5">
-      <p className="text-[15px] leading-relaxed text-(--st-dim)">
-        See renewals and expiry dates alongside everything else in Google, Apple
-        or Outlook Calendar. Your calendar keeps itself up to date as you add
-        and change items.
-      </p>
-
+    <div>
       {!feedUrl ? (
         <button
           type="button"
-          className="st-btn mt-4"
+          className="st-btn"
           disabled={pending}
           onClick={() =>
             run(createCalendarLink, 'Your calendar link is ready.')
@@ -52,7 +46,7 @@ export function CalendarSection({ feedUrl }: { feedUrl: string | null }) {
         </button>
       ) : (
         <>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <a
               className="st-btn"
               href={googleUrl}

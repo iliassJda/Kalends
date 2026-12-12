@@ -27,7 +27,7 @@ function StartHousehold() {
     {},
   );
   return (
-    <form action={action} className="mt-5">
+    <form action={action}>
       <label
         htmlFor="household-name"
         className="block text-[14px] font-semibold"
@@ -114,12 +114,7 @@ export function HouseholdSection({
 
   if (!household) {
     return (
-      <div className="rounded-[3px] border border-(--st-rule) p-5">
-        <p className="text-[15px] leading-relaxed text-(--st-dim)">
-          Share chosen items, like the energy contract or the internet, with a
-          partner or housemates. Everyone in the household gets the reminders
-          for shared items. Everything else stays private to you.
-        </p>
+      <div>
         {plus ? (
           <StartHousehold />
         ) : (

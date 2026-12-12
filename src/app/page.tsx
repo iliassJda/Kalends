@@ -83,52 +83,39 @@ const privacy = [
   },
 ];
 
-const horizon = [
+/** What Kalends does today. Native apps are the only thing still to come. */
+const features = [
   {
-    stage: 'Now',
-    items: [
-      {
-        title: 'Photograph it',
-        body: 'Snap a document or receipt and have its dates and amounts read for you. You confirm before anything is saved.',
-      },
-      {
-        title: 'What you really spend',
-        body: 'Your monthly and yearly subscription total, and a gentle flag on the ones you no longer use.',
-      },
-      {
-        title: 'How to cancel',
-        body: 'Clear links and short steps for the most common subscriptions and contracts.',
-      },
-      {
-        title: 'On your phone',
-        body: 'Install it on your home screen and get reminders as notifications too.',
-      },
-      {
-        title: 'In your calendar',
-        body: 'Renewals and expiry dates alongside everything else, in Google, Apple or Outlook Calendar.',
-      },
-      {
-        title: 'Forward a receipt',
-        body: `Forward a confirmation email to your own ${site.name} address. We read the dates and amounts, and you check them before anything is added.`,
-      },
-      {
-        title: 'Price-rise alerts',
-        body: 'See when a subscription quietly starts charging you more, and what it adds up to over a year.',
-      },
-      {
-        title: 'Shared households',
-        body: 'Invite a partner or housemate and share the bills you share. Everyone gets the reminders; private things stay private.',
-      },
-    ],
+    title: 'Photograph it',
+    body: 'Snap a document or receipt and have its dates and amounts read for you. You confirm before anything is saved.',
   },
   {
-    stage: 'Next',
-    items: [
-      {
-        title: 'iPhone & Android apps',
-        body: 'Native apps with reminders you can rely on, wherever you are.',
-      },
-    ],
+    title: 'What you really spend',
+    body: 'Your monthly and yearly subscription total, and a gentle flag on the ones you no longer use.',
+  },
+  {
+    title: 'How to cancel',
+    body: 'Clear links and short steps for the most common subscriptions and contracts.',
+  },
+  {
+    title: 'On your phone',
+    body: 'Install it on your home screen and get reminders as notifications too.',
+  },
+  {
+    title: 'In your calendar',
+    body: 'Renewals and expiry dates alongside everything else, in Google, Apple or Outlook Calendar.',
+  },
+  {
+    title: 'Forward a receipt',
+    body: `Forward a confirmation email to your own ${site.name} address. We read the dates and amounts, and you check them before anything is added.`,
+  },
+  {
+    title: 'Price-rise alerts',
+    body: 'See when a subscription quietly starts charging you more, and what it adds up to over a year.',
+  },
+  {
+    title: 'Shared households',
+    body: 'Invite a partner or housemate and share the bills you share. Everyone gets the reminders; private things stay private.',
   },
 ];
 
@@ -271,7 +258,7 @@ export default function Home() {
                 </span>
                 .
               </p>
-              <p className="st-semi mt-8 text-[18px] font-semibold">
+              <p className="st-semi mt-10 text-[clamp(1.25rem,2.2vw,1.75rem)] leading-snug font-semibold">
                 {site.name} exists so that never happens to you.
               </p>
             </div>
@@ -384,30 +371,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* On the horizon: the printed yellow timetable */}
+        {/* What it does today: the printed yellow timetable */}
         <section className="st-on-yellow bg-(--st-yellow) text-(--st-ink)">
           <div className="mx-auto w-full max-w-[1320px] px-4 py-24 sm:px-8 sm:py-32">
             <div className="flex flex-col justify-between gap-6 border-b-[6px] border-(--st-ink) pb-8 md:flex-row md:items-end">
               <h2 className={`${heading} text-[clamp(2.5rem,5.6vw,5rem)]`}>
-                Where we’re heading.
+                What it does today.
               </h2>
               <p className="max-w-[40ch] text-[16px] leading-relaxed">
-                The first eight are running now. The rest doesn’t exist yet, and
-                people using {site.name} help decide what comes first.
+                Everything below works now. Next: native iPhone and Android
+                apps, with reminders you can rely on wherever you are.
               </p>
             </div>
 
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">
-                Features available now, followed by planned features that don’t
-                exist yet.
+                What {site.name} does today.
               </caption>
               <thead className="max-md:sr-only">
                 <tr className="st-label border-b border-(--st-ink) text-(--st-ink)!">
-                  <th scope="col" className="w-[7rem] py-3 font-semibold">
-                    Stage
-                  </th>
-                  <th scope="col" className="w-[30%] py-3 font-semibold">
+                  <th scope="col" className="w-[34%] py-3 font-semibold">
                     Service
                   </th>
                   <th scope="col" className="py-3 font-semibold">
@@ -415,33 +398,24 @@ export default function Home() {
                   </th>
                 </tr>
               </thead>
-              {horizon.map((group) => (
-                <tbody key={group.stage}>
-                  {group.items.map((item, i) => (
-                    <tr
-                      key={item.title}
-                      className="grid grid-cols-[5rem_1fr] border-b border-(--st-ink)/25 py-5 md:table-row md:py-0"
+              <tbody>
+                {features.map((item) => (
+                  <tr
+                    key={item.title}
+                    className="grid border-b border-(--st-ink)/25 py-5 md:table-row md:py-0"
+                  >
+                    <th
+                      scope="row"
+                      className="st-cond text-[24px] leading-tight font-bold md:py-5 md:pr-8 md:align-top"
                     >
-                      <td className="st-cond row-span-2 text-[22px] font-bold md:py-5 md:align-top">
-                        {i === 0 ? (
-                          group.stage
-                        ) : (
-                          <span className="sr-only">{group.stage}</span>
-                        )}
-                      </td>
-                      <th
-                        scope="row"
-                        className="st-cond text-[24px] leading-tight font-bold md:py-5 md:pr-8 md:align-top"
-                      >
-                        {item.title}
-                      </th>
-                      <td className="mt-1 text-[16px] leading-relaxed md:py-5 md:align-top">
-                        {item.body}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
+                      {item.title}
+                    </th>
+                    <td className="mt-1 text-[16px] leading-relaxed md:py-5 md:align-top">
+                      {item.body}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
             </table>
           </div>
         </section>
@@ -471,37 +445,51 @@ export default function Home() {
               return (
                 <div
                   key={fare.name}
-                  className={`rounded-[3px] border p-6 sm:p-8 ${
-                    paid ? 'border-(--st-yellow)' : 'border-(--st-rule)'
+                  className={`rounded-[3px] p-6 sm:p-8 ${
+                    paid
+                      ? 'st-on-yellow bg-(--st-yellow) text-(--st-ink)'
+                      : 'border border-(--st-rule)'
                   }`}
                 >
-                  <h3
-                    className={`st-cond text-[28px] leading-none font-bold ${
-                      paid ? 'text-(--st-yellow)' : ''
-                    }`}
-                  >
+                  <h3 className="st-cond text-[28px] leading-none font-bold">
                     {fare.name}
                   </h3>
                   <p className="mt-5 flex flex-wrap items-baseline gap-x-3">
                     <span className="st-cond st-num text-[56px] leading-none font-bold">
                       {fare.price}
                     </span>
-                    <span className="text-[15px] text-(--st-dim)">
+                    <span
+                      className={`text-[15px] ${paid ? 'text-(--st-ink-soft)' : 'text-(--st-dim)'}`}
+                    >
                       {fare.per}
                     </span>
                   </p>
                   <p className="mt-5 text-[16px] leading-relaxed">
                     {fare.lead}
                   </p>
-                  <ul className="mt-5 grid gap-2.5 border-t border-(--st-rule) pt-5">
+                  <ul
+                    className={`mt-5 grid gap-2.5 border-t pt-5 ${
+                      paid ? 'border-(--st-ink)/20' : 'border-(--st-rule)'
+                    }`}
+                  >
                     {fare.items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-3 text-[15px] leading-relaxed text-(--st-dim)"
+                        className={`flex gap-3 text-[15px] leading-relaxed ${
+                          paid ? '' : 'text-(--st-dim)'
+                        }`}
                       >
-                        <span aria-hidden="true" className="text-(--st-yellow)">
-                          ■
-                        </span>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className={`mt-1 size-4 flex-none ${paid ? '' : 'text-(--st-white)'}`}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="square"
+                        >
+                          <path d="m4 12 5 5L20 6" />
+                        </svg>
                         {item}
                       </li>
                     ))}

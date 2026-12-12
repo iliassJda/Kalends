@@ -10,7 +10,7 @@ export function CancelGuideSection({
   return (
     <section
       aria-labelledby="cancel-heading"
-      className={`mt-14 rounded-[3px] border p-5 sm:p-6 ${
+      className={`rounded-[3px] border p-5 ${
         unused ? 'border-(--st-amber)' : 'border-(--st-rule)'
       }`}
     >

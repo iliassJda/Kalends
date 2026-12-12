@@ -2,8 +2,12 @@ import type { Metadata } from 'next';
 import { requireUser } from '@/lib/server/auth';
 import { CalendarSection } from './calendar-section';
 import { DeleteAccount } from './delete-account';
+import { todayIn } from '@/lib/core/dates';
 import { formatLocalDate } from '@/lib/core/format';
-import { describePlan, isPaying } from '@/lib/core/plan';
+import { describeReminderDays } from '@/lib/core/settings';
+import { buildUpcoming } from '@/lib/core/upcoming';
+import { SettingsSection, StatusTag, type Status } from '../signs';
+import { describePlan, isPaying, PLUS } from '@/lib/core/plan';
 import {
   billingAvailable,
   stripe,
@@ -57,6 +61,7 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
     { data: invites },
     { data: billing },
     { data: plus },
+    { data: items },
   ] = await Promise.all([
     supabase
       .from('profiles')
@@ -84,6 +89,9 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
       .select('status, plan_interval, current_period_end, cancel_at_period_end')
       .maybeSingle(),
     supabase.rpc('my_plus'),
+    supabase
+      .from('items')
+      .select('name, key_date, recurrence_unit, recurrence_interval'),
   ]);
   const me = (members ?? []).find((m) => m.user_id === id);
   const hasPlus = plus === true;
@@ -124,100 +132,223 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
   const timeZone = profile?.time_zone ?? 'Europe/Brussels';
   const zones = Intl.supportedValuesOf('timeZone');
   const timeZones = zones.includes(timeZone) ? zones : [timeZone, ...zones];
+  const reminderTime = (profile?.reminder_time ?? '09:00').slice(0, 5);
+  const emailReminders = profile?.email_reminders ?? true;
+  const defaultDays = (rules ?? []).map((r) => r.days_before);
+  const devices = deviceCount ?? 0;
+
+  // Upcoming dates to show the reminder preview on: the person's own items.
+  const today = todayIn(timeZone);
+  const upcoming = buildUpcoming(items ?? [], today);
+  const examples = [...upcoming.week, ...upcoming.month, ...upcoming.later]
+    .slice(0, 40)
+    .map((e) => ({ name: e.item.name, date: e.date }));
+
+  const statuses: Record<string, Status> = {
+    plan:
+      plan.kind === 'free'
+        ? {
+            label: 'Free',
+            on: false,
+            detail: `${PLUS.name} from ${PLUS.monthly} a month`,
+          }
+        : {
+            label: PLUS.name,
+            on: true,
+            detail:
+              plan.kind === 'household'
+                ? `Through ${plan.householdName}`
+                : plan.until
+                  ? `${plan.ending ? 'Ends' : 'Renews'} ${plan.until}`
+                  : undefined,
+          },
+    reminders: {
+      label: emailReminders || devices > 0 ? 'On' : 'Off',
+      on: emailReminders || devices > 0,
+      detail: `${reminderTime} · ${describeReminderDays(defaultDays)}`,
+    },
+    phone: {
+      label: devices > 0 ? 'On' : 'Off',
+      on: devices > 0,
+      detail:
+        devices > 0
+          ? `Notifications on ${devices} ${devices === 1 ? 'device' : 'devices'}`
+          : 'Not set up',
+    },
+    calendar: {
+      label: feedUrl ? 'Linked' : 'Off',
+      on: Boolean(feedUrl),
+      detail: feedUrl ? 'Your items show in your calendar' : 'Not linked',
+    },
+    forwarding: !forwardingDomain
+      ? { label: 'Soon', on: false, detail: 'Not switched on yet' }
+      : !hasPlus
+        ? { label: PLUS.name, on: false, plus: true, detail: 'Part of Plus' }
+        : {
+            label: forwardingAddress ? 'On' : 'Off',
+            on: Boolean(forwardingAddress),
+            detail: forwardingAddress
+              ? 'Your address is ready'
+              : 'No address yet',
+          },
+    household: household
+      ? {
+          label: `${household.members.length} ${household.members.length === 1 ? 'person' : 'people'}`,
+          on: true,
+          detail: household.name,
+        }
+      : !hasPlus
+        ? { label: PLUS.name, on: false, plus: true, detail: 'Part of Plus' }
+        : { label: 'Off', on: false, detail: 'Not started' },
+  };
+
+  const index = [
+    { id: 'plan', title: 'Your plan' },
+    { id: 'reminders', title: 'Reminders' },
+    { id: 'phone', title: 'On your phone' },
+    { id: 'calendar', title: 'In your calendar' },
+    { id: 'forwarding', title: 'Forward a receipt' },
+    { id: 'household', title: 'Your household' },
+  ];
 
   return (
-    <div className="max-w-xl">
-      <h1 className="st-heading mb-10 text-[44px] sm:text-[56px]">Settings</h1>
+    <div>
+      <h1 className="st-heading text-[44px] sm:text-[56px]">Settings</h1>
+      <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-(--st-dim)">
+        How and when Kalends tells you about your dates, and where else they
+        show up.
+      </p>
 
-      <section id="plan" aria-labelledby="plan-heading" className="scroll-mt-6">
-        <h2 id="plan-heading" className="st-heading mb-6 text-[30px]">
-          Your plan
-        </h2>
-        <PlanSection
-          plan={plan}
-          hasBilling={billing !== null}
-          available={billingAvailable()}
-          welcome={welcome}
-        />
-      </section>
+      <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-16">
+        <nav aria-label="Settings sections" className="hidden lg:block">
+          <ul className="sticky top-8 border-t border-(--st-rule)">
+            {index.map((s) => (
+              <li key={s.id} className="border-b border-(--st-rule)">
+                <a
+                  href={`#${s.id}`}
+                  className="st-focus group block py-3.5 pr-1"
+                >
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="text-[15px] font-semibold group-hover:text-(--st-yellow)">
+                      {s.title}
+                    </span>
+                    <StatusTag status={statuses[s.id]} />
+                  </span>
+                  {statuses[s.id].detail && (
+                    <span className="mt-1 block truncate text-[13px] text-(--st-dim)">
+                      {statuses[s.id].detail}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+            <li className="border-b border-(--st-rule)">
+              <a href="#account" className="st-focus group block py-3.5">
+                <span className="text-[15px] font-semibold group-hover:text-(--st-yellow)">
+                  Account
+                </span>
+                <span className="mt-1 block truncate text-[13px] text-(--st-dim)">
+                  {email}
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
 
-      <section
-        aria-labelledby="reminders-heading"
-        className="mt-16 border-t border-(--st-rule) pt-8"
-      >
-        <h2 id="reminders-heading" className="st-heading mb-6 text-[30px]">
-          Reminders
-        </h2>
-        <SettingsForm
-          timeZones={timeZones}
-          initial={{
-            timeZone,
-            reminderTime: (profile?.reminder_time ?? '09:00').slice(0, 5),
-            emailReminders: profile?.email_reminders ?? true,
-            defaultDays: (rules ?? []).map((r) => r.days_before),
-          }}
-        />
-      </section>
+        <div className="max-w-[680px] min-w-0">
+          <SettingsSection
+            id="plan"
+            icon="ticket"
+            title="Your plan"
+            status={statuses.plan}
+          >
+            <PlanSection
+              plan={plan}
+              hasBilling={billing !== null}
+              available={billingAvailable()}
+              welcome={welcome}
+            />
+          </SettingsSection>
 
-      <section
-        aria-labelledby="phone-heading"
-        className="mt-16 border-t border-(--st-rule) pt-8"
-      >
-        <h2 id="phone-heading" className="st-heading mb-6 text-[30px]">
-          On your phone
-        </h2>
-        <PhoneSection deviceCount={deviceCount ?? 0} />
-      </section>
+          <SettingsSection
+            id="reminders"
+            icon="bell"
+            title="Reminders"
+            status={statuses.reminders}
+            lead="Choose when you hear about a date. Every item follows these unless you give it its own."
+          >
+            <SettingsForm
+              timeZones={timeZones}
+              today={today}
+              examples={examples}
+              pushOn={devices > 0}
+              initial={{
+                timeZone,
+                reminderTime,
+                emailReminders,
+                defaultDays,
+              }}
+            />
+          </SettingsSection>
 
-      <section
-        aria-labelledby="calendar-heading"
-        className="mt-16 border-t border-(--st-rule) pt-8"
-      >
-        <h2 id="calendar-heading" className="st-heading mb-6 text-[30px]">
-          In your calendar
-        </h2>
-        <CalendarSection feedUrl={feedUrl} />
-      </section>
+          <SettingsSection
+            id="phone"
+            icon="phone"
+            title="On your phone"
+            status={statuses.phone}
+            lead="Install Kalends and your reminders arrive as notifications too, at the same time as the emails."
+          >
+            <PhoneSection deviceCount={devices} />
+          </SettingsSection>
 
-      <section
-        aria-labelledby="forwarding-heading"
-        className="mt-16 border-t border-(--st-rule) pt-8"
-      >
-        <h2 id="forwarding-heading" className="st-heading mb-6 text-[30px]">
-          Forward a receipt
-        </h2>
-        <ForwardingSection
-          address={forwardingAddress}
-          accountEmail={email}
-          available={Boolean(forwardingDomain)}
-          plus={hasPlus}
-        />
-      </section>
+          <SettingsSection
+            id="calendar"
+            icon="calendar"
+            title="In your calendar"
+            status={statuses.calendar}
+            lead="See renewals and expiry dates alongside everything else in Google, Apple or Outlook Calendar. It keeps itself up to date as you add and change items."
+          >
+            <CalendarSection feedUrl={feedUrl} />
+          </SettingsSection>
 
-      <section
-        id="household"
-        aria-labelledby="household-heading"
-        className="mt-16 border-t border-(--st-rule) pt-8"
-      >
-        <h2 id="household-heading" className="st-heading mb-6 text-[30px]">
-          Your household
-        </h2>
-        <HouseholdSection household={household} plus={hasPlus} />
-      </section>
+          <SettingsSection
+            id="forwarding"
+            icon="forward"
+            title="Forward a receipt"
+            status={statuses.forwarding}
+            lead="Forward an order confirmation, receipt or renewal notice to your own Kalends address. We read the dates and amounts, and you check them before anything is added."
+          >
+            <ForwardingSection
+              address={forwardingAddress}
+              accountEmail={email}
+              available={Boolean(forwardingDomain)}
+              plus={hasPlus}
+            />
+          </SettingsSection>
 
-      <section
-        aria-labelledby="account-heading"
-        className="mt-16 border-t border-(--st-rule) pt-8"
-      >
-        <h2 id="account-heading" className="st-heading mb-3 text-[30px]">
-          Account
-        </h2>
-        <p className="mb-6 text-[16px] text-(--st-dim)">
-          Signed in as{' '}
-          <span className="font-semibold text-(--st-white)">{email}</span>.
-        </p>
-        {email && <DeleteAccount email={email} />}
-      </section>
+          <SettingsSection
+            id="household"
+            icon="household"
+            title="Your household"
+            status={statuses.household}
+            lead={
+              household
+                ? undefined
+                : 'Share chosen items, like the energy contract or the internet, with a partner or housemates. Everyone in the household gets the reminders for shared items. Everything else stays private to you.'
+            }
+          >
+            <HouseholdSection household={household} plus={hasPlus} />
+          </SettingsSection>
+
+          <SettingsSection id="account" icon="person" title="Account">
+            <p className="mb-6 text-[16px] text-(--st-dim)">
+              Signed in as{' '}
+              <span className="font-semibold text-(--st-white)">{email}</span>.
+            </p>
+            {email && <DeleteAccount email={email} />}
+          </SettingsSection>
+        </div>
+      </div>
     </div>
   );
 }

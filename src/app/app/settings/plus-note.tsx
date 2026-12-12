@@ -5,14 +5,14 @@ import { PLUS } from '@/lib/core/plan';
 /** A short note that a feature needs Plus, with the way to get it. */
 export function PlusNote({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 border-l-2 border-(--st-yellow) pl-3 text-[15px] leading-relaxed">
-      {children}{' '}
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-[3px] border border-(--st-rule) bg-(--st-housing) px-5 py-4 first:mt-0">
+      <p className="max-w-[40ch] text-[15px] leading-relaxed">{children}</p>
       <Link
         href="/app/settings#plan"
-        className="st-focus font-semibold whitespace-nowrap underline decoration-(--st-yellow) decoration-2 underline-offset-4 hover:text-(--st-yellow)"
+        className="st-btn-outline min-h-11 border-(--st-yellow)! text-(--st-yellow) hover:bg-(--st-yellow) hover:text-(--st-ink)"
       >
         Get {PLUS.name} from {PLUS.monthly} a month
       </Link>
-    </p>
+    </div>
   );
 }

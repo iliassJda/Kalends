@@ -272,9 +272,11 @@ The signed-in app and account screens are Operate surfaces: the same world, used
 
 - **Header:** a 1px rule under the wordmark, two text links (Upcoming, Settings) with a 2px yellow underline on the current page, the compact yellow "Add item" button (44px) and a dim "Sign out" text button.
 - **Upcoming list:** rows separated by rule hairlines, grouped under labels (This week, This month, Later; Past due in red). Each row leads with the day count on three **static tiles** (`.st-static-tiles`): the flap look without motion, red for today or tomorrow, amber within 30 days, white beyond. The name is 17px semibold, the date line 14px dim with the relative day in the same tone, and the amount sits right in tabular figures.
+- **Settings:** a sticky section index at `lg` (each entry with its state and one line of detail) beside a 680px column. Each section opens with a sign: a 44px square plate with a drawn pictogram (`signs.tsx`), lit Signal Yellow with ink when that feature is on and housing grey when it is off, the condensed title and a state tag (yellow square for on, hollow square for off, yellow-outlined "Plus" tag for Plus features). The reminders section leads with a live preview board that shows when the chosen reminders would arrive for the person's own next suitable item. The plan section sets Free (ruled panel) beside Plus (a Signal Yellow field with ink type and `.st-btn-ink` buttons).
+- **Spending:** the Total cell of the summary is a Signal Yellow field with ink type.
 - **Forms:** labels are 14px semibold flap white (`.st-field-label`), helper text 13px dim (`.st-hint`), errors 14px red (`.st-error`). Inputs and selects use `.st-input` (selects carry a drawn chevron). Choice groups use `.st-toggle`; presets use `.st-chip`. The primary action is `.st-btn`; secondary and Google actions use `.st-btn-outline`; account deletion uses `.st-btn-danger` inside a 1px red-bordered box.
 - **Account pages:** no card. A 6px yellow bar, a condensed heading (44 to 52px) and a single 420px column on the concourse black, with a rule above the footer link.
-- **Motion:** none beyond 160ms colour transitions on controls. The flaps stay on the landing page.
+- **Motion:** none beyond 160ms colour transitions on controls. The flaps only turn on the landing page; the reminder preview in Settings is a static board.
 
 ## Do's and Don'ts
 

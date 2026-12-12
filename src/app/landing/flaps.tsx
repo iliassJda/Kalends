@@ -64,7 +64,8 @@ export function Flaps({
     ).matches;
 
     const show = (el: HTMLSpanElement, ch: string) => {
-      el.textContent = ch === ' ' ? ' ' : ch;
+      // Drawn by CSS from data-ch, so the letters never enter the page text.
+      el.dataset.ch = ch;
       el.dataset.cur = ch;
     };
 
@@ -117,7 +118,7 @@ export function Flaps({
     >
       {Array.from(initial).map((ch, i) => (
         <span key={i} className="st-tile">
-          <span data-cell="">{ch === ' ' ? ' ' : ch}</span>
+          <span data-cell="" data-ch={ch} />
         </span>
       ))}
     </span>

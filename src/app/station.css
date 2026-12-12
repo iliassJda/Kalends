@@ -538,3 +538,72 @@ input[type='date'].st-input {
   font-variant-numeric: tabular-nums;
   color: var(--tone, var(--st-white));
 }
+
+/* Controls on a signal-yellow field: ink buttons, ink focus (Ink-on-Yellow). */
+.st-btn-ink,
+.st-btn-ink-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 2px solid var(--st-ink);
+  border-radius: 3px;
+  font-weight: 750;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 76;
+  transition:
+    background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-btn-ink {
+  background: var(--st-ink);
+  color: var(--st-yellow);
+}
+.st-btn-ink:hover {
+  background: #26282c;
+  border-color: #26282c;
+}
+.st-btn-ink-outline {
+  background: transparent;
+  color: var(--st-ink);
+}
+.st-btn-ink-outline:hover {
+  background: var(--st-ink);
+  color: var(--st-yellow);
+}
+.st-btn-ink:active,
+.st-btn-ink-outline:active {
+  transform: translateY(1px);
+}
+.st-btn-ink:disabled,
+.st-btn-ink-outline:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.st-on-yellow button:focus-visible,
+.st-on-yellow input:focus-visible {
+  outline: 2px solid var(--st-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-btn-ink,
+  .st-btn-ink-outline {
+    transition: none;
+  }
+}
+
+
+/* Flap letters are drawn from data-ch, so copying, reader mode and search
+   snippets see the board's screen-reader text instead of loose letters. */
+.st-flaps {
+  user-select: none;
+}
+.st-tile > [data-cell]::before {
+  content: attr(data-ch);
+}

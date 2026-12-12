@@ -245,11 +245,11 @@ function Notifications({ deviceCount }: { deviceCount: number }) {
   return (
     <div className="rounded-[3px] border border-(--st-rule) p-5">
       <h3 className="text-[16px] font-semibold">Notifications</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-(--st-dim)">
-        Get your reminders as notifications too, at the same time as the emails.
-        {deviceCount > 0 &&
-          ` On for ${deviceCount} ${deviceCount === 1 ? 'device' : 'devices'}.`}
-      </p>
+      {deviceCount > 0 && (
+        <p className="mt-2 text-[15px] leading-relaxed text-(--st-dim)">
+          On for {deviceCount} {deviceCount === 1 ? 'device' : 'devices'}.
+        </p>
+      )}
 
       {state === 'unsupported' && (
         <p className="mt-3 text-[15px]">

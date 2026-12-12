@@ -50,7 +50,7 @@ One calm place for three things people usually track separately or not at all: s
 - Legal notice, terms and privacy are one page at `/legal`, linked from the homepage footer, the register page and the upgrade form. Its promises (30 days' notice of a price change, no refund when an account is deleted, minimum age 16, no analytics cookies) are product commitments like the privacy ones below.
 - Plus comes from your own subscription or from your household's manager's: one subscription covers the whole household. Starting a household, inviting and joining need the manager to have Plus. If the manager's Plus ends, the household and everything already shared keep working, but nobody new can be invited or join. Without Plus, forwarded emails are ignored (the address is kept, and works again when Plus returns). The database enforces these rules (`my_plus()`, `has_plus()`), not only the UI. Deleting an account cancels its Stripe subscription first.
 - Status: live at kalends.me with open sign-up (email and password, Google optional). The earlier waitlist form is retired; its entries stay in the `waitlist` table.
-- The public roadmap on the homepage has two stages. "Now" (built): read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications, calendar sync, receipt forwarding by email, price-rise alerts, shared households. "Next" (not built yet): native apps.
+- The homepage lists what Kalends does today ("What it does today."): read dates from a photo, spending totals, how-to-cancel guides, an installable PWA with notifications, calendar sync, receipt forwarding by email, price-rise alerts, shared households. Its intro names the one thing not built yet: native iPhone and Android apps.
 
 ## Brand Commitments
 
