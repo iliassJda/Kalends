@@ -22,9 +22,15 @@ export function priceFor(interval: Interval): string | null {
   );
 }
 
-/** Whether people can upgrade yet: Stripe and both prices are set. */
+/**
+ * Whether people can upgrade yet: sales are switched on with
+ * PLUS_CHECKOUT_OPEN=true, and Stripe and both prices are set. Without the
+ * switch nobody can start a new subscription, even with Stripe configured;
+ * existing customers keep the billing portal and webhooks keep syncing.
+ */
 export function billingAvailable(): boolean {
   return Boolean(
+    process.env.PLUS_CHECKOUT_OPEN === 'true' &&
     stripe() &&
     process.env.STRIPE_PRICE_MONTHLY &&
     process.env.STRIPE_PRICE_YEARLY,

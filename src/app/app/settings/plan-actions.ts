@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { invoiceFooter, WITHDRAWAL_WAIVER } from '@/lib/core/legal';
 import { isPaying, parseInterval } from '@/lib/core/plan';
 import { requireUser } from '@/lib/server/auth';
-import { priceFor, stripe } from '@/lib/server/billing';
+import { billingAvailable, priceFor, stripe } from '@/lib/server/billing';
 import { supabaseAdmin as db } from '@/lib/server/supabase';
 
 export type PlanState = { message?: string };
@@ -68,6 +68,8 @@ export async function startCheckout(
   _prev: PlanState,
   formData: FormData,
 ): Promise<PlanState> {
+  // Checked here too, so a stale page or a crafted request can't buy while closed.
+  if (!billingAvailable()) return unavailable;
   const interval = parseInterval(formData.get('interval'));
   const s = stripe();
   const price = interval && priceFor(interval);
