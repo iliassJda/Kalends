@@ -1,10 +1,22 @@
 import type { MetadataRoute } from 'next';
+import { CANCEL_GUIDES } from '@/lib/core/cancel-guides';
+import { CANCEL_PATH, guidePath } from '@/lib/core/cancel-pages';
 import { site } from '@/lib/core/site';
 
 /** The public pages. Everything behind sign-in stays out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, changeFrequency: 'weekly', priority: 1 },
+    {
+      url: `${site.url}${CANCEL_PATH}`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    ...CANCEL_GUIDES.map((guide) => ({
+      url: `${site.url}${guidePath(guide)}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     { url: `${site.url}/register`, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${site.url}/login`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${site.url}/legal`, changeFrequency: 'yearly', priority: 0.3 },

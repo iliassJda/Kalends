@@ -534,6 +534,9 @@ export default function Home() {
           <Wordmark className="text-[22px] text-(--st-white)" />
           <p>{site.tagline}</p>
           <p className="flex flex-wrap gap-x-5">
+            <Link href="/cancel" className="hover:text-(--st-white)">
+              Cancel guides
+            </Link>
             <Link href="/legal#notice" className="hover:text-(--st-white)">
               Legal notice
             </Link>
