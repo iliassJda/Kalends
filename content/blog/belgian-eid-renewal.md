@@ -12,8 +12,7 @@ This guide covers the timing, the validity at each age, the cost and what to do 
 
 When your card is about to expire, your commune invites you to apply for a new one. If you have activated your eBox, the invitation arrives there, as [Leuven explains](https://leuven.be/en/eid). Other communes post a paper letter. At age 12 you get a letter a few weeks before your birthday, inviting you to apply for your first eID. If you still have a valid Kids-ID, the letter comes when that card is about to expire.
 
-The federal rule is that you should apply about three months before the card expires, according to [FPS Home Affairs](https://ibz.be/en). Do not wait for the letter. If you have not received one, you can still apply.
-<!-- VERIFY: exact "three months before expiry" wording on ibz.be; the ibz.be page found in research could not be fetched -->
+The federal rule is that you apply about three months before the card expires, according to [FPS Home Affairs](https://ibz.be/en/node/2381). The commune cannot extend an expired card, so do not wait for the letter. If you have not received one, you can still apply.
 
 ## How long is the card valid?
 
@@ -23,36 +22,27 @@ Validity depends on your age on the day you apply, not on the day you collect th
 | --- | --- |
 | Under 12 | Kids-ID instead of an eID |
 | 12 to 17 | 6 years |
-| 18 to 74 | 10 years |
-| 75 and over | 30 years |
-| Any age from 12, if fingerprints cannot be taken for now | 12 months |
+| 18 and over | 10 years |
 
-Sources: [Wallonia](https://wallonie.be/en/demarches/apply-or-renew-your-identity-card-e-id-walloon-region), [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-adults-and-children-older-12-eid) and [Woluwe-Saint-Pierre](https://www.woluwe1150.be/en/?p=1417).
-<!-- VERIFY: 30 years for 75+ and 12 months for missing fingerprints are listed by Wallonia/Woluwe pages but not on the FPS Foreign Affairs table; confirm on ibz.be or belgium.be -->
+### If you are 75 or over
 
-If you got your eID before turning 18, its signature certificate is switched off. You can have it activated at your commune after your 18th birthday. Bring your eID and your PIN.
-<!-- VERIFY: that activation happens at the commune and is free; check ibz.be or your commune's page -->
+Until 31 March 2026, people aged 75 and over got a card valid for 30 years. Cards applied for since then are valid for 10 years, at any age, as [VRT NWS reported](https://www.vrt.be/vrtnws/nl/2026/03/30/elektronische-identiteitskaart-eid/). A 30-year card you already have stays valid as an identity and travel document. Its electronic certificates, which you need to log in online, stop working 10 years after you applied, and you need a new card to keep using them.
+
+If you got your eID before turning 18, its signature certificate is switched off. You can have it activated at your commune after your 18th birthday, in person, at any time while the card is valid. Bring your eID and your PUK code, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-adults-and-children-older-12-eid).
 
 ## What does it cost?
 
-The commune sets the final price, because the federal fee is topped up by a municipal charge. Checked December 2026, standard fees were:
+The federal fee for a standard eID is €20.10 in 2026, according to the [FPS Home Affairs price list](https://www.ibz.rrn.fgov.be/sites/default/files/documents/fr/documents-d-identite/Tarifs_2026_FR.pdf). Your commune adds its own charge on top, so the price at the counter is higher. Checked December 2026:
 
-- Leuven: €24
-- Wallonia: about €18 to €30
-- Brussels (City of Brussels): €30
+| Procedure | Typical price | How long |
+| --- | --- | --- |
+| Standard | about €20 to €30 | two to four weeks |
+| Urgent | about €130 to €150 | one or two working days |
+| Very urgent | about €165 to €170 | same or next working day, collected at FPS Home Affairs in Brussels |
 
-Urgent procedures cost much more:
+For example, the [City of Brussels](https://www.brussels.be/id-card-eid) charges €30, €150 and €170, and [Leuven](https://leuven.be/en/eid) €130 for an urgent card at the city office after two working days, or €165 to collect it in Brussels the next working day. [Wallonia](https://wallonie.be/en/demarches/apply-or-renew-your-identity-card-e-id-walloon-region) gives €18 to €30 for a standard card.
 
-| Procedure | Typical price |
-| --- | --- |
-| Standard | about €18 to €30 |
-| Urgent, next working day | about €130 to €165 |
-| Very urgent, same day (collected in Brussels) | about €170 |
-
-Replacing a card that was lost or stolen more than once can cost extra. The City of Brussels charges €60 after a second loss and €150 after a third.
-<!-- VERIFY: prices change each year; recheck your commune's page before publishing. Figures come from leuven.be, brussels.be and wallonie.be, December 2026 -->
-
-Check your own commune's website for the exact fee. A standard card usually takes a few weeks: Wallonia quotes three to four weeks, Brussels one to two.
+Check your own commune's website for the exact fee and waiting time. Some communes are booked up for weeks, so book as soon as you get the letter.
 
 ## How to renew, step by step
 
@@ -68,16 +58,14 @@ Keep your PIN and PUK. You need them for later procedures, such as a change of a
 
 ## Can you travel on an expired eID?
 
-No. An expired card is no longer valid as an identity document or as a travel document within Europe. Renew it before you travel. If you leave it late, the urgent procedure can deliver a card in one to two working days, at the higher price.
-<!-- VERIFY: confirm on diplomatie.belgium.be that an expired eID is not accepted for travel in the Schengen area -->
+No. Your eID is a travel document within the EU and a few neighbouring countries only while it is in date, and the commune cannot extend it. A valid passport works instead. Otherwise, renew before you go: the urgent procedure gets you a card within one or two working days, at the higher price.
 
 ## If your eID expired abroad
 
 How you renew depends on whether you are registered with a Belgian consulate.
 
-- **Registered at a consulate:** since 21 June 2021 you apply in person, by appointment, at the consulate where you are registered. [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-adults-and-children-older-12-eid) gives the fee as €20, whatever your age. Some posts quote about four weeks to process the card.
+- **Registered at a consulate:** since 21 June 2021 you apply in person, by appointment, at the consulate where you are registered. The fee is €30 whatever your age, since 1 September 2026 (it was €20), according to the [FPS Foreign Affairs fee list](https://diplomatie.belgium.be/sites/default/files/2026-06/Fees-for-consular-services.pdf). Some posts charge a slightly different amount in local currency. Some quote about four weeks to process the card.
 - **At a commune in Belgium:** since the same date you can also apply at the Belgian commune where you were last registered, during a visit to Belgium. Some communes only take bookings from abroad by phone.
-<!-- VERIFY: the €20 consulate fee may be outdated; confirm on diplomatie.belgium.be and on your consulate's page -->
 
 Whichever route you take, hand back the old card when the new one is issued. Check your consulate's page for forms and documents, as they vary by post.
 
@@ -88,7 +76,7 @@ An eID is valid for years, which is why it is so easy to forget. Kalends can rem
 ## In short
 
 - Your commune sends a letter, often to your eBox, before expiry. Apply about three months ahead.
-- A card lasts 6 years from age 12 to 17, 10 years from 18 to 74 and 30 years from 75.
+- A card lasts 6 years from age 12 to 17 and 10 years from 18. Over-75s no longer get 30-year cards since 31 March 2026.
 - Standard fees run about €18 to €30 depending on the commune. Urgent cards cost about €130 or more.
 - Book an appointment, bring your old card and collect it in person with your PIN letter.
 - If it expired abroad, apply at your consulate or at your last Belgian commune.
