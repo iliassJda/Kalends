@@ -30,7 +30,8 @@ Validity depends on your age on the day you apply, not on the day you collect th
 Sources: [Wallonia](https://wallonie.be/en/demarches/apply-or-renew-your-identity-card-e-id-walloon-region), [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-adults-and-children-older-12-eid) and [Woluwe-Saint-Pierre](https://www.woluwe1150.be/en/?p=1417).
 <!-- VERIFY: 30 years for 75+ and 12 months for missing fingerprints are listed by Wallonia/Woluwe pages but not on the FPS Foreign Affairs table; confirm on ibz.be or belgium.be -->
 
-If you applied for your eID before turning 18, you must activate the signature certificate after your birthday. In Leuven this is free and needs no appointment. Bring your eID and your PIN.
+If you got your eID before turning 18, its signature certificate is switched off. You can have it activated at your commune after your 18th birthday. Bring your eID and your PIN.
+<!-- VERIFY: that activation happens at the commune and is free; check ibz.be or your commune's page -->
 
 ## What does it cost?
 
@@ -46,19 +47,19 @@ Urgent procedures cost much more:
 | --- | --- |
 | Standard | about €18 to €30 |
 | Urgent, next working day | about €130 to €165 |
-| Very urgent (Brussels only, same day) | about €170 |
+| Very urgent, same day (collected in Brussels) | about €170 |
 
 Replacing a card that was lost or stolen more than once can cost extra. The City of Brussels charges €60 after a second loss and €150 after a third.
 <!-- VERIFY: prices change each year; recheck your commune's page before publishing. Figures come from leuven.be, brussels.be and wallonie.be, December 2026 -->
 
-Check your own commune's website for the exact fee. The three-week to four-week standard turnaround quoted in Wallonia is typical, though Brussels quotes one to two weeks.
+Check your own commune's website for the exact fee. A standard card usually takes a few weeks: Wallonia quotes three to four weeks, Brussels one to two.
 
 ## How to renew, step by step
 
 1. Check the expiry date on your card and the date on your letter.
 2. Book an appointment on your commune's website or by phone. Most communes require one, except for the very urgent procedure.
 3. Take your current eID. If it was lost, take a certificate of loss. If it was stolen, take the police report.
-4. Take a recent colour photo if your commune asks for one. Some communes, such as Leuven, take it free at the counter.
+4. Take a recent colour photo if your commune asks for one. Some communes take the photo at the counter, so check when you book.
 5. Pay the fee at the counter. Some communes ask you to pay when you collect the card.
 6. Wait for the PIN and PUK letter. It comes separately from FPS Home Affairs, to your home address.
 7. Collect the card in person, with the PIN letter and proof of payment, and hand in the old one.
@@ -75,8 +76,7 @@ No. An expired card is no longer valid as an identity document or as a travel do
 How you renew depends on whether you are registered with a Belgian consulate.
 
 - **Registered at a consulate:** since 21 June 2021 you apply in person, by appointment, at the consulate where you are registered. [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-adults-and-children-older-12-eid) gives the fee as €20, whatever your age. Some posts quote about four weeks to process the card.
-- **Via your last Belgian commune:** since the same date you can also apply at the Belgian commune where you were last registered. You must be in Belgium for this, and from abroad some communes only take bookings by phone.
-- **Not registered anywhere:** you can choose any Belgian commune, if you were never registered in Belgium.
+- **At a commune in Belgium:** since the same date you can also apply at the Belgian commune where you were last registered, during a visit to Belgium. Some communes only take bookings from abroad by phone.
 <!-- VERIFY: the €20 consulate fee may be outdated; confirm on diplomatie.belgium.be and on your consulate's page -->
 
 Whichever route you take, hand back the old card when the new one is issued. Check your consulate's page for forms and documents, as they vary by post.
