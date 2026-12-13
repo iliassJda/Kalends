@@ -598,7 +598,6 @@ input[type='date'].st-input {
   }
 }
 
-
 /* Flap letters are drawn from data-ch, so copying, reader mode and search
    snippets see the board's screen-reader text instead of loose letters. */
 .st-flaps {
@@ -606,4 +605,89 @@ input[type='date'].st-input {
 }
 .st-tile > [data-cell]::before {
   content: attr(data-ch);
+}
+
+/* Article text on /blog: Markdown rendered as plain HTML. */
+.st-prose {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.st-prose > * + * {
+  margin-top: 1.1em;
+}
+.st-prose h2 {
+  margin-top: 2em;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'wdth' 68;
+  text-wrap: balance;
+}
+.st-prose h3 {
+  margin-top: 1.6em;
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.st-prose h2 + *,
+.st-prose h3 + * {
+  margin-top: 0.6em;
+}
+.st-prose ul,
+.st-prose ol {
+  padding-left: 1.25em;
+}
+.st-prose ul {
+  list-style: disc;
+}
+.st-prose ol {
+  list-style: decimal;
+}
+.st-prose li + li {
+  margin-top: 0.4em;
+}
+.st-prose li::marker {
+  color: var(--st-yellow);
+}
+.st-prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--st-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.st-prose a:hover {
+  color: var(--st-yellow);
+}
+.st-prose strong {
+  font-weight: 650;
+}
+.st-prose blockquote {
+  border-left: 3px solid var(--st-yellow);
+  padding-left: 1em;
+  color: var(--st-dim);
+}
+.st-prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.st-prose th,
+.st-prose td {
+  border-bottom: 1px solid var(--st-rule);
+  padding: 0.6em 1em 0.6em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.st-prose th {
+  color: var(--st-dim);
+  font-weight: 600;
+}
+.st-prose hr {
+  border: 0;
+  border-top: 1px solid var(--st-rule);
+}
+.st-prose code {
+  font-size: 0.9em;
 }

@@ -1,0 +1,138 @@
+# Blog autopilot: three mornings a week, Claude writes the next article in
+# content/blog-plan.csv and opens a pull request with it. Merging the pull
+# request publishes it at kalends.me/blog/<slug>.
+#
+# Runs on your Claude Pro (or Max) plan, not a paid API key. One-time setup:
+#   1. On your computer, run `claude setup-token` and sign in with the
+#      Claude account that has Pro.
+#   2. GitHub → this repo → Settings → Secrets and variables → Actions →
+#      New repository secret: name CLAUDE_CODE_OAUTH_TOKEN, value the token.
+#   3. GitHub → Settings → Actions → General → Workflow permissions: tick
+#      "Allow GitHub Actions to create and approve pull requests".
+#
+# Each article uses part of your Pro plan's usage limits, like a long chat.
+# To write one now: Actions → Blog autopilot → Run workflow.
+# A draft whose pull request you close without merging keeps its blog/<slug>
+# branch, so it is skipped; delete the branch to have it written again.
+
+name: Blog autopilot
+
+on:
+  schedule:
+    - cron: '0 6 * * 1,3,5' # Monday, Wednesday and Friday, 06:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: blog-autopilot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pick the next article
+        id: next
+        run: |
+          # Drafts already waiting for review have a blog/<slug> branch.
+          export BLOG_SKIP="$(git ls-remote --heads origin 'blog/*' | sed 's#.*refs/heads/blog/##')"
+          topic="$(node scripts/blog-plan.mjs next)"
+          if [ -z "$topic" ]; then
+            echo "Nothing left in content/blog-plan.csv. Add more rows to keep going."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "done=false" >> "$GITHUB_OUTPUT"
+          echo "slug=$(echo "$topic" | jq -r .slug)" >> "$GITHUB_OUTPUT"
+          echo "title=$(echo "$topic" | jq -r .title)" >> "$GITHUB_OUTPUT"
+          {
+            echo 'topic<<TOPIC_END'
+            echo "$topic" | jq .
+            echo 'TOPIC_END'
+          } >> "$GITHUB_OUTPUT"
+          echo "today=$(TZ=Europe/Brussels date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Write the article
+        if: steps.next.outputs.done == 'false'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 40
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npx vitest run src/lib/core/blog-content.test.ts)"
+          prompt: |
+            You are writing one article for the Kalends blog at kalends.me/blog.
+
+            First read content/blog-guide.md and follow it exactly. Look at
+            the files already in content/blog so you don't repeat them and
+            can link to them.
+
+            The article to write, from content/blog-plan.csv:
+            ${{ steps.next.outputs.topic }}
+
+            Today's date is ${{ steps.next.outputs.today }}.
+
+            Research the facts on official sources with WebSearch and
+            WebFetch before writing. Then save the article as
+            content/blog/${{ steps.next.outputs.slug }}.md.
+
+            When it's saved, run
+            `npx vitest run src/lib/core/blog-content.test.ts` and fix the
+            article until the tests pass. Change no other file.
+
+      - name: Check the article
+        if: steps.next.outputs.done == 'false'
+        id: check
+        env:
+          FILE: content/blog/${{ steps.next.outputs.slug }}.md
+        run: |
+          test -f "$FILE" || { echo "::error::Claude didn't save $FILE"; exit 1; }
+          npx vitest run src/lib/core/blog-content.test.ts
+          words=$(awk 'n >= 2 { print } /^---$/ { n++ }' "$FILE" | wc -w)
+          notes=$(grep -o 'VERIFY:[^>]*' "$FILE" | sed 's/^VERIFY: */- [ ] /; s/ *--$//' || true)
+          {
+            echo 'body<<BODY_END'
+            echo "A new draft for the Kalends blog, written by the autopilot: **${{ steps.next.outputs.title }}** (about $words words)."
+            echo
+            echo "Merging publishes it at https://kalends.me/blog/${{ steps.next.outputs.slug }}. The Vercel preview below shows it as it will look."
+            echo
+            if [ -n "$notes" ]; then
+              echo "### Check these before merging"
+              echo
+              echo "Claude wasn't sure of these. Each sits in the article as a \`<!-- VERIFY: ... -->\` note, which never shows on the site. Fix the text if needed, then delete the note."
+              echo
+              echo "$notes"
+            else
+              echo "Claude left no VERIFY notes, but still check dates, prices and rules against the linked official pages."
+            fi
+            echo
+            echo "To have it rewritten, close this pull request and delete its branch."
+            echo 'BODY_END'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request
+        if: steps.next.outputs.done == 'false'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: blog/${{ steps.next.outputs.slug }}
+          add-paths: content/blog/${{ steps.next.outputs.slug }}.md
+          commit-message: 'BLOG: ${{ steps.next.outputs.title }}'
+          title: 'BLOG: ${{ steps.next.outputs.title }}'
+          body: ${{ steps.check.outputs.body }}
+          labels: blog
