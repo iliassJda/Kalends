@@ -43,7 +43,10 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      # Not `npm ci`: a lock file written on Windows misses some packages
+      # only Linux needs (an npm bug), and ci refuses it. Vercel installs
+      # the same way.
+      - run: npm install --no-audit --no-fund
 
       - name: Pick the next article
         id: next
