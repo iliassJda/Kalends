@@ -7,8 +7,9 @@ import { GoogleSignIn } from '../auth/ui';
 import { LoginForm } from './login-form';
 
 export const metadata: Metadata = {
-  title: `Sign in — ${site.name}`,
-  robots: { index: false },
+  title: 'Sign in',
+  description: `Sign in to ${site.name} to see what renews, charges you or expires next.`,
+  alternates: { canonical: '/login' },
 };
 
 const errors: Record<string, string> = {

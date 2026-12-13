@@ -7,8 +7,9 @@ import { GoogleSignIn } from '../auth/ui';
 import { RegisterForm } from './register-form';
 
 export const metadata: Metadata = {
-  title: `Create an account — ${site.name}`,
-  robots: { index: false },
+  title: 'Create a free account',
+  description: `Start tracking your subscriptions, documents and contracts with ${site.name}. Free, with reminders before anything renews or expires.`,
+  alternates: { canonical: '/register' },
 };
 
 export default async function RegisterPage(props: PageProps<'/register'>) {

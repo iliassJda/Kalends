@@ -1,5 +1,7 @@
+import type { Metadata } from 'next';
 import { PLUS } from '@/lib/core/plan';
 import { site } from '@/lib/core/site';
+import { homepageStructuredData, jsonLd } from '@/lib/core/structured-data';
 import { DepartureBoard, MessageBoard } from './landing/departure-board';
 import { Wordmark } from './wordmark';
 import Link from 'next/link';
@@ -187,9 +189,17 @@ function SignUpActions() {
 const heading =
   'st-cond font-bold tracking-[-0.01em] leading-[0.98] text-balance';
 
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
+
 export default function Home() {
   return (
     <div className="relative overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(homepageStructuredData()) }}
+      />
       {/* Concourse header */}
       <header className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-6 px-4 py-5 sm:px-8">
         <a

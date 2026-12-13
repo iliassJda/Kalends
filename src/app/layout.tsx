@@ -12,8 +12,32 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
-  description: site.description,
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — ${site.seoTitle}`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.seoDescription,
+  applicationName: site.name,
+  keywords: [...site.keywords],
+  category: 'productivity',
+  creator: site.name,
+  publisher: site.name,
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    locale: 'en_GB',
+    url: '/',
+    title: `${site.name} — ${site.seoTitle}`,
+    description: site.seoDescription,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${site.name} — ${site.seoTitle}`,
+    description: site.seoDescription,
+  },
+  appleWebApp: { title: site.name, capable: true, statusBarStyle: 'black' },
 };
 
 export const viewport: Viewport = {

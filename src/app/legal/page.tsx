@@ -8,6 +8,7 @@ import { Wordmark } from '../wordmark';
 
 export const metadata: Metadata = {
   title: 'Legal notice, terms and privacy',
+  alternates: { canonical: '/legal' },
   description: `Who runs ${site.name}, the terms for using it and how your data is handled.`,
 };
 

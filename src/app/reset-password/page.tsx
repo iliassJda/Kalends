@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import { site } from '@/lib/core/site';
 import { requireUser } from '@/lib/server/auth';
 import { AuthCard } from '../auth/auth-card';
 import { ResetForm } from './reset-form';
 
 export const metadata: Metadata = {
-  title: `Choose a new password — ${site.name}`,
+  title: 'Choose a new password',
   robots: { index: false },
 };
 

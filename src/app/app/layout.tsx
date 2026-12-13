@@ -6,7 +6,7 @@ import { NavLinks } from './nav-links';
 import { ServiceWorker } from './service-worker';
 
 export const metadata: Metadata = {
-  title: site.name,
+  title: { absolute: site.name, template: `%s — ${site.name}` },
   robots: { index: false },
 };
 

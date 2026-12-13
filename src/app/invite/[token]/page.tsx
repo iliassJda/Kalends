@@ -9,7 +9,7 @@ import { AuthCard } from '../../auth/auth-card';
 import { JoinButton } from './join-button';
 
 export const metadata: Metadata = {
-  title: `Join a household — ${site.name}`,
+  title: 'Join a household',
   robots: { index: false },
 };
 

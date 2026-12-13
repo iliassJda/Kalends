@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site } from '@/lib/core/site';
 import { AuthCard } from '../auth/auth-card';
 import { ForgotForm } from './forgot-form';
 
 export const metadata: Metadata = {
-  title: `Reset your password — ${site.name}`,
+  title: 'Reset your password',
   robots: { index: false },
 };
 
