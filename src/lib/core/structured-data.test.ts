@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { FREE_LAUNCH } from './plan';
 import { homepageStructuredData, jsonLd } from './structured-data';
 
 describe('homepageStructuredData', () => {
   const graph = homepageStructuredData()['@graph'];
   const app = graph.find((node) => node['@type'] === 'WebApplication');
 
-  it('lists the free tier and both Plus prices as plain numbers in euros', () => {
-    expect(app?.offers?.map((o) => [o.price, o.priceCurrency])).toEqual([
-      ['0', 'EUR'],
-      ['3', 'EUR'],
-      ['30', 'EUR'],
-    ]);
+  it('lists the free tier, and the Plus prices once on sale, in euros', () => {
+    expect(app?.offers?.map((o) => [o.price, o.priceCurrency])).toEqual(
+      FREE_LAUNCH
+        ? [['0', 'EUR']]
+        : [
+            ['0', 'EUR'],
+            ['3', 'EUR'],
+            ['30', 'EUR'],
+          ],
+    );
   });
 
   it('makes no claims there is no evidence for', () => {

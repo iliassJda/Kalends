@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { seller, VAT_EXEMPTION_NOTICE } from '@/lib/core/legal';
-import { PLUS } from '@/lib/core/plan';
+import { FREE_LAUNCH, PLUS } from '@/lib/core/plan';
 import { site } from '@/lib/core/site';
 import { Wordmark } from '../wordmark';
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 /** When these texts last changed. Update it with every change. */
-const UPDATED = '10 December 2026';
+const UPDATED = '15 December 2026';
 
 function Section({
   id,
@@ -114,6 +114,22 @@ export default function LegalPage() {
           </p>
 
           <h3>Free and Plus</h3>
+          {FREE_LAUNCH ? (
+            <p>
+              {site.name} is free to use while {PLUS.name} isn’t on sale yet,
+              and that includes {PLUS.name}:{' '}
+              {PLUS.features.map((f) => f.toLowerCase()).join(', ')}. If you
+              create your account before paid plans start, {PLUS.name} stays
+              free for you for as long as you keep that account, and we won’t
+              ask you to pay for it. When paid plans start, the terms below
+              apply to people who join after that.
+            </p>
+          ) : (
+            <p>
+              Your account stays on {PLUS.name} at no cost if you created it
+              before paid plans started.
+            </p>
+          )}
           <p>
             Tracking and reminders are free, with no limit on items. {site.name}{' '}
             {PLUS.name} costs {PLUS.monthly} a month or {PLUS.yearly} a year and

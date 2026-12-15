@@ -356,6 +356,25 @@ export type Database = {
           },
         ];
       };
+      plus_grants: {
+        Row: {
+          granted_at: string;
+          reason: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          granted_at?: string;
+          reason: string;
+          user_id: string;
+        };
+        Update: {
+          granted_at?: string;
+          reason?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       price_changes: {
         Row: {
           changed_at: string;

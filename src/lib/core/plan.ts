@@ -1,5 +1,13 @@
 import { formatLocalDate } from './format';
 
+/**
+ * Free launch: Kalends can't be sold yet, so prices and checkout are hidden
+ * and everyone who signs up gets Plus for good as an early member. Matches
+ * private.launch in the database (see the free_launch migration); switch
+ * both off together when Plus goes on sale.
+ */
+export const FREE_LAUNCH = true;
+
 /** Kalends Plus: the paid tier. No VAT: the small-business exemption applies. */
 export const PLUS = {
   name: 'Plus',
@@ -35,6 +43,8 @@ export type Billing = {
 
 export type PlanView =
   | { kind: 'free' }
+  /** Plus for good, from signing up during the free launch. */
+  | { kind: 'early' }
   | { kind: 'household'; householdName: string }
   | {
       kind: 'paid';
@@ -49,6 +59,7 @@ export type PlanView =
 export function describePlan(
   billing: Billing | null,
   household: { name: string; managerPays: boolean } | null,
+  earlyMember = false,
 ): PlanView {
   if (billing && isPaying(billing.status)) {
     return {
@@ -61,6 +72,7 @@ export function describePlan(
       paymentFailed: billing.status === 'past_due',
     };
   }
+  if (earlyMember) return { kind: 'early' };
   if (household?.managerPays) {
     return { kind: 'household', householdName: household.name };
   }

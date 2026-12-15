@@ -89,6 +89,21 @@ describe('describePlan', () => {
       describePlan(billing(), { name: 'Our flat', managerPays: true }).kind,
     ).toBe('paid');
   });
+
+  it('is early for people who signed up during the free launch', () => {
+    expect(describePlan(null, null, true)).toEqual({ kind: 'early' });
+    expect(
+      describePlan(
+        billing({ status: 'canceled' }),
+        { name: 'Our flat', managerPays: true },
+        true,
+      ),
+    ).toEqual({ kind: 'early' });
+  });
+
+  it('still shows a subscription an early member pays for', () => {
+    expect(describePlan(billing(), null, true).kind).toBe('paid');
+  });
 });
 
 describe('paidSummary', () => {

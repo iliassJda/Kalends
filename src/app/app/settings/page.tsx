@@ -7,7 +7,7 @@ import { formatLocalDate } from '@/lib/core/format';
 import { describeReminderDays } from '@/lib/core/settings';
 import { buildUpcoming } from '@/lib/core/upcoming';
 import { SettingsSection, StatusTag, type Status } from '../signs';
-import { describePlan, isPaying, PLUS } from '@/lib/core/plan';
+import { describePlan, FREE_LAUNCH, isPaying, PLUS } from '@/lib/core/plan';
 import {
   billingAvailable,
   stripe,
@@ -61,6 +61,7 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
     { data: invites },
     { data: billing },
     { data: plus },
+    { data: grant },
     { data: items },
   ] = await Promise.all([
     supabase
@@ -89,6 +90,7 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
       .select('status, plan_interval, current_period_end, cancel_at_period_end')
       .maybeSingle(),
     supabase.rpc('my_plus'),
+    supabase.from('plus_grants').select('reason').maybeSingle(),
     supabase
       .from('items')
       .select('name, key_date, recurrence_unit, recurrence_interval'),
@@ -100,6 +102,7 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
     me
       ? { name: me.households?.name ?? 'your household', managerPays: hasPlus }
       : null,
+    grant !== null,
   );
   const household: HouseholdView | null = me
     ? {
@@ -150,7 +153,9 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
         ? {
             label: 'Free',
             on: false,
-            detail: `${PLUS.name} from ${PLUS.monthly} a month`,
+            detail: FREE_LAUNCH
+              ? undefined
+              : `${PLUS.name} from ${PLUS.monthly} a month`,
           }
         : {
             label: PLUS.name,
@@ -158,9 +163,11 @@ export default async function SettingsPage(props: PageProps<'/app/settings'>) {
             detail:
               plan.kind === 'household'
                 ? `Through ${plan.householdName}`
-                : plan.until
-                  ? `${plan.ending ? 'Ends' : 'Renews'} ${plan.until}`
-                  : undefined,
+                : plan.kind === 'early'
+                  ? 'Free for good'
+                  : plan.until
+                    ? `${plan.ending ? 'Ends' : 'Renews'} ${plan.until}`
+                    : undefined,
           },
     reminders: {
       label: emailReminders || devices > 0 ? 'On' : 'Off',

@@ -33,7 +33,7 @@ Kalends is a small web app that holds those dates for you. Add something once (a
 - **Calendar sync**: a private iCal feed for Google, Apple or Outlook Calendar.
 - **Installable PWA** on phones and desktops.
 
-**Kalends Plus** (€3 a month)
+**Kalends Plus** (€3 a month; free during the launch, and free for good for everyone who joins before it goes on sale)
 
 - **Scan a document or receipt**: dates and amounts are read from a photo, and you confirm before anything is saved.
 - **Forward receipts by email** to a private address; they're read in the background and matched to items you already track.

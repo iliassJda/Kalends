@@ -43,6 +43,9 @@ async function person(label: string, plus = true): Promise<Person> {
     email_confirm: true,
   });
   if (error || !data.user) throw error ?? new Error('createUser failed');
+  // Sign-ups during the free launch get Plus for good; these tests set plans
+  // through billing instead.
+  await admin.from('plus_grants').delete().eq('user_id', data.user.id);
   const client = createClient(stack.API_URL, stack.PUBLISHABLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });

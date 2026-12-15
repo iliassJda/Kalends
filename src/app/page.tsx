@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PLUS } from '@/lib/core/plan';
+import { FREE_LAUNCH, PLUS } from '@/lib/core/plan';
 import { site } from '@/lib/core/site';
 import { homepageStructuredData, jsonLd } from '@/lib/core/structured-data';
 import { DepartureBoard, MessageBoard } from './landing/departure-board';
@@ -65,6 +65,20 @@ const fares = [
     ],
   },
 ];
+
+/** During the free launch: one fare, with everything in it. */
+const launchFare = {
+  name: 'Everything, free',
+  price: '€0',
+  per: 'for good, if you join now',
+  lead: 'There are no paid plans yet, so every feature is free. Sign up now and it all stays free for you, also once paid plans start.',
+  items: [
+    ...fares[0].items,
+    'Scan a document or receipt to fill in an item',
+    'Forward receipts by email',
+    'A shared household of up to 6 people',
+  ],
+};
 
 const privacy = [
   {
@@ -441,17 +455,28 @@ export default function Home() {
               id="pricing-heading"
               className={`${heading} text-[clamp(2.5rem,5.6vw,5rem)]`}
             >
-              Two fares.
+              {FREE_LAUNCH ? 'One fare: free.' : 'Two fares.'}
             </h2>
             <p className="max-w-[40ch] text-[16px] leading-relaxed text-(--st-dim)">
-              Keeping track and being reminded is free, with no limit on what
-              you add. No VAT is charged (small-business VAT exemption scheme);
-              cancel {PLUS.name} any time.
+              {FREE_LAUNCH ? (
+                <>
+                  No card, no trial that runs out. Everyone who joins now keeps
+                  every feature for free, for good.
+                </>
+              ) : (
+                <>
+                  Keeping track and being reminded is free, with no limit on
+                  what you add. No VAT is charged (small-business VAT exemption
+                  scheme); cancel {PLUS.name} any time.
+                </>
+              )}
             </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {fares.map((fare) => {
-              const paid = fare.name === PLUS.name;
+          <div
+            className={`mt-10 grid gap-6 ${FREE_LAUNCH ? '' : 'md:grid-cols-2'}`}
+          >
+            {(FREE_LAUNCH ? [launchFare] : fares).map((fare) => {
+              const paid = FREE_LAUNCH || fare.name === PLUS.name;
               return (
                 <div
                   key={fare.name}
@@ -478,9 +503,9 @@ export default function Home() {
                     {fare.lead}
                   </p>
                   <ul
-                    className={`mt-5 grid gap-2.5 border-t pt-5 ${
-                      paid ? 'border-(--st-ink)/20' : 'border-(--st-rule)'
-                    }`}
+                    className={`mt-5 grid gap-2.5 gap-x-10 border-t pt-5 ${
+                      FREE_LAUNCH ? 'md:grid-cols-2' : ''
+                    } ${paid ? 'border-(--st-ink)/20' : 'border-(--st-rule)'}`}
                   >
                     {fare.items.map((item) => (
                       <li

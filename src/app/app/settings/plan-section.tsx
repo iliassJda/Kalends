@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useActionState } from 'react';
 import { WITHDRAWAL_WAIVER } from '@/lib/core/legal';
 import { Icon } from '../signs';
-import { paidSummary, PLUS, type PlanView } from '@/lib/core/plan';
+import { FREE_LAUNCH, paidSummary, PLUS, type PlanView } from '@/lib/core/plan';
 import {
   openBillingPortal,
   startCheckout,
@@ -171,6 +171,25 @@ export function PlanSection({
     );
   }
 
+  if (plan.kind === 'early') {
+    return (
+      <div className="st-on-yellow rounded-[3px] bg-(--st-yellow) p-6 text-(--st-ink) sm:p-7">
+        <p className="st-heading text-[34px]">You’re on {PLUS.name}, free</p>
+        <p className="mt-2 text-[16px] font-semibold">
+          You joined while Kalends is free to use, so {PLUS.name} stays free for
+          you for good, also once paid plans start.
+        </p>
+        <div className="mt-5">
+          <Features onYellow />
+        </div>
+        <p className="mt-4 text-[14px] leading-relaxed text-(--st-ink-soft)">
+          Your household, if you start one, is covered too.
+        </p>
+        {hasBilling && <ManageBilling onYellow label="Past invoices" />}
+      </div>
+    );
+  }
+
   if (plan.kind === 'household') {
     return (
       <div className="rounded-[3px] border border-(--st-yellow) p-6">
@@ -209,9 +228,11 @@ export function PlanSection({
       <div className="st-on-yellow rounded-[3px] bg-(--st-yellow) p-6 text-(--st-ink)">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <p className="st-heading text-[28px]">{PLUS.name}</p>
-          <p className="text-[15px] font-semibold">
-            {PLUS.monthly} a month or {PLUS.yearly} a year
-          </p>
+          {!FREE_LAUNCH && (
+            <p className="text-[15px] font-semibold">
+              {PLUS.monthly} a month or {PLUS.yearly} a year
+            </p>
+          )}
         </div>
         <p className="mt-1 text-[14px] text-(--st-ink-soft)">
           Everything in Free, and Kalends reads things for you:

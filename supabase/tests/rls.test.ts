@@ -42,6 +42,9 @@ async function makeAccount(label: string): Promise<Account> {
     email_confirm: true,
   });
   if (error || !data.user) throw error ?? new Error('createUser failed');
+  // Sign-ups during the free launch get Plus for good; these tests set plans
+  // through billing instead.
+  await admin.from('plus_grants').delete().eq('user_id', data.user.id);
 
   const client = createClient(URL, PUBLISHABLE, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -534,6 +537,39 @@ describe('Plus', () => {
       .from('billing')
       .update({ status: 'active' })
       .eq('user_id', alice.id);
+  });
+
+  it('sign-ups during the free launch get Plus for good', async () => {
+    const email = `rls-early-${randomUUID().slice(0, 8)}@kalends.test`;
+    const password = randomUUID();
+    const { data, error } = await admin.auth.admin.createUser({
+      email,
+      password,
+      email_confirm: true,
+    });
+    if (error || !data.user) throw error ?? new Error('createUser failed');
+    const client = createClient(URL, PUBLISHABLE, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    await client.auth.signInWithPassword({ email, password });
+
+    expect((await client.rpc('my_plus')).data).toBe(true);
+    const { data: grant } = await client.from('plus_grants').select('reason');
+    expect(grant).toEqual([{ reason: 'early_member' }]);
+    // Only one's own grant is visible, and nobody can hand themselves one.
+    const { data: others } = await bob.client.from('plus_grants').select();
+    expect(others ?? []).toEqual([]);
+    const { error: insertError } = await bob.client
+      .from('plus_grants')
+      .insert({ user_id: bob.id, reason: 'early_member' });
+    expect(insertError).not.toBeNull();
+    // Forwarding works with the grant alone.
+    const { error: forwardError } = await client
+      .from('forwarding_addresses')
+      .insert({ user_id: data.user.id, token: 'earlymemberforwardab' });
+    expect(forwardError).toBeNull();
+
+    await admin.auth.admin.deleteUser(data.user.id);
   });
 
   it('people can’t ask about someone else’s plan', async () => {

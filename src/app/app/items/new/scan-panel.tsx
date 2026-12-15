@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useId, useState } from 'react';
 import { browserSupabase } from '@/lib/browser/supabase';
 import { documentExtension } from '@/lib/core/documents';
-import { PLUS } from '@/lib/core/plan';
+import { FREE_LAUNCH, PLUS } from '@/lib/core/plan';
 import { scanFileProblem, type ScanFields } from '@/lib/core/scan';
 import { readScan } from '../scan-actions';
 
@@ -145,7 +145,9 @@ export function ScanUpsell() {
         href="/app/settings#plan"
         className="st-focus mt-4 inline-block text-[15px] font-semibold underline decoration-(--st-yellow) decoration-2 underline-offset-4 hover:text-(--st-yellow)"
       >
-        Get {PLUS.name} from {PLUS.monthly} a month
+        {FREE_LAUNCH
+          ? `About ${PLUS.name}`
+          : `Get ${PLUS.name} from ${PLUS.monthly} a month`}
       </Link>
     </section>
   );

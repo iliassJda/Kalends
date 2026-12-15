@@ -1,6 +1,11 @@
 import 'server-only';
 import Stripe from 'stripe';
-import { fromUnix, isPaying, type Interval } from '@/lib/core/plan';
+import {
+  FREE_LAUNCH,
+  fromUnix,
+  isPaying,
+  type Interval,
+} from '@/lib/core/plan';
 import { supabaseAdmin as db } from './supabase';
 
 let client: Stripe | null = null;
@@ -27,9 +32,11 @@ export function priceFor(interval: Interval): string | null {
  * PLUS_CHECKOUT_OPEN=true, and Stripe and both prices are set. Without the
  * switch nobody can start a new subscription, even with Stripe configured;
  * existing customers keep the billing portal and webhooks keep syncing.
+ * Never during the free launch.
  */
 export function billingAvailable(): boolean {
   return Boolean(
+    !FREE_LAUNCH &&
     process.env.PLUS_CHECKOUT_OPEN === 'true' &&
     stripe() &&
     process.env.STRIPE_PRICE_MONTHLY &&

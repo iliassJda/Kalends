@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { PLUS } from '@/lib/core/plan';
+import { FREE_LAUNCH, PLUS } from '@/lib/core/plan';
 
 /** A short note that a feature needs Plus, with the way to get it. */
 export function PlusNote({ children }: { children: ReactNode }) {
@@ -11,7 +11,9 @@ export function PlusNote({ children }: { children: ReactNode }) {
         href="/app/settings#plan"
         className="st-btn-outline min-h-11 border-(--st-yellow)! text-(--st-yellow) hover:bg-(--st-yellow) hover:text-(--st-ink)"
       >
-        Get {PLUS.name} from {PLUS.monthly} a month
+        {FREE_LAUNCH
+          ? `About ${PLUS.name}`
+          : `Get ${PLUS.name} from ${PLUS.monthly} a month`}
       </Link>
     </div>
   );

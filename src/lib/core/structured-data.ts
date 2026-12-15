@@ -1,4 +1,4 @@
-import { PLUS } from './plan';
+import { FREE_LAUNCH, PLUS } from './plan';
 import { site } from './site';
 
 /** "€3" → "3", for schema.org prices, which must be plain numbers. */
@@ -60,22 +60,29 @@ export function homepageStructuredData() {
             price: '0',
             priceCurrency: 'EUR',
           },
-          {
-            '@type': 'Offer',
-            name: `${site.name} ${PLUS.name}, monthly`,
-            price: amount(PLUS.monthly),
-            priceCurrency: 'EUR',
-          },
-          {
-            '@type': 'Offer',
-            name: `${site.name} ${PLUS.name}, yearly`,
-            price: amount(PLUS.yearly),
-            priceCurrency: 'EUR',
-          },
+          ...(FREE_LAUNCH ? [] : plusOffers()),
         ],
       },
     ],
   };
+}
+
+/** Plus, once it's on sale. */
+function plusOffers() {
+  return [
+    {
+      '@type': 'Offer',
+      name: `${site.name} ${PLUS.name}, monthly`,
+      price: amount(PLUS.monthly),
+      priceCurrency: 'EUR',
+    },
+    {
+      '@type': 'Offer',
+      name: `${site.name} ${PLUS.name}, yearly`,
+      price: amount(PLUS.yearly),
+      priceCurrency: 'EUR',
+    },
+  ];
 }
 
 /** JSON for a <script type="application/ld+json">, safe against "</script>". */
