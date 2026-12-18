@@ -29,14 +29,13 @@ Treat this as a rough guide only. Rules change, and they can differ by purpose o
 | Kind of trip | What is typical |
 | --- | --- |
 | Schengen countries (for non-EU nationals) | Valid three months after your planned departure, issued within the last 10 years |
-| Many countries in Asia, the Middle East and Africa | Often six months from arrival |
-| The United Kingdom | Valid for your whole stay |
-| The United States | Valid for your whole stay for Belgian citizens |
+| Many countries outside Europe | Often six months, from arrival or from departure, varying by country |
+| The United Kingdom | Valid for your whole stay, [according to GOV.UK](https://www.gov.uk/standard-visitor/apply-standard-visitor-visa); you may also need an electronic travel authorisation (ETA) |
 | Countries with a visa or e-visa | Check the visa rules, which can be stricter than the entry rules |
 
-<!-- VERIFY: the table is a general guide. Before publishing, confirm the UK and US rows for Belgian citizens on diplomatie.belgium.be/en/travel-advice, and consider naming two or three six-month examples (for example Thailand, Indonesia, Singapore) only after checking each one there. -->
+<!-- VERIFY: the UK row comes from GOV.UK's general visitor page, not a page for Belgian citizens; confirm with GOV.UK's "check if you need a UK visa" tool. If you add six-month examples (Thailand, Indonesia and so on) or a US row, check each on the destination's official page first. -->
 
-If you are unsure, assume six months and check. Renewing a little early costs you nothing. Being turned back at the airport costs a lot.
+If you are unsure, assume six months and check. Renewing early costs the normal fee, about €65 for an adult at the commune (checked December 2026), which is far less than an urgent passport or a missed trip.
 
 ## The Schengen rule: three months and 10 years
 
@@ -45,27 +44,25 @@ Belgium is in the Schengen area, so this is the rule you meet most often when yo
 1. The passport must have been issued within the last 10 years.
 2. It must be valid for at least three months after the date you intend to leave.
 
-The two conditions are separate. A passport can have years left on it and still fail the first test if it was issued more than 10 years ago. This mostly affects passports from countries that add unused validity when you renew, which can push the expiry date beyond 10 years from issue.
+The two conditions are separate. A passport can still have time left on it and fail the first test if it was issued more than 10 years ago.
 
 ### What this means if you are Belgian or another EU citizen
 
-If you hold an EU passport or national ID card, you do not need to meet the three-month rule to enter another Schengen country. You only need a valid document. It is still sensible to keep several months in hand, and your destination outside Europe may apply its own rule.
+The Your Europe page applies these two conditions to non-EU nationals. If you hold an EU passport or national ID card, you travel within the EU on a valid document. It is still sensible to keep several months in hand, because your destination outside Europe may apply its own rule.
 
-If you are a non-EU resident of Belgium, the conditions above apply when you return from a trip outside Schengen on your national passport, unless you hold a residence permit or long-stay visa, which covers entry. Check your own situation with the embassy of the country you are travelling to or the Immigration Office.
+<!-- VERIFY: the Your Europe page addresses non-EU nationals and does not state the EU-citizen position outright; confirm on Your Europe's page for EU citizens' travel documents. -->
 
-<!-- VERIFY: confirm on europa.eu/youreurope that EU citizens are not subject to the 3-month/10-year test, and that residence-permit holders are exempt from the passport conditions when entering Schengen. Keep the wording cautious if unclear. -->
+If you live in Belgium with a non-EU passport, check your own situation with the Immigration Office and the embassy of the country you are travelling to.
 
 ## How to check the rule for your trip
 
 Use official sources, not forums or booking sites, which often repeat old rules.
 
-1. Open the [FPS Foreign Affairs travel advice](https://diplomatie.belgium.be/en/travel-advice) and pick your destination. Look at the entry requirements section.
+1. Open the [FPS Foreign Affairs travel advice](https://diplomatie.belgium.be/en/travel-advice) and pick your destination. The country pages are in French or Dutch; look for the section on travel documents (documents de voyage or reisdocumenten).
 2. Check the destination country's own embassy or immigration page, especially if you need a visa. The Belgian advice points travellers to the destination's embassy for exact requirements.
 3. If you are a non-EU national, read the [Your Europe page on travel documents](https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm) for Schengen entry.
 4. Ask your airline or tour operator what they will check at the gate. They apply the destination's rule.
 5. Note the date your passport expires, count forward from your arrival and departure dates and compare them with the rule.
-
-<!-- VERIFY: the plan mentioned "Re-Do". I could not confirm what this refers to; check whether a Belgian travel-document checker with that name exists before mentioning it. -->
 
 If your trip has a connection, check the transit country as well. Some countries apply their passport rules to people who only change planes, particularly if you must leave the airport or pick up bags.
 
@@ -73,29 +70,35 @@ If your trip has a connection, check the transit country as well. Some countries
 
 Renew before you book, not after. A Belgian adult passport is valid for seven years and a minor's for five, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-passport). A passport cannot be extended, but it can be replaced at any time, even well before the expiry date.
 
-Delivery times vary by procedure and by whether the application needs extra checks. The official tariff page lists the current times and fees. Ordinary, urgent and very urgent procedures differ in both price and speed.
+Passport rules and fees are federal, so they are the same in Flanders, Wallonia and Brussels. The [official tariff page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-urgent-and-very-urgent-procedures-tariffs) lists these prices for a standard passport applied for at a commune (checked December 2026):
+
+| Procedure | Adult | Under 18 | Ready |
+| --- | --- | --- | --- |
+| Ordinary | €65 | €35 | By the 5th working day |
+| Urgent | €240 | €210 | Next working day, if you apply before 15:00 |
+| Very urgent | €300 | €270 | Within about 4.5 hours, if you apply before 15:00 on a weekday |
+
+Your commune can charge its own fee on top. At an embassy or consulate, an ordinary passport costs €75 for an adult and €35 for a minor, and takes about two weeks. Delivery can take longer if the application needs extra checks.
 
 To renew a Belgian passport:
 
 1. Make an appointment at your commune, or at the embassy or consulate if you live abroad.
-2. Bring your current passport and a recent photo if the commune asks for one.
-3. Pay the fee. The amount depends on the procedure you choose.
-4. Collect the new passport when the commune tells you it has arrived.
+2. Bring your identity card and your current passport. Many communes take the photo themselves; if you bring one, it must be a recent colour photo.
+3. Pay the fee for the procedure you choose.
+4. Collect the new passport where you applied.
 
-<!-- VERIFY: check the current Belgian passport fees, procedure names and collection steps on diplomatie.belgium.be before adding amounts. -->
-
-Your eID works the same way in some respects. See [Renewing your Belgian eID](/blog/belgian-eid-renewal) for how that process runs, and note that the eID is accepted for travel within much of Europe but not for the rest of the world.
+For the identity card itself, see [Renewing your Belgian eID](/blog/belgian-eid-renewal).
 
 ## Keep a reminder on your passport date
 
-A six-month rule means you may need a new passport earlier than the printed expiry date suggests. A passport that expires in five months is useless for a trip that requires six months, and a rush application costs more.
+A six-month rule means you may need a new passport earlier than the printed expiry date suggests. A passport that expires in five months won't do for a trip that requires six, and an urgent application costs nearly four times as much.
 
-The simplest fix is a reminder set well ahead of the date, so you can renew at ordinary speed. [Create a free Kalends account](/register) and add your passport with its expiry date. Kalends can remind you by email or notification before the date comes round, and sync it to your calendar. Adding the same for each family member's passport takes a few minutes.
+The simplest fix is a reminder set well ahead of the date, so you can renew at ordinary speed. [Create a free Kalends account](/register) and add your passport with its expiry date. Kalends can remind you by email or notification before the date comes round, and sync it to your calendar.
 
 ## In short
 
 - There is no single six-month rule. Each destination sets its own, and many countries outside Europe ask for six months from arrival.
 - For non-EU travellers entering Schengen, the passport must be valid three months after departure and issued within the last 10 years.
 - Check the [FPS Foreign Affairs travel advice](https://diplomatie.belgium.be/en/travel-advice) and the destination's embassy before you book.
-- Airlines enforce the rule at check-in, so a short passport can end a trip at the airport.
-- Set a reminder for roughly nine months before expiry so you can renew without paying for an urgent procedure.
+- Airlines check the rule at check-in, so check your passport before you book, not at the airport.
+- Set a reminder for roughly nine months before expiry: six months for the rule, plus time to renew at the ordinary €65 rate.
