@@ -30,10 +30,8 @@ Treat this as a rough guide only. Rules change, and they can differ by purpose o
 | --- | --- |
 | Schengen countries (for non-EU nationals) | Valid three months after your planned departure, issued within the last 10 years |
 | Many countries outside Europe | Often six months, from arrival or from departure, varying by country |
-| The United Kingdom | Valid for your whole stay, [according to GOV.UK](https://www.gov.uk/standard-visitor/apply-standard-visitor-visa); you may also need an electronic travel authorisation (ETA) |
+| The United Kingdom | Valid for your whole stay, [according to GOV.UK](https://www.gov.uk/standard-visitor). Most visitors from Europe also need an [electronic travel authorisation (ETA)](https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta) |
 | Countries with a visa or e-visa | Check the visa rules, which can be stricter than the entry rules |
-
-<!-- VERIFY: the UK row comes from GOV.UK's general visitor page, not a page for Belgian citizens; confirm with GOV.UK's "check if you need a UK visa" tool. If you add six-month examples (Thailand, Indonesia and so on) or a US row, check each on the destination's official page first. -->
 
 If you are unsure, assume six months and check. Renewing early costs the normal fee, about €65 for an adult at the commune (checked December 2026), which is far less than an urgent passport or a missed trip.
 
@@ -48,9 +46,7 @@ The two conditions are separate. A passport can still have time left on it and f
 
 ### What this means if you are Belgian or another EU citizen
 
-The Your Europe page applies these two conditions to non-EU nationals. If you hold an EU passport or national ID card, you travel within the EU on a valid document. It is still sensible to keep several months in hand, because your destination outside Europe may apply its own rule.
-
-<!-- VERIFY: the Your Europe page addresses non-EU nationals and does not state the EU-citizen position outright; confirm on Your Europe's page for EU citizens' travel documents. -->
+These two conditions are for non-EU nationals. As an EU citizen, you can travel to other EU countries on a passport or national ID card that is [valid on the day of travel](https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm), with no minimum time left. It is still sensible to keep several months in hand, because a destination outside Europe may apply its own rule.
 
 If you live in Belgium with a non-EU passport, check your own situation with the Immigration Office and the embassy of the country you are travelling to.
 
@@ -78,7 +74,7 @@ Passport rules and fees are federal, so they are the same in Flanders, Wallonia 
 | Urgent | €240 | €210 | Next working day, if you apply before 15:00 |
 | Very urgent | €300 | €270 | Within about 4.5 hours, if you apply before 15:00 on a weekday |
 
-Very urgent is only for people registered in a Belgian commune, not through an embassy or consulate. Your commune can charge its own fee on top. At an embassy or consulate, an ordinary passport costs €75 for an adult and €35 for a minor, and takes about two weeks. Delivery can take longer if the application needs extra checks.
+Very urgent is only for people registered in a Belgian commune, not through an embassy or consulate. Your commune can charge its own fee on top. At an embassy or consulate, an ordinary passport costs €75 for an adult, plus €10 for international shipping, and €35 for a minor, and takes about two weeks. Delivery can take longer if the application needs extra checks.
 
 To renew a Belgian passport:
 
