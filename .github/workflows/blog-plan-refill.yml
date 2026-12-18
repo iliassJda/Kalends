@@ -1,0 +1,158 @@
+# Blog plan refill: on the 1st of each month, Claude researches new topics
+# and adds about a month of rows to content/blog-plan.csv, then opens a pull
+# request. Merging it gives the blog autopilot more articles to write.
+#
+# It skips the month when the plan still holds two months of unwritten
+# articles, or when last month's refill is still waiting for review.
+#
+# Runs on your Claude Pro (or Max) plan, with the same CLAUDE_CODE_OAUTH_TOKEN
+# secret as blog-autopilot.yml. If GSC_OAUTH is set up (see
+# rankings-report.yml), Claude also gets the last 28 days of Search Console
+# searches and plans articles for the ones the site almost ranks for.
+#
+# To refill now: Actions → Blog plan refill → Run workflow.
+
+name: Blog plan refill
+
+on:
+  schedule:
+    - cron: '30 6 1 * *' # The 1st of each month, 06:30 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: blog-plan-refill
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+env:
+  # Three articles a week is about 13 a month.
+  ADD: 13
+  ENOUGH: 26
+
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Not `npm ci`: see blog-autopilot.yml.
+      - run: npm install --no-audit --no-fund
+
+      - name: Decide whether the plan needs more
+        id: need
+        run: |
+          remaining="$(node scripts/blog-plan.mjs remaining)"
+          echo "remaining=$remaining" >> "$GITHUB_OUTPUT"
+          echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+          echo "today=$(TZ=Europe/Brussels date +%F)" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin 'plan/refill-*' > /dev/null; then
+            echo "A refill pull request is still open (a plan/refill-* branch exists). Merge or close it and delete its branch."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ "$remaining" -ge "$ENOUGH" ]; then
+            echo "$remaining articles still to write. Nothing to add this month."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch Search Console searches
+        if: steps.need.outputs.go == 'true'
+        id: gsc
+        env:
+          GSC_OAUTH: ${{ secrets.GSC_OAUTH }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: |
+          # Inside the workspace so Claude can read it; never committed.
+          file=search-console-queries.csv
+          if [ -n "$GSC_OAUTH" ] && node scripts/search-console.mjs queries > "$file"; then
+            echo "note=Search Console searches from the last 28 days are in $file (query, page, clicks, impressions, position). Use them first." >> "$GITHUB_OUTPUT"
+          else
+            rm -f "$file"
+            echo "note=There is no Search Console data. Work from search research alone." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Plan new articles
+        if: steps.need.outputs.go == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 60
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npx vitest run src/lib/core/blog-content.test.ts)"
+          prompt: |
+            You are planning the next month of articles for the Kalends blog
+            at kalends.me/blog.
+
+            Read content/blog-guide.md, especially "Choosing new topics",
+            then content/blog-plan.csv and the files in content/blog.
+            ${{ steps.gsc.outputs.note }}
+
+            Today's date is ${{ steps.need.outputs.today }}. The plan has
+            ${{ steps.need.outputs.remaining }} articles still to write.
+
+            Find ${{ env.ADD }} new topics. For candidates, use WebSearch to
+            see how people phrase the question and what already ranks for
+            it; keep the ones where the current results are weak, outdated
+            or missing the Belgian angle. Seasonal topics (tax returns,
+            winter tyres, summer travel documents) should land a month or
+            two before the season.
+
+            Add them as new rows at the end of content/blog-plan.csv, in the
+            order they should be written, most promising first. Don't change
+            or reorder the existing rows.
+
+            Then run `npx vitest run src/lib/core/blog-content.test.ts` and
+            fix the new rows until the tests pass. Change no other file in
+            the repository.
+
+            Finally write plan-refill-notes.md at the repository root: a
+            Markdown list with one line per new row, "**<slug>**: why this
+            topic", saying what evidence you found (a Search Console query
+            and its position, or what currently ranks and why it is weak).
+            This file is the pull request description and is not committed.
+
+      - name: Check the plan
+        if: steps.need.outputs.go == 'true'
+        id: check
+        run: |
+          npx vitest run src/lib/core/blog-content.test.ts
+          added=$(( $(node scripts/blog-plan.mjs remaining) - ${{ steps.need.outputs.remaining }} ))
+          if [ "$added" -le 0 ]; then
+            echo "::error::Claude added no rows to content/blog-plan.csv"
+            exit 1
+          fi
+          echo "added=$added" >> "$GITHUB_OUTPUT"
+          {
+            echo 'body<<BODY_END'
+            echo "$added new topics for the blog plan, researched by Claude. Merging adds them to the end of content/blog-plan.csv, and the autopilot writes them in order after the ${{ steps.need.outputs.remaining }} already waiting."
+            echo
+            echo "Before merging, delete any row you don't want and move rows up or down to change the order. Edit a title or angle freely."
+            echo
+            echo "### Why these topics"
+            echo
+            cat plan-refill-notes.md 2>/dev/null || echo "Claude left no notes."
+            echo 'BODY_END'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request
+        if: steps.need.outputs.go == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: plan/refill-${{ steps.need.outputs.month }}
+          add-paths: content/blog-plan.csv
+          commit-message: 'BLOG: ${{ steps.check.outputs.added }} new topics for the plan'
+          title: 'BLOG: ${{ steps.check.outputs.added }} new topics for the plan'
+          body: ${{ steps.check.outputs.body }}
+          labels: blog

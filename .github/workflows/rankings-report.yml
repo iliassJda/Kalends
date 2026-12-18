@@ -1,0 +1,84 @@
+# Rankings report: every Monday, posts last week's Google Search Console
+# figures (clicks, positions per article, searches almost on page one) as a
+# GitHub issue labelled "rankings", and closes last week's issue.
+#
+# Free: it uses the Search Console API, signed in read-only with your own
+# Google account. One-time setup:
+#   1. search.google.com/search-console → add kalends.me as a Domain
+#      property and verify it with the DNS record it gives you. Then
+#      Sitemaps → submit https://kalends.me/sitemap.xml.
+#   2. console.cloud.google.com → your project → APIs & Services → enable
+#      "Google Search Console API".
+#   3. APIs & Services → OAuth consent screen (Écran de consentement):
+#      user type External, fill in the app name and your email, and add
+#      yourself as a test user. Then set the publishing status to
+#      "In production" (En production). Google shows a warning that the
+#      app isn't verified; that's fine for your own use. Left in "Testing",
+#      the sign-in expires after 7 days.
+#   4. APIs & Services → Credentials (Identifiants) → Create credentials →
+#      OAuth client ID → application type "Desktop app" → Create →
+#      download the JSON.
+#   5. On your computer, in this repository:
+#        node scripts/search-console-login.mjs path/to/client_secret_….json
+#      Sign in with the Google account that owns kalends.me in Search
+#      Console and allow read access. If Google says the app isn't
+#      verified: Advanced → Go to <app name>.
+#   6. GitHub → this repo → Settings → Secrets and variables → Actions →
+#      New repository secret: name GSC_OAUTH, paste (the script put it on
+#      your clipboard). Then delete the client JSON from your computer.
+#   7. Only if the script said there is no sc-domain:kalends.me: add a
+#      repository variable GSC_SITE with the property it listed.
+#
+# To get a report now: Actions → Rankings report → Run workflow.
+
+name: Rankings report
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # Monday, 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GSC_OAUTH: ${{ secrets.GSC_OAUTH }}
+      GSC_SITE: ${{ vars.GSC_SITE }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fetch the figures
+        id: fetch
+        run: |
+          if [ -z "$GSC_OAUTH" ]; then
+            echo "::warning::GSC_OAUTH is not set. See the setup steps at the top of rankings-report.yml."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/search-console.mjs report > "$RUNNER_TEMP/report.md"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "week=$(date -u -d '9 days ago' +%-d\ %B\ %Y)" >> "$GITHUB_OUTPUT"
+
+      - name: Post the issue
+        if: steps.fetch.outputs.skip == 'false'
+        run: |
+          gh label create rankings --color 0E8A16 \
+            --description "Weekly Search Console report" --force
+          old="$(gh issue list --label rankings --state open --json number --jq '.[].number')"
+          gh issue create --label rankings \
+            --title "Rankings: week of ${{ steps.fetch.outputs.week }}" \
+            --body-file "$RUNNER_TEMP/report.md"
+          for number in $old; do
+            gh issue close "$number" --reason completed \
+              --comment "Replaced by this week's report."
+          done

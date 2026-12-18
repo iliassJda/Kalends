@@ -1,9 +1,13 @@
 // The blog content plan (content/blog-plan.csv) and which article is next.
 //
-//   node scripts/blog-plan.mjs next   → the next unwritten article as JSON,
-//                                       or nothing when the plan is done
+//   node scripts/blog-plan.mjs next       → the next unwritten article as
+//                                           JSON, or nothing when the plan
+//                                           is done
+//   node scripts/blog-plan.mjs remaining  → how many planned articles are
+//                                           not written yet
 //
-// Used by .github/workflows/blog-autopilot.yml and by the content tests.
+// Used by .github/workflows/blog-autopilot.yml, blog-plan-refill.yml and by
+// the content tests.
 
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -66,6 +70,20 @@ export function nextTopic(plan = readPlan(), dir = BLOG_DIR, skip = []) {
         !existsSync(path.join(dir, `${topic.slug}.md`)),
     ) ?? null
   );
+}
+
+/** Planned articles that have no file in content/blog yet. */
+export function remainingTopics(plan = readPlan(), dir = BLOG_DIR) {
+  return plan.filter(
+    (topic) => !existsSync(path.join(dir, `${topic.slug}.md`)),
+  );
+}
+
+if (
+  process.argv[1] === fileURLToPath(import.meta.url) &&
+  process.argv[2] === 'remaining'
+) {
+  process.stdout.write(String(remainingTopics().length));
 }
 
 if (
