@@ -40,13 +40,9 @@ Before you book:
 2. Check the airline's rules for children. They are sometimes stricter than the border's.
 3. If the country is outside the EU, assume you need a passport until you have confirmed otherwise.
 
-<!-- VERIFY: the countries that accept Belgian identity cards are listed in the FPS Home Affairs leaflet "Voyager avec des documents d'identité belges" (rijksregister.fgov.be), which could not be read. Sources disagree on the count (about 45 or more than 50), so give no number; consider linking the leaflet once confirmed. -->
-
 ### Passport instead
 
-A child can also have a passport. Apply for one at your commune. Bring the child's Kids-ID if there is one, any previous passport and a photo, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/fr/conseils-aux-voyageurs/voyager-avec-des-enfants-mineurs). A child's passport is valid for 5 years, and children under 12 give no fingerprints. If you travel often outside Europe, a passport is the simpler choice.
-
-<!-- VERIFY: the passport fee for children; the federal fee page lists €35 for an ordinary passport for under 18s at the commune, plus any commune charge. -->
+A child can also have a passport. Apply for one at your commune. Bring the child's Kids-ID if there is one, any previous passport and a photo, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/fr/conseils-aux-voyageurs/voyager-avec-des-enfants-mineurs). A child's passport is valid for 5 years, and children under 12 give no fingerprints. In the normal procedure it costs €35, plus your commune's charge, according to the [federal fee page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-urgent-and-very-urgent-procedures-tariffs) (checked December 2026). If you travel often outside Europe, a passport is the simpler choice.
 
 ## Travelling with one parent
 
