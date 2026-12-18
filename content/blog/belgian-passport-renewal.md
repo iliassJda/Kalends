@@ -14,9 +14,7 @@ According to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abr
 
 You should also replace it early if the photo no longer looks like you, if it is damaged or full, or if it is lost or stolen.
 
-If you plan to travel, check the expiry date well ahead and check your destination's entry rules: many countries ask for several months of validity left.
-
-<!-- VERIFY: once /blog/passport-six-month-rule is published, link it from the sentence above. -->
+If you plan to travel, check the expiry date well ahead and check your destination's entry rules: many countries ask for several months of validity left. Our guide to [the six-month passport rule](/blog/passport-six-month-rule) explains how to check.
 
 ## Normal, urgent and very urgent: what is the difference?
 
