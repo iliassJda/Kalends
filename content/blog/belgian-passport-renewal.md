@@ -78,11 +78,9 @@ What to expect:
 
 - You apply in person, because your fingerprints and photo are taken at the counter. Check your consulate's page for how to book.
 - Bring your identity card and your previous passport.
-- Delivery takes about two weeks for a standard 34-page passport, which costs €75 for adults and €35 for under 18s, according to the [federal fee page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-urgent-and-very-urgent-procedures-tariffs).
+- Delivery takes about two weeks for a standard 34-page passport, which costs €75 for adults, plus €10 for international shipping, and €35 for under 18s, according to the [federal fee page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-urgent-and-very-urgent-procedures-tariffs).
 - A 66-page passport through a consulate costs €240 for adults and €210 for under 18s.
 - Some consulates can post the passport to you at your own cost, with tracking. Others ask you to collect it.
-
-<!-- VERIFY: a footnote on the fee page adds €10 for sending adult passports to embassies and consulates. Check whether the €75 already includes it. -->
 
 Consulates are often busy, and appointments can run weeks ahead. Book as soon as you decide to renew.
 
