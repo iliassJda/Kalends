@@ -20,7 +20,7 @@ A Kids-ID is valid for 3 years, according to [FPS Foreign Affairs](https://diplo
 
 - It stays valid if you move within Belgium or abroad, as long as you report a move abroad to your commune.
 - If your child turns 12 while the card is still valid, it can be used until it expires.
-- It stops being valid if it is reported lost or stolen. A card whose photo no longer resembles your child can be refused at the border or the airport.
+- It loses its validity if it is reported lost or stolen, or if the photo no longer resembles your child.
 - Children change fast. A card issued at age 4 can show a very different face at age 7, so check the photo before a trip.
 
 | Child's age | Document | Validity |
@@ -29,7 +29,6 @@ A Kids-ID is valid for 3 years, according to [FPS Foreign Affairs](https://diplo
 | 12 to 17 | eID | 6 years |
 | 18 and over | eID | 10 years |
 
-<!-- VERIFY: the eID rows come from the eID article; confirm against an FPS Home Affairs page before publishing. -->
 
 ## Is a Kids-ID enough for travel?
 
@@ -68,7 +67,7 @@ Even with a form, border police may ask more questions about the trip.
 2. A parent with parental authority applies with the child, who must be present. Bring your own identity card. Some communes may ask for both parents, so check when you book.
 3. Bring a recent photo (no more than six months old, to the international ICAO standard) if your commune asks for one. Many take it at the counter.
 4. Pay the fee at the counter.
-5. Wait for the letter with the PIN, which comes separately by post, and bring it when you collect the card.
+5. Wait for the letter with the PIN and PUK codes, which comes separately by post, and bring it when you collect the card.
 6. Collect the card, and bring the previous Kids-ID if there is one.
 
 Children registered at a Belgian embassy or consulate follow a consular route, described by [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id). Children under 6 can apply remotely with a form and a photo. Children aged 6 to 11 must attend for photo registration.
@@ -79,15 +78,19 @@ The normal procedure takes two to three weeks, and longer in busy periods, accor
 
 Our advice is to look at your child's card three months before a trip. That leaves time for an appointment and for the card to arrive, even in the busy season. If it has expired or will expire during the trip, apply then.
 
-If you are late, an urgent procedure exists, and it costs considerably more than the normal one. Ask your commune for the price and timing.
+If you are late, there is an urgent procedure, with the card delivered to your commune, and a very urgent one, collected at FPS Home Affairs on rue des Colonies in Brussels. Both cost far more (see below). Ask your commune for the timing.
 
 ## What does it cost?
 
-The card costs €6, plus a fee set by your commune, according to the [Flemish government](https://www.vlaanderen.be/en/kids-id-electronic-identity-document-for-children-under-twelve-years-of-age) (checked December 2026). Ask your commune for the total. An urgent card costs considerably more.
+The federal fees for 2026 come from the [FPS Home Affairs price list](https://www.ibz.rrn.fgov.be/sites/default/files/documents/fr/documents-d-identite/Tarifs_2026_FR.pdf). Your commune adds its own charge on top, so ask for the total when you book.
 
-<!-- VERIFY: the €6 production cost against the FPS Home Affairs 2026 price list (ibz.rrn.fgov.be), which could not be read. -->
+| Procedure | Federal fee (2026) |
+| --- | --- |
+| Normal | €8.10 |
+| Urgent, delivered to your commune | €110.60 |
+| Very urgent, collected in Brussels | €149.40 |
 
-For families registered abroad, [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id) gives €15 through a consular post, or about €120 to apply at a Belgian commune with delivery within two working days.
+Families registered at a Belgian embassy or consulate pay different fees; check with your consular post.
 
 ## Remember the date
 
