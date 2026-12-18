@@ -12,11 +12,11 @@ This guide covers the three procedures, what they cost, the photo rules and how 
 
 According to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-passport), a passport for an adult is valid for 7 years and a passport for a minor for 5 years. Validity is fixed on the day it is issued. A passport cannot be extended, but it can be replaced early.
 
-A passport can also lose its validity before the printed date. That happens if the photo no longer looks like you, if it is damaged or full, or if it is reported lost or stolen.
+You should also replace it early if the photo no longer looks like you, if it is damaged or full, or if it is lost or stolen.
 
-If you plan to travel, check the expiry date well ahead. Many countries ask for several months of validity left. We cover that in a separate guide on the six-month rule.
+If you plan to travel, check the expiry date well ahead and check your destination's entry rules: many countries ask for several months of validity left.
 
-<!-- VERIFY: /blog/passport-six-month-rule does not exist yet, so the guide is mentioned without a link. Link it once published. -->
+<!-- VERIFY: once /blog/passport-six-month-rule is published, link it from the sentence above. -->
 
 ## Normal, urgent and very urgent: what is the difference?
 
@@ -27,35 +27,35 @@ There are three procedures when you apply at a Belgian commune. Prices below are
 | Normal | €65 | €35 | By the fifth working day after you apply |
 | Urgent | €240 | €210 | Next working day if you apply before 15:00 |
 | Very urgent | €300 | €270 | Within 4.5 hours on weekdays if you apply before 15:00 |
-| Very urgent at the Brussels counter | €350 | €320 | Same timing |
+| Very urgent, handled at the federal counter in Brussels | €350 | €320 | Same timing |
 
-Your commune can add its own charge on top of the federal fee. The City of Brussels, for instance, [lists](https://www.brussels.be/passport) €90 for a normal adult passport, €260 for urgent and €320 for super urgent. Expect the price at your counter to differ from the table, and ask your commune for the exact figure when you book.
+The last row is for applying and collecting at the very urgent counter of the federal government in Brussels, rather than at your commune. A 66-page passport is only issued with the urgent or very urgent procedure.
 
-<!-- VERIFY: the federal page and the Brussels page disagree on the very urgent price (€300/€350 vs €320) and on timing (Brussels says 1 to 2 working days for urgent and 8 to 10 working days for normal). Confirm both on the federal fee page and on the commune page before publishing. -->
+Passport rules are federal, so they are the same in Flanders, Wallonia and Brussels, but each commune adds its own charge on top of these fees and runs its own appointment system and photo service. Ask your commune for the exact price when you book.
 
 A few points that help you choose:
 
 - Working days are Monday to Friday. Weekends and public holidays do not count.
 - Applications made on a Saturday are treated as made on the following working day.
 - The very urgent procedure is only for people registered in a Belgian commune. It is not available through an embassy or consulate.
-- The very urgent passport is collected at the counter at rue des Colonies 1 in Brussels, open on weekdays and on Saturday morning. It takes card payment only.
+- The federal very urgent counter is at rue des Colonies 1 in Brussels, near Central Station. It is open on weekdays and on Saturday morning, and takes card payment only.
 - Delivery times start once your application reaches the production centre. Some applications get an extra check, which can add time.
 
-Over the Christmas period, the Brussels counter closes at 16:30 on 24 and 31 December 2026 and is closed on 25 December and 1 January.
+Over the Christmas period, the Brussels counter closes at 16:30 on 24 and 31 December 2026 and is closed on 25 December 2026 and 1 January 2027.
 
-If your trip is more than a few weeks away, the normal procedure is enough. Keep urgent and very urgent for emergencies, because they cost three to five times as much.
+If your trip is more than a few weeks away, the normal procedure is enough. Keep urgent and very urgent for emergencies: for an adult they cost roughly four to five times as much as the normal procedure, and for a child six to nine times as much.
 
 ## How to renew in Belgium, step by step
 
 1. Check the expiry date on your passport and the date you travel next.
-2. Book an appointment with your commune. Many communes require one, so check their website.
-3. Take your identity card and your old passport. If it was lost, ask what the commune needs. If it was stolen, take the police report.
+2. Check your commune's website: many work by appointment, at least for the normal procedure.
+3. Take your identity card and your old passport, if you have one. If it was lost or stolen, ask your commune what to bring.
 4. Have your photo taken or bring one that meets the rules (see below). Many communes take it at the counter.
 5. Give your fingerprints if you are 12 or over, and sign if you are 6 or over.
 6. Pay the fee.
-7. Collect the passport at the same counter. You can name someone else to collect it for you.
+7. Collect the passport where you applied.
 
-The City of Brussels says to [collect within 90 days](https://www.brussels.be/passport), or the passport is destroyed and you pay again. Other communes may have a similar limit, so ask.
+Don't leave it too long. The [City of Brussels page](https://www.brussels.be/passport) (last updated June 2023) says a passport not collected within 90 days is destroyed and you have to apply and pay again. Other communes may have a similar limit, so ask.
 
 ## What are the photo rules?
 
@@ -66,25 +66,23 @@ The City of Brussels says to [collect within 90 days](https://www.brussels.be/pa
 - Face fully uncovered, with forehead, chin and the sides towards the ears visible.
 - No reflecting or tinted glasses. Frames must not be too big, and you can simply take your glasses off, even if you wear them every day.
 
-If the photo does not comply, your commune has to refuse it. The page does not give a size or background colour, and a recent colour photo is required.
+If the photo does not comply, your commune has to refuse it. It must be a recent colour photo in which you are easy to recognise. For size and background, see the example guides linked on the [FPS Foreign Affairs photo page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/quality-requirements-photo), or ask your commune.
 
-<!-- VERIFY: photo size (commonly 35 x 45 mm), background colour and maximum age of the photo are not stated on the pages I could read. Check the FPS Foreign Affairs photo examples PDF before publishing. -->
-
-The easiest way to avoid a refusal is to have it taken at the counter. Many communes, embassies and consulates do this for you. The City of Brussels, for example, takes it directly at the counter for most applicants and only asks children under 4 to bring a photo.
+The easiest way to avoid a refusal is to have it taken at the counter. Many communes, embassies and consulates do this for you. The City of Brussels, for example, takes it at the counter and only asks parents of children under 4 to bring one.
 
 ## Applying from abroad
 
-If you are registered with a Belgian embassy or consulate, apply there or at any other Belgian embassy or consulate, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-passport). You can also apply at a Belgian commune during a visit, but not with the very urgent procedure.
+If you are registered with a Belgian embassy or consulate, apply there or at any other Belgian embassy or consulate, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-passport). You can also apply during a visit to Belgium, but not with the very urgent procedure. You go to the last Belgian commune where you were registered; if you never lived in Belgium, to the commune where you were born; and if you were not born there either, to a commune of your choice.
 
 What to expect:
 
 - You apply in person, because your fingerprints and photo are taken at the counter. Check your consulate's page for how to book.
 - Bring your identity card and your previous passport.
-- Delivery takes about two weeks for the normal procedure. The consulate quotes a 34-page passport at €75 for adults and €35 for under 18s. This is listed on the [federal fee page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-urgent-and-very-urgent-procedures-tariffs).
+- Delivery takes about two weeks for a standard 34-page passport, which costs €75 for adults and €35 for under 18s, according to the [federal fee page](https://diplomatie.belgium.be/en/belgians-abroad/belgian-passport/ordinary-urgent-and-very-urgent-procedures-tariffs).
+- A 66-page passport through a consulate costs €240 for adults and €210 for under 18s.
 - Some consulates can post the passport to you at your own cost, with tracking. Others ask you to collect it.
-- There is a separate, higher fee for a 66-page passport.
 
-<!-- VERIFY: the page footnote mentions an extra €10 for adult passports sent to embassies and consulates, which may already be included in the €75. Confirm. Also confirm whether the urgent procedure is available at consulates. -->
+<!-- VERIFY: a footnote on the fee page adds €10 for sending adult passports to embassies and consulates. Check whether the €75 already includes it. -->
 
 Consulates are often busy, and appointments can run weeks ahead. Book as soon as you decide to renew.
 
@@ -96,7 +94,7 @@ Because you can replace a passport at any time, there is no deadline to hit. A s
 - Book the commune appointment as soon as you decide to renew. Some are booked for weeks.
 - Do not count on the urgent procedure. Photos, queues and holidays can still get in the way.
 
-Your identity card is a separate document with its own cycle. Our guide to [renewing your Belgian eID](/blog/belgian-eid-renewal) explains it, and you need a valid eID to apply for a passport at your commune.
+Your identity card is a separate document with its own cycle. Our guide to [renewing your Belgian eID](/blog/belgian-eid-renewal) explains it. You bring the identity card with you when you apply for a passport.
 
 ## Remember the date
 
@@ -106,6 +104,6 @@ A seven-year passport is easy to forget. Kalends can remind you six months befor
 
 - An adult Belgian passport is valid for 7 years and a minor's for 5. You can replace it at any time.
 - The normal procedure takes up to five working days in Belgium and about two weeks through a consulate.
-- Federal fees are about €65 for the normal adult procedure and €240 to €350 for urgent and very urgent. Communes may charge more.
+- Federal fees for an adult are €65 for the normal procedure and €240 to €350 for urgent and very urgent, less for under 18s. Communes add their own charge.
 - Use a neutral expression, face the camera and keep your face uncovered. Have the photo taken at the counter if you can.
 - Living abroad, apply in person at a Belgian consulate and book early.
