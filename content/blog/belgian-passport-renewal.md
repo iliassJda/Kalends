@@ -27,9 +27,9 @@ There are three procedures when you apply at a Belgian commune. Prices below are
 | Normal | €65 | €35 | By the fifth working day after you apply |
 | Urgent | €240 | €210 | Next working day if you apply before 15:00 |
 | Very urgent | €300 | €270 | Within 4.5 hours on weekdays if you apply before 15:00 |
-| Very urgent, handled at the federal counter in Brussels | €350 | €320 | Same timing |
+| Very urgent, delivered to the federal counter in Brussels | €350 | €320 | Same timing |
 
-The last row is for applying and collecting at the very urgent counter of the federal government in Brussels, rather than at your commune. A 66-page passport is only issued with the urgent or very urgent procedure.
+The last row applies when the very urgent passport is delivered to the federal counter in Brussels instead of your commune; ask your commune how this works for your application. The fee page lists the 66-page passport, for frequent travellers, under the urgent procedure only.
 
 Passport rules are federal, so they are the same in Flanders, Wallonia and Brussels, but each commune adds its own charge on top of these fees and runs its own appointment system and photo service. Ask your commune for the exact price when you book.
 
@@ -38,7 +38,7 @@ A few points that help you choose:
 - Working days are Monday to Friday. Weekends and public holidays do not count.
 - Applications made on a Saturday are treated as made on the following working day.
 - The very urgent procedure is only for people registered in a Belgian commune. It is not available through an embassy or consulate.
-- The federal very urgent counter is at rue des Colonies 1 in Brussels, near Central Station. It is open on weekdays and on Saturday morning, and takes card payment only.
+- The federal very urgent counter is on rue des Colonies in Brussels, near Central Station. It is open on weekdays and on Saturday morning, and takes card payment only.
 - Delivery times start once your application reaches the production centre. Some applications get an extra check, which can add time.
 
 Over the Christmas period, the Brussels counter closes at 16:30 on 24 and 31 December 2026 and is closed on 25 December 2026 and 1 January 2027.
