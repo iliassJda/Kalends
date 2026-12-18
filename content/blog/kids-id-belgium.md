@@ -4,25 +4,23 @@ description: "What a Kids-ID is, how long it lasts, where it works, what to do w
 date: 2026-12-18
 ---
 
-A Kids-ID is the electronic identity card for Belgian children under 12. It is not compulsory in Belgium, but your child needs an identity document to travel abroad, and for many trips a Kids-ID is enough. It is valid for 3 years and takes about three weeks to arrive, so order it well before the holidays.
+A Kids-ID is the electronic identity card for Belgian children under 12. It is not compulsory in Belgium, but your child needs an identity document to travel abroad, and for many trips a Kids-ID is enough. It is valid for 3 years and takes two to three weeks to arrive, so apply at least a month before you travel, and earlier before the school holidays.
 
 This guide covers what the card is, where it works, how to apply, and what to bring if only one parent travels.
 
 ## What is a Kids-ID?
 
-It is a plastic card with a chip, issued by your commune. It carries your child's photo and national number. It is not an eID, and it cannot be used to log in online. At 12 your child moves to the standard eID, as our guide to [renewing your Belgian eID](/blog/belgian-eid-renewal) explains.
+It is a card with a chip and your child's photo, issued by your commune. At 12 your child moves to the standard eID, as our guide to [renewing your Belgian eID](/blog/belgian-eid-renewal) explains.
 
-[FPS Home Affairs](https://ibz.be/en/node/2282) describes it as the identity document for children under 12. Check the [Flemish government page](https://www.vlaanderen.be/kids-id) or your commune for local rules.
-
-<!-- VERIFY: that the Kids-ID is optional inside Belgium; ibz.be/en/node/2282 returned 404 when I fetched it. -->
+The [Flemish government page](https://www.vlaanderen.be/kids-id) says the card is not required for everyday life in Belgium, but it is needed to travel to countries where an adult can travel on an identity card. The Kids-ID is a national document, so the rules are the same in Flanders, Wallonia and Brussels; each commune sets its own fee and appointment system.
 
 ## How long is it valid?
 
 A Kids-ID is valid for 3 years, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id). A few points matter for planning:
 
-- It stays valid if you move within Belgium or abroad.
+- It stays valid if you move within Belgium or abroad, as long as you report a move abroad to your commune.
 - If your child turns 12 while the card is still valid, it can be used until it expires.
-- It stops being valid if it is reported lost or stolen, or if the photo no longer looks like your child.
+- It stops being valid if it is reported lost or stolen. A card whose photo no longer resembles your child can be refused at the border or the airport.
 - Children change fast. A card issued at age 4 can show a very different face at age 7, so check the photo before a trip.
 
 | Child's age | Document | Validity |
@@ -31,7 +29,7 @@ A Kids-ID is valid for 3 years, according to [FPS Foreign Affairs](https://diplo
 | 12 to 17 | eID | 6 years |
 | 18 and over | eID | 10 years |
 
-<!-- VERIFY: eID validity by age is taken from the existing eID article; confirm against ibz.be. -->
+<!-- VERIFY: the eID rows come from the eID article; confirm against an FPS Home Affairs page before publishing. -->
 
 ## Is a Kids-ID enough for travel?
 
@@ -43,55 +41,53 @@ Before you book:
 2. Check the airline's rules for children. They are sometimes stricter than the border's.
 3. If the country is outside the EU, assume you need a passport until you have confirmed otherwise.
 
-<!-- VERIFY: the list of countries accepting the Kids-ID (about 45 to 50) is in the FPS Home Affairs leaflet "Voyager avec des documents d'identité belges" (rijksregister.fgov.be). I could not read the PDF. Confirm the count and whether the UK is included, and add a link if useful. -->
+<!-- VERIFY: the countries that accept Belgian identity cards are listed in the FPS Home Affairs leaflet "Voyager avec des documents d'identité belges" (rijksregister.fgov.be), which could not be read. Sources disagree on the count (about 45 or more than 50), so give no number; consider linking the leaflet once confirmed. -->
 
 ### Passport instead
 
-A child can also have a passport. Apply for one at your commune. The child's Kids-ID, any previous passport and a photo are normally needed, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/fr/conseils-aux-voyageurs/voyager-avec-des-enfants-mineurs). If you travel often outside Europe, a passport is the simpler choice.
+A child can also have a passport. Apply for one at your commune. Bring the child's Kids-ID if there is one, any previous passport and a photo, according to [FPS Foreign Affairs](https://diplomatie.belgium.be/fr/conseils-aux-voyageurs/voyager-avec-des-enfants-mineurs). A child's passport is valid for 5 years, and children under 12 give no fingerprints. If you travel often outside Europe, a passport is the simpler choice.
 
-<!-- VERIFY: the commune documents list comes from the French-language FPS Foreign Affairs page; confirm the current list and the passport fee and validity for children. -->
+<!-- VERIFY: the passport fee for children; the federal fee page lists €35 for an ordinary passport for under 18s at the commune, plus any commune charge. -->
 
 ## Travelling with one parent
 
-Belgium has no single official form or procedure for this. The [City of Brussels](https://www.brussels.be/parental-authorisation) says there is no Belgian or international form that sets out the rules. The EU says the same in general: [Your Europe](https://europa.eu/youreurope/citizens/travel/entry-exit/travel-documents-minors/) states that there are no EU rules, that each country decides whether it wants an authorisation, and that a country you only pass through may ask for it too. Airlines may also have their own forms.
+Belgium has no single official form or procedure for this. [FPS Foreign Affairs](https://diplomatie.belgium.be/fr/conseils-aux-voyageurs/voyager-avec-des-enfants-mineurs) says there is no Belgian or international form. The EU says the same in general: [Your Europe](https://europa.eu/youreurope/citizens/travel/entry-exit/travel-documents-minors/) states that there are no EU rules, that each country decides whether it wants an authorisation, and that a country you only pass through may ask for it too. Airlines may also have their own forms.
 
 A sensible set of papers for a child travelling with one parent:
 
 - The child's Kids-ID or passport.
-- A written authorisation from the other parent, signed, with a copy of their ID card. Some parents have it confirmed at the commune, which costs a small fee.
+- A written authorisation from the other parent, signed, with a copy of their ID card. You can ask your commune to legalise the signature.
 - A copy of the birth certificate, especially if your surname differs from your child's. FPS Foreign Affairs suggests this to show the family link.
 - Any court decision on custody, if there is one.
 
 Even with a form, border police may ask more questions about the trip.
 
-<!-- VERIFY: whether communes in Flanders, Wallonia and Brussels still legalise or certify a parental authorisation, and the fee. Check brussels.be/parental-authorisation and your own commune. -->
-
 ## How to apply
 
-1. Book an appointment at your commune. Many communes require one.
-2. Both parents should plan to come, if your commune asks for it, and the child must be present. A parent needs parental authority.
-3. Bring a recent photo if your commune asks for one. Many take it at the counter.
+1. Check your commune's website: many work by appointment.
+2. A parent with parental authority applies with the child, who must be present. Bring your own identity card. Some communes may ask for both parents, so check when you book.
+3. Bring a recent photo (no more than six months old, to the international ICAO standard) if your commune asks for one. Many take it at the counter.
 4. Pay the fee at the counter.
-5. Wait for the PIN and PUK letter, which comes separately by post.
-6. Collect the card with your child, if your commune requires it, and hand in the expired card if there is one.
+5. Wait for the letter with the PIN, which comes separately by post, and bring it when you collect the card.
+6. Collect the card, and bring the previous Kids-ID if there is one.
 
-From abroad, [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id) describes a consular route. Children under 6 can apply remotely with a form and a photo. Children aged 6 to 11 must attend for photo registration.
-
-<!-- VERIFY: whether the PIN/PUK letter and parent attendance apply to Kids-ID in every commune; the PIN/PUK steps are copied from the eID procedure. -->
+Children registered at a Belgian embassy or consulate follow a consular route, described by [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id). Children under 6 can apply remotely with a form and a photo. Children aged 6 to 11 must attend for photo registration.
 
 ## How early to order
 
-The normal procedure takes about three weeks, according to federal and commune pages. Add the time to get an appointment. Communes get busy before the Christmas, Easter and summer holidays.
+The normal procedure takes two to three weeks, and longer in busy periods, according to the [Flemish government](https://www.vlaanderen.be/en/kids-id-electronic-identity-document-for-children-under-twelve-years-of-age) and [Brussels Airport](https://www.brusselsairport.be/en/passenger/travel-planner/traveling-with-children/travel-documents-kids/). Both advise applying about a month before you travel. Add the time to get an appointment: communes get busy before the Christmas, Easter and summer holidays.
 
-Check your child's card at least three months before you travel. If it has expired or will expire within the trip, apply then.
+Our advice is to look at your child's card three months before a trip. That leaves time for an appointment and for the card to arrive, even in the busy season. If it has expired or will expire during the trip, apply then.
 
-If you are late, urgent procedures exist, and they cost much more than the normal one. A very urgent card is collected at FPS Home Affairs in Brussels, and some communes let you collect an urgent one at the counter. Ask your commune for exact timings.
+If you are late, an urgent procedure exists, and it costs considerably more than the normal one. Ask your commune for the price and timing.
 
 ## What does it cost?
 
-The price depends on the commune. It is a small charge compared with an adult eID in the standard procedure, but an urgent card costs far more. Through a consular post, [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id) gives €15, checked December 2026.
+The card costs €6, plus a fee set by your commune, according to the [Flemish government](https://www.vlaanderen.be/en/kids-id-electronic-identity-document-for-children-under-twelve-years-of-age) (checked December 2026). Ask your commune for the total. An urgent card costs considerably more.
 
-<!-- VERIFY: standard commune price for 2026 (older federal leaflets say €6 to €15 depending on the commune; check the FPS Home Affairs 2026 price list at ibz.rrn.fgov.be and the urgent and very urgent prices). The same consulate page also quotes about €120 for a municipal application, which looks like an urgent fee; confirm. -->
+<!-- VERIFY: the €6 production cost against the FPS Home Affairs 2026 price list (ibz.rrn.fgov.be), which could not be read. -->
+
+For families registered abroad, [FPS Foreign Affairs](https://diplomatie.belgium.be/en/belgians-abroad/identity-card-belgians-living-abroad/identity-card-children-younger-12-kids-id) gives €15 through a consular post, or about €120 to apply at a Belgian commune with delivery within two working days.
 
 ## Remember the date
 
@@ -102,5 +98,5 @@ A Kids-ID lasts only 3 years, so the expiry date is easy to miss, and it tends t
 - A Kids-ID is the identity card for Belgian children under 12. It is valid for 3 years.
 - It works for travel in the EU and some other countries. For many other destinations you need a passport, so check the country and the airline first.
 - For one-parent travel, take the other parent's signed authorisation, a copy of their ID and the birth certificate.
-- Allow about three weeks, plus time for an appointment, and apply at least three months before you travel.
+- Processing takes two to three weeks. Apply at least a month before you travel; checking the card three months ahead gives you room in the busy season.
 - Kalends can remind you before the card expires.
