@@ -90,3 +90,27 @@ doesn't have. It tracks subscriptions, documents and contracts with dates,
 sends reminders by email and notification, shows subscription spending,
 alerts on price rises and syncs to your calendar. It does not cancel things
 for you, compare prices or give legal advice.
+
+## Choosing new topics
+
+For whoever adds rows to `content/blog-plan.csv`, whether that's the monthly
+refill or a person. Each row is `slug,title,angle,link_to`.
+
+- One article per search question that real people type, phrased the way
+  they type it ("how long is a belgian passport valid", not "passport
+  validity considerations").
+- Stay on Kalends' ground: dates that come round again. Documents that
+  expire, subscriptions that renew, contracts and leases with notice
+  periods, insurance, car inspections, tax deadlines, energy and phone
+  contracts. Belgium first, then the EU, for people living here.
+- Prefer questions a small site can win: the top results are forums, thin
+  pages or outdated ones, not a detailed official page that already answers
+  everything.
+- Searches from Search Console come first. A query where kalends.me ranks
+  8 to 30 with no article written for it is the best topic there is.
+- No two rows that answer the same question. Check the plan and
+  `content/blog` before adding one.
+- `slug`: lowercase words and hyphens, short, with the main search words.
+- `angle`: what the article must cover, in one line, so the writer knows
+  what makes it better than what already ranks.
+- `link_to`: `/register`, `/cancel`, or a `/cancel/<slug>` guide that fits.
