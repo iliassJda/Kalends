@@ -20,7 +20,7 @@ In practice, the rule usually reads in one of three ways:
 
 The difference matters. If you enter on 1 March for a week and your passport expires on 20 August, the first wording passes and the second may fail. Read the exact wording on the official page.
 
-Airlines check this before you board. If your passport does not meet the destination's rule, the airline can refuse to let you fly, and you may not get a refund. Border officers can also turn you back on arrival.
+Airlines check your documents before you board and can refuse to let you fly if your passport does not meet the destination's rule.
 
 ## Which trips usually need six months
 
@@ -64,7 +64,7 @@ Use official sources, not forums or booking sites, which often repeat old rules.
 4. Ask your airline or tour operator what they will check at the gate. They apply the destination's rule.
 5. Note the date your passport expires, count forward from your arrival and departure dates and compare them with the rule.
 
-If your trip has a connection, check the transit country as well. Some countries apply their passport rules to people who only change planes, particularly if you must leave the airport or pick up bags.
+If your trip has a connection, check the transit country's rules as well, especially if you must leave the airport or collect your bags.
 
 ## If your passport is too close to expiry
 
@@ -78,7 +78,7 @@ Passport rules and fees are federal, so they are the same in Flanders, Wallonia 
 | Urgent | €240 | €210 | Next working day, if you apply before 15:00 |
 | Very urgent | €300 | €270 | Within about 4.5 hours, if you apply before 15:00 on a weekday |
 
-Your commune can charge its own fee on top. At an embassy or consulate, an ordinary passport costs €75 for an adult and €35 for a minor, and takes about two weeks. Delivery can take longer if the application needs extra checks.
+Very urgent is only for people registered in a Belgian commune, not through an embassy or consulate. Your commune can charge its own fee on top. At an embassy or consulate, an ordinary passport costs €75 for an adult and €35 for a minor, and takes about two weeks. Delivery can take longer if the application needs extra checks.
 
 To renew a Belgian passport:
 
