@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
 import { site } from '@/lib/core/site';
+import { SiteAnalytics } from './site-analytics';
 import './globals.css';
 import './station.css';
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${archivo.variable} h-full antialiased`}>
       <body className="station flex min-h-full flex-col">
         {children}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
