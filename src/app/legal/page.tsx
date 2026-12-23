@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 /** When these texts last changed. Update it with every change. */
-const UPDATED = '15 December 2026';
+const UPDATED = '23 December 2026';
 
 function Section({
   id,
@@ -229,19 +229,32 @@ export default function LegalPage() {
               <strong>Billing ({PLUS.name}):</strong> your plan and its status.
               Card details are handled by Stripe and never reach us.
             </li>
+            <li>
+              <strong>Visitor statistics:</strong> which page was opened, the
+              site you came from, your country and region, and your type of
+              browser and device. To see which pages are useful. Private links
+              and item details are left out of the page addresses.
+            </li>
           </ul>
           <p>
             We use all of this only to provide {site.name} to you (the contract
             between us), and billing records also because accounting law
-            requires them. We don’t advertise, don’t sell or share your data
-            with data brokers, and use no tracking or analytics cookies; the
-            only cookies keep you signed in.
+            requires them. The visitor statistics are the exception: we keep
+            them because we have a legitimate interest in improving the site.
+            They are counted without cookies and are not linked to your account
+            or your name. To count visits, Vercel turns each request into a code
+            that it discards after 24 hours. We don’t advertise, don’t sell or
+            share your data with data brokers, and use no tracking or analytics
+            cookies; the only cookies keep you signed in.
           </p>
 
           <h3>Who helps us run it</h3>
           <ul>
             <li>Supabase: database, sign-in and file storage, in Ireland.</li>
-            <li>Vercel: hosting, with the app running in Dublin.</li>
+            <li>
+              Vercel: hosting, with the app running in Dublin, and visitor
+              statistics.
+            </li>
             <li>
               Resend: sending reminder emails and receiving forwarded ones.
             </li>
