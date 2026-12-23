@@ -1,16 +1,29 @@
-# Blog review: Claude reviews every article pull request from the blog
-# autopilot and posts its findings on it as a review comment. It checks the
-# facts against official sources, answers the VERIFY notes, and checks the
-# article against content/blog-guide.md. It never edits, approves or merges:
-# merging stays with you.
+# Blog review: checks every article pull request from the blog autopilot,
+# fixes it, checks it again and publishes it if nothing is in doubt.
+#
+#   1. Claude reviews the article (.github/prompts/blog-review.md).
+#   2. Claude applies the review and removes what it can't confirm
+#      (.github/prompts/blog-fix.md).
+#   3. A fresh Claude, who hasn't seen steps 1 and 2, reviews the result.
+#   4. The article is merged, and so published, only if that review says
+#      "ready to merge", scripts/blog-gate.mjs finds no VERIFY notes or
+#      anything odd, the tests pass, and the pull request changes nothing but
+#      its one article. Otherwise it gets the "needs-you" label and a comment
+#      saying why, and waits for you.
 #
 # Runs right after each autopilot run, and every morning as a safety net.
-# Each reviewed pull request gets the "claude-reviewed" label and is skipped
-# after that. To have one reviewed again (say, after you edited it), remove
-# the label, or: Actions → Blog review → Run workflow with its number.
+# Each finished pull request gets the "claude-reviewed" label and is skipped
+# after that. To have one done again, remove the label, or: Actions → Blog
+# review → Run workflow with its number.
+#
+# To stop articles from being published by themselves:
+#   - one article: give its pull request the label "hold";
+#   - all of them: Settings → Secrets and variables → Actions → Variables →
+#     New repository variable, name BLOG_AUTO_MERGE, value off.
+# Articles are then still reviewed and fixed, but wait for you.
 #
 # Runs on your Claude Pro (or Max) plan, with the same CLAUDE_CODE_OAUTH_TOKEN
-# secret as blog-autopilot.yml.
+# secret as blog-autopilot.yml. One article takes three Claude runs.
 
 name: Blog review
 
@@ -27,7 +40,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
   issues: write
   id-token: write
@@ -37,25 +50,29 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       prs: ${{ steps.list.outputs.prs }}
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - name: List article pull requests waiting for a review
         id: list
         env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           PR: ${{ inputs.pr }}
         run: |
-          if [ -n "$PR" ]; then
-            prs="[$PR]"
-          else
-            # Article drafts live on blog/<slug> branches; plan refills
-            # (plan/refill-*) are left to you.
-            prs="$(gh pr list --label blog --state open --limit 50 \
-              --json number,headRefName,labels \
-              --jq '[.[] | select(.headRefName | startswith("blog/"))
-                         | select([.labels[].name] | index("claude-reviewed") | not)
-                         | .number]')"
+          # Only article drafts from this repository (blog/<slug> branches
+          # with the blog label), never a fork: this repository is public.
+          # Plan refills (plan/refill-*) are left to you.
+          set -o pipefail
+          prs="$(gh pr list --label blog --state open --base master --limit 50 \
+            --json number,headRefName,labels,isCrossRepository \
+            | jq -c --arg pr "$PR" '[.[]
+                | select(.isCrossRepository | not)
+                | select(.headRefName | test("^blog/[a-z0-9]+(-[a-z0-9]+)*$"))
+                | select(if $pr != "" then (.number | tostring) == $pr
+                         else ([.labels[].name] | index("claude-reviewed") | not) end)
+                | .number]')"
+          if [ -n "$PR" ] && [ "$prs" = "[]" ]; then
+            echo "::error::#$PR is not an open article pull request (a blog/<slug> branch with the blog label)."
+            exit 1
           fi
           echo "Pull requests to review: $prs"
           echo "prs=$prs" >> "$GITHUB_OUTPUT"
@@ -64,7 +81,7 @@ jobs:
     needs: find
     if: needs.find.outputs.prs != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: 1 # One at a time, to go easy on your plan's limits.
@@ -74,24 +91,50 @@ jobs:
       group: blog-review-${{ matrix.pr }}
       cancel-in-progress: false
     env:
-      GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      PR: ${{ matrix.pr }}
     steps:
+      # The token is handed only to the steps that need it, so it isn't lying
+      # in .git/config while Claude reads web pages.
       - uses: actions/checkout@v4
         with:
-          ref: refs/pull/${{ matrix.pr }}/head
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Find the article
+      # Claude and the tests work on master with the article laid over it, so
+      # the instructions and checks are always master's own.
+      - name: Get the article
         id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          branch="$(gh pr view ${{ matrix.pr }} --json headRefName --jq .headRefName)"
+          branch="$(gh pr view "$PR" --json headRefName --jq .headRefName)"
           slug="${branch#blog/}"
           file="content/blog/$slug.md"
-          test -f "$file" || { echo "::error::No $file in pull request #${{ matrix.pr }}"; exit 1; }
-          echo "file=$file" >> "$GITHUB_OUTPUT"
-          echo "today=$(TZ=Europe/Brussels date +%F)" >> "$GITHUB_OUTPUT"
+          git fetch -q origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+          changed="$(git diff --name-only "origin/master...origin/$branch")"
+          if [ "$changed" != "$file" ]; then
+            echo "::error::#$PR should change only $file, but changes: $changed"
+            exit 1
+          fi
+          git checkout -q --detach origin/master
+          git show "origin/$branch:$file" > "$file"
+          {
+            echo "branch=$branch"
+            echo "slug=$slug"
+            echo "file=$file"
+            echo "today=$(TZ=Europe/Brussels date +%F)"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Review it
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Not `npm ci`, for the reason given in blog-autopilot.yml.
+      - run: npm install --no-audit --no-fund --no-package-lock
+
+      - name: First review
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -101,65 +144,154 @@ jobs:
             --max-turns 50
             --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch"
           prompt: |
-            You are the fact-checker and editor for the Kalends blog at
-            kalends.me/blog. Review the draft article
-            ${{ steps.pr.outputs.file }} before it is published. Today's
-            date is ${{ steps.pr.outputs.today }}.
+            Read .github/prompts/blog-review.md and follow it exactly.
+            The article to review is ${{ steps.pr.outputs.file }}.
+            Today's date is ${{ steps.pr.outputs.today }}.
 
-            Read content/blog-guide.md first: it is the standard the article
-            must meet. Look at content/blog-plan.csv for the article's
-            planned angle, and at the other files in content/blog.
-
-            Then check, in this order:
-
-            1. Facts. Check every rule, period, age, fee, deadline and
-               procedure against official sources with WebSearch and
-               WebFetch (the sources the guide lists, and the company's own
-               help pages). Open the links the article cites and check they
-               say what the article claims. Regional differences (Flanders,
-               Wallonia, Brussels) must be right.
-            2. Every <!-- VERIFY: ... --> note. Answer each one: what the
-               official source says, with its link, and whether the text is
-               right, needs a change (give the corrected wording), or still
-               can't be confirmed.
-            3. The guide: length, structure, the "In short" section, links
-               (at least two, only allowed paths), Kalends mentioned at most
-               twice and only with features it really has, voice and banned
-               words, British spelling, front matter description length.
-            4. Whether it answers the search question better than what
-               ranks now. Search for the title's question and say in one or
-               two sentences what the article is missing, if anything.
-
-            Do not edit the article or any other repository file. Write your
-            review to claude-review.md at the repository root, in Markdown,
-            in this shape:
-
-            First line exactly one of:
-            **Verdict: ready to merge** (nothing wrong, or only optional polish)
-            **Verdict: merge after the fixes below** (small, specific fixes)
-            **Verdict: needs rework** (wrong facts or missing core content)
-
-            Then these sections, leaving out any that would be empty:
-            ### Must fix — wrong or outdated facts, broken links; for each
-            quote the sentence, give the corrected wording and the source link.
-            ### VERIFY notes — one bullet per note with your answer.
-            ### Should fix — guide problems and gaps.
-            ### Optional — small improvements.
-
-            Be specific and short. Don't praise, don't repeat the article
-            back, and never state a fact you couldn't confirm on a source:
-            say it is unconfirmed instead.
-
-      - name: Post the review
+      - name: Post the first review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.pr.outputs.file }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
         run: |
           test -s claude-review.md || { echo "::error::Claude wrote no review"; exit 1; }
+          # A reviewer only reviews: undo any edit.
+          git checkout -q -f --detach origin/master
+          git show "origin/$BRANCH:$FILE" > "$FILE"
           {
+            echo "## First review"
+            echo
             cat claude-review.md
             echo
             echo "---"
-            echo "_Automatic review by Claude. It checks facts and the blog guide but can be wrong: open the source links before merging. To review again after edits, remove the \`claude-reviewed\` label._"
-          } > "$RUNNER_TEMP/review.md"
-          gh pr review ${{ matrix.pr }} --comment --body-file "$RUNNER_TEMP/review.md"
+            echo "_Automatic review by Claude. It now applies these points itself and has the result checked again._"
+          } > "$RUNNER_TEMP/first.md"
+          gh pr review "$PR" --comment --body-file "$RUNNER_TEMP/first.md"
+
+      - name: Fix the article
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 70
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+          prompt: |
+            Read .github/prompts/blog-fix.md and follow it exactly.
+            The article to fix is ${{ steps.pr.outputs.file }}.
+            Today's date is ${{ steps.pr.outputs.today }}.
+
+      - name: Save the fixes
+        id: fixed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.pr.outputs.file }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          rm -f claude-review.md
+          mv "$FILE" "$RUNNER_TEMP/article.md"
+          # Only the article is kept; whatever else was touched is dropped.
+          git checkout -q -f --detach "origin/$BRANCH"
+          cp "$RUNNER_TEMP/article.md" "$FILE"
+          git add "$FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -q -m "BLOG: Apply the review to ${{ steps.pr.outputs.slug }}"
+          sha="$(git rev-parse HEAD)"
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" "$sha:refs/heads/$BRANCH"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          git checkout -q -f --detach origin/master
+          git show "$sha:$FILE" > "$FILE"
+
+      - name: Second review
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 50
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch"
+          prompt: |
+            Read .github/prompts/blog-review.md and follow it exactly.
+            The article to review is ${{ steps.pr.outputs.file }}.
+            Today's date is ${{ steps.pr.outputs.today }}.
+
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.pr.outputs.file }}
+          SHA: ${{ steps.fixed.outputs.sha }}
+          AUTO_MERGE: ${{ vars.BLOG_AUTO_MERGE }}
+        run: |
+          test -s claude-review.md || { echo "::error::Claude wrote no second review"; exit 1; }
+          mv claude-review.md "$RUNNER_TEMP/review.md"
+          # Judge exactly what was pushed, with master's own checks.
+          git checkout -q -f --detach origin/master
+          git show "$SHA:$FILE" > "$FILE"
+          reasons="$RUNNER_TEMP/reasons.txt"
+          node scripts/blog-gate.mjs "$FILE" "$RUNNER_TEMP/review.md" > "$reasons" || test -s "$reasons"
+          [ "$(git diff --name-only "origin/master...$SHA")" = "$FILE" ] \
+            || echo "The pull request changes more than its article." >> "$reasons"
+          npx vitest run || echo "The tests fail." >> "$reasons"
+          if [ "$AUTO_MERGE" = "off" ]; then
+            echo "Publishing by itself is switched off (BLOG_AUTO_MERGE)." >> "$reasons"
+          fi
+          if gh pr view "$PR" --json labels --jq '.labels[].name' | grep -qx hold; then
+            echo 'The pull request has the "hold" label.' >> "$reasons"
+          fi
+          cat "$reasons"
+          if [ -s "$reasons" ]; then echo "merge=false"; else echo "merge=true"; fi >> "$GITHUB_OUTPUT"
+
+      - name: Post the second review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           gh label create claude-reviewed --color 5319E7 \
             --description "Reviewed by the blog review workflow" --force
-          gh pr edit ${{ matrix.pr }} --add-label claude-reviewed
+          gh label create needs-you --color D93F0B \
+            --description "Not published by itself: a person has to look" --force
+          {
+            echo "## Second review, after the fixes"
+            echo
+            cat "$RUNNER_TEMP/review.md"
+            echo
+            echo "---"
+            if [ "${{ steps.decide.outputs.merge }}" = "true" ]; then
+              echo "**Publishing it now.**"
+            else
+              echo "**Waiting for you**, because:"
+              echo
+              sed 's/^/- /' "$RUNNER_TEMP/reasons.txt"
+              echo
+              echo "Merge it if you agree with the article. To have it reviewed and fixed again, remove the \`claude-reviewed\` label."
+            fi
+          } > "$RUNNER_TEMP/second.md"
+          gh pr review "$PR" --comment --body-file "$RUNNER_TEMP/second.md"
+          gh pr edit "$PR" --add-label claude-reviewed
+          if [ "${{ steps.decide.outputs.merge }}" = "true" ]; then
+            gh pr edit "$PR" --remove-label needs-you
+          else
+            gh pr edit "$PR" --add-label needs-you
+          fi
+
+      - name: Publish it
+        if: steps.decide.outputs.merge == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Refused if anything was pushed after the second review.
+          gh pr merge "$PR" --merge --match-head-commit "${{ steps.fixed.outputs.sha }}"
+          url="https://kalends.me/blog/${{ steps.pr.outputs.slug }}"
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$url" 2>/dev/null; then
+              gh pr comment "$PR" --body "Live at $url"
+              exit 0
+            fi
+            sleep 10
+          done
+          gh pr comment "$PR" --body "Merged, but $url is not online after 5 minutes. Check the deployment on Vercel."
+          echo "::error::$url is not online after 5 minutes"
+          exit 1

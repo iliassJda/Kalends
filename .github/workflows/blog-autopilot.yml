@@ -1,6 +1,7 @@
 # Blog autopilot: three mornings a week, Claude writes the next article in
-# content/blog-plan.csv and opens a pull request with it. Merging the pull
-# request publishes it at kalends.me/blog/<slug>.
+# content/blog-plan.csv and opens a pull request with it. Then
+# blog-review.yml checks it, fixes it and merges it if nothing is in doubt.
+# Merging publishes it at kalends.me/blog/<slug>.
 #
 # Runs on your Claude Pro (or Max) plan, not a paid API key. One-time setup:
 #   1. On your computer, run `claude setup-token` and sign in with the
@@ -116,16 +117,16 @@ jobs:
             echo "Merging publishes it at https://kalends.me/blog/${{ steps.next.outputs.slug }}. The Vercel preview below shows it as it will look."
             echo
             if [ -n "$notes" ]; then
-              echo "### Check these before merging"
+              echo "### Still to check"
               echo
-              echo "Claude wasn't sure of these. Each sits in the article as a \`<!-- VERIFY: ... -->\` note, which never shows on the site. Fix the text if needed, then delete the note."
+              echo "Claude wasn't sure of these. Each sits in the article as a \`<!-- VERIFY: ... -->\` note, which never shows on the site. The blog review settles them next; this pull request is merged by itself only when none is left."
               echo
               echo "$notes"
             else
-              echo "Claude left no VERIFY notes, but still check dates, prices and rules against the linked official pages."
+              echo "Claude left no VERIFY notes. The blog review checks the facts next."
             fi
             echo
-            echo "To have it rewritten, close this pull request and delete its branch."
+            echo "To keep it from being published by itself, add the label \`hold\`. To have it rewritten, close this pull request and delete its branch."
             echo 'BODY_END'
           } >> "$GITHUB_OUTPUT"
 
