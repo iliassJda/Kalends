@@ -4,7 +4,7 @@ description: "How to cancel or switch car insurance in Belgium: the renewal date
 date: 2026-12-25
 ---
 
-In Belgium you can cancel a car insurance policy in writing, with two months' notice for contracts taken out or renewed since 1 October 2024. From your second insurance year the cancellation can be sent at any time, and it takes effect on the annual renewal date. Older contracts may still need three months' notice, so check your policy before you count.
+In Belgium you can cancel a car insurance policy in writing, with two months' notice for contracts taken out or renewed since 1 October 2024. From your second insurance year the cancellation can be sent at any time, and it takes effect on the annual renewal date. A policy that has not renewed since that date may still need three months' notice, so check your policy before you count.
 
 This guide covers the renewal date, the notice periods, how to send a valid cancellation, how to switch without a gap in cover, and what to do when you sell the car.
 
@@ -22,12 +22,10 @@ The rules changed with a law of 9 October 2023, in force since 1 October 2024. [
 | --- | --- | --- |
 | First insurance year | At least 2 months before the first expiry date | At that expiry date |
 | Second year onwards, contract concluded or renewed on or after 1 October 2024 | At least 2 months, sent at any time | On the annual renewal date |
-| Contract concluded before 1 October 2024 | KBC says the old notice of at least 3 months before the renewal date still applies | On the renewal date |
+| Contract concluded before 1 October 2024 and not renewed since | At least 3 months before the renewal date (the old rule, per [Test-Aankoop](https://www.test-aankoop.be/geld/verzekeringen/dossier/een-verzekering-stopzetten)) | On the renewal date |
 | Your insurer ends the contract | The insurer must give at least 3 months | At the renewal date |
 
-<!-- VERIFY: KBC's page contradicts itself (two months in one place, three months before the renewal date for post-October 2024 policies in another). Confirm the exact consumer notice period and the transition rule for pre-October 2024 contracts in the law of 9 October 2023 (Moniteur belge / economie.fgov.be). Also confirm how the general rules interact with the compulsory motor liability rules, which Assuralia says still apply. -->
-
-A practical rule: if your renewal date is 1 March, write before the end of December to be safe. Sending earlier than you need does no harm, because cover continues until the renewal date. Cancelling a few weeks late can mean paying for another full year.
+A practical rule: if your renewal date is 1 March, write before the end of December to be safe. Sending earlier than you need does no harm, because cover continues until the renewal date. In the first year, or on an old contract, a letter that arrives after the notice period has passed means the contract carries on for another year, unless one of the grounds below applies. From the second year on, a late letter only moves the end date to the next renewal date after the two months have passed.
 
 If you have already paid the full annual premium and the contract ends, the insurer must refund the unused part, according to the VRT article above.
 
@@ -60,32 +58,22 @@ Premiums depend on your claims record, so ask for a statement of it if the new i
 
 Some situations let you leave without waiting for the renewal date. [KBC describes two of them](https://www.kbc.be/retail/en/insurance/vehicle/switch-car-insurer.html):
 
-- **A premium increase.** For policies taken out after October 2024, you can cancel within three months of receiving the notice of the rise. This does not apply if the rise follows your own request or change, or an accident where you were at fault.
-- **After a claim.** You can cancel, whether or not you were at fault, by registered post within one month of the insurer paying or refusing the compensation. The FPS Economy has a page on [cancellation following a claim](https://economie.fgov.be/en/themes/financial-services/insurance/car/civil-liability/cancellation-following-claim).
-
-<!-- VERIFY: confirm the exact deadlines and conditions for cancellation after a premium rise and after a claim on the FPS Economy page, which could not be loaded when this was written. -->
+- **A premium increase.** KBC and [Test-Aankoop](https://www.test-aankoop.be/geld/verzekeringen/dossier/een-verzekering-stopzetten) say you can cancel within three months of the insurer telling you about the rise, once you have been insured for at least a month. KBC says this does not apply if the rise follows your own request or change, or an accident where you were at fault. Annual indexation does not count as a rise, according to VRT.
+- **After a claim.** KBC and Test-Aankoop say you can cancel by registered post within one month of the insurer paying or refusing the compensation. You generally stay covered for three more months, unless the insurer agrees to end the contract sooner. See also the FPS Economy page on [cancellation following a claim](https://economie.fgov.be/en/themes/financial-services/insurance/car/civil-liability/cancellation-following-claim).
 
 ## What your insurer must tell you
 
-- It must tell you about rate changes. Your right to cancel after a rise depends on that notice.
-- If it wants to end your contract, it must give at least three months' notice before the expiry date.
+- Your right to cancel after a rise runs from the insurer's notice of the rise, according to KBC.
+- If it wants to end your contract, it must give at least three months' notice before the expiry date, says VRT.
 - On request, it must refund premium paid for a period it no longer covers.
-
-<!-- VERIFY: check whether the law of 9 October 2023 requires the insurer to state the right to cancel on the renewal notice or the policy, and what the notice must contain. Source: economie.fgov.be or the law text. -->
 
 ## If you sell the car
 
-Selling the car is a different case from switching. Your insurer does not need to wait for the renewal date once the car is gone, but it needs proof.
+Selling the car is a different case from switching. According to [Test-Aankoop](https://www.test-aankoop.be/geld/verzekeringen/dossier/een-verzekering-stopzetten), a consumer source rather than an official one, the rules are these when you do not replace the car:
 
-1. Tell your insurer as soon as the sale is agreed.
-2. Send proof, such as the sale agreement or the plate de-registration certificate.
-3. Do not cancel before you have a new policy if you are buying another car.
-
-Belgian plates belong to the person, not the car, so you can often keep the plate and the policy for the next vehicle. Ask your insurer whether it will transfer the policy.
-
-According to Belgian consumer sources, if you report the sale in the last three months before the renewal date, the refund of unused premium may be pushed back to the end of the following insurance year.
-
-<!-- VERIFY: confirm the rules on sale of a vehicle (end or suspension of the contract, what proof is required, refund timing, and plate transfer) against the insurer's general conditions and the Insurance Act of 4 April 2014. These points come from consumer sites, not an official source. -->
+1. Send a copy of the sale document to your insurer as soon as possible. Cover is suspended 16 days after the sale date.
+2. Have the plate cancelled with the DIV, the vehicle registration authority. When you receive its official notice, send a copy to your insurer. The policy then ends on the date the plate was removed.
+3. If you are buying another car, do not cancel before you have a new policy. Ask your insurer what it allows, as the policy conditions decide.
 
 ## Do not forget the date
 
@@ -94,7 +82,7 @@ Whichever route you take, the whole process depends on one date that comes round
 ## In short
 
 - Find the renewal date on your policy document, not on the green card.
-- For contracts taken out or renewed since 1 October 2024, give at least two months' notice. Older contracts may still need three.
+- For contracts taken out or renewed since 1 October 2024, give at least two months' notice. A policy that has not renewed since then may still need three.
 - Use a registered letter, a bailiff's notice, a signed letter with a receipt or a digital signature. Email is not enough.
 - Arrange the new policy first, so there is no uninsured day.
-- When you sell the car, tell the insurer and send proof of the sale.
+- When you sell the car, send the insurer the sale document at once. Cover is suspended after 16 days and ends when the plate is cancelled.
