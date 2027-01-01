@@ -19,15 +19,15 @@ Check your invoice first. It states whether your contract is fixed-term or perma
 
 ## Easy Switch for internet and TV
 
-Easy Switch applies when you have at least one internet or TV service. Consumers can always use it. It also covers a mobile number that is sold together with your fixed services.
+Easy Switch applies when you have at least one internet or TV service. Consumers can always use it. You also tell the new operator what to do with your fixed and mobile numbers.
 
 1. Find your old operator's customer number and your Easy Switch ID. It is on your customer page, your app, your invoice or your new operator's welcome message.
 2. Decide what happens to your fixed and mobile numbers: keep them or cancel them.
 3. Order from the new operator and tell it you are switching with Easy Switch.
 4. Agree an activation date, or switch as soon as possible. Technician visits are booked in half-day slots.
-5. Return the old equipment (see below).
+5. Return the old equipment, which you will probably have to do yourself (see below).
 
-The new operator contacts your old one once its services are ready. Your new services start before the old ones stop, so you should not be left without a connection. Your old operator must stop billing you by the end of the day after it is told about the switch.
+The new operator contacts your old one once its services are ready. BIPT says operators first activate the new services and only then deactivate the old ones. You can also ask for the old services to stay active for a period you choose, for example when moving house. Your old operator must stop billing you by the end of the day after it is told about the switch.
 
 ### What Easy Switch does not cover
 
@@ -40,13 +40,11 @@ The new operator contacts your old one once its services are ready. Your new ser
 
 According to [BIPT](https://bipt.be/consumers/telephone-internet-tv/switching/switching-operators/switching-fixed-operators), you can claim compensation from your new operator:
 
-| Problem | Compensation |
+| Problem | Compensation (checked January 2027) |
 | --- | --- |
-| Activation later than the agreed date | €6 per day of delay (you must claim it) |
+| Activation later than the agreed date | €6 per day of delay |
 | Missed technician appointment | €30 per missed appointment |
 | Service down for more than one working day | €10 per calendar day |
-
-<!-- VERIFY: compensation amounts are indexed or changed from time to time; confirm the current figures on bipt.be -->
 
 ## Does it cost anything to end the contract?
 
@@ -64,13 +62,17 @@ The six-month cap applies to consumers and to organisations with fewer than 10 e
 
 A free or discounted phone, modem or decoder is a separate matter. Even on a permanent contract, the operator can ask for the residual value of the device. Your contract should include a repayment table that lowers the value by the same amount each month. The charge cannot go above that table, and after 24 months the operator cannot charge anything for the device.
 
-BIPT gives an example of a device with a starting value of €240. Ending the contract after eight months would cost €160.
+On a permanent contract, the operator must also compare that value with the subscription fees you would still owe. If the fees are lower, it may charge only that lower amount.
 
-<!-- VERIFY: confirm on bipt.be/consumers whether the notice period for ending a permanent contract is one month or otherwise; the BIPT page fetched did not state it -->
+BIPT gives an example of a device with a starting value of €240. Ending the contract after eight months would cost €160.
 
 ### Notice
 
-If you cancel directly rather than through Easy Switch, ask your operator for the notice period and put your cancellation in writing or through its official cancellation form. Keep the confirmation. Easy Switch removes the need for notice, as the new operator handles it.
+BIPT's [page on cancelling](https://bipt.be/consumers/telephone-internet-tv/switching/cancelling-the-contract) does not state a notice period. If you cancel directly rather than through Easy Switch, ask your operator what its notice period is, and put your cancellation in writing or use its official cancellation form. Keep the confirmation. Under Easy Switch, the new operator handles the termination with your old operator.
+
+### Phone or mobile only
+
+Easy Switch is for fixed internet and TV. If you only have a mobile contract and are changing operator, you get a SIM card from the new operator and it ends your old subscription when it takes over your number. If you are leaving without a replacement, ask your operator how to cancel.
 
 ## Keeping your phone number
 
@@ -81,23 +83,23 @@ You can keep your number, but you must ask for it. According to [BIPT](https://b
 - **How:** you give your new operator a mandate, online or at signing, telling it to keep your old number. It then ends your old subscription and takes over the number.
 - **If you say nothing:** the number stays with your old operator, and you may lose it.
 
-Porting is free of charge between Belgian operators. <!-- VERIFY: confirm that porting is free of charge on bipt.be; the confirmation came from an operator's help page, not BIPT -->
+BIPT's page lists no fee for porting itself, but check with your new operator.
 
-If the number is not moved by the agreed date, you can claim €3, sometimes €5, from your new operator within six months. It is not paid automatically.
+If the number is not moved by the agreed date, you can claim €3, sometimes €5, from your new operator within six months. It is not paid automatically (checked January 2027).
 
 ### Prepaid credit and email
 
-If you keep a prepaid number and change operator, you can ask your old operator to refund the unused part of your last top-up. Ask in the month after the number moves. The old operator may charge a €5 administrative fee.
+If you keep a prepaid number and change operator, you can ask your old operator to refund the unused part of your last top-up. Ask in the month after the number moves. The old operator may charge a €5 administrative fee (checked January 2027).
 
 An email address on your operator's domain, such as one ending @telenet.be, can be kept for 18 months at no charge. You must ask before the subscription ends. Addresses on Gmail, your own domain and similar services are not affected.
 
 ## Returning your equipment
 
-If you have a modem or decoder from your old operator, you will probably need to return it yourself. The new operator cannot do this for you. BIPT says so on its [Easy Switch page](https://bipt.be/consumers/telephone-internet-tv/switching/switching-operators/switching-fixed-operators).
+If you have a modem or decoder from your old operator, you will probably need to return it yourself. The new operator or its technician cannot do this for you. BIPT says so on its [Easy Switch page](https://bipt.be/consumers/telephone-internet-tv/switching/switching-operators/switching-fixed-operators).
 
-- Check your old operator's website or your final letter for the return method. Many accept returns at a shop or by post.
+- Check your old operator's website or your final letter for the return method.
 - Keep the receipt or tracking number.
-- Return the equipment promptly. Unreturned equipment can appear as a charge on your final bill. <!-- VERIFY: confirm typical deadline and unreturned-equipment charges on each operator's help pages (Proximus, Telenet, Orange, Scarlet) -->
+- Return the equipment promptly. Check your operator's terms for the deadline and for the charge for unreturned equipment.
 - Do not throw away power cables and remotes. Operators often want them back too.
 
 ## Remember the date
